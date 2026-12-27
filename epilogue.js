@@ -109,26 +109,47 @@ window.makeCoda=(rail,next)=>{
   prepared.src='media/memory16.mp4'
  }
  const pause=()=>memory?.pause()
- const resume=()=>{if(i===0&&memory&&!memory.ended&&!document.hidden)memory.play().catch(()=>{})}
+ const resume=()=>{
+  if(i!==0||!memory||memory.ended||document.hidden)return
+  const current=memory
+  current.play().catch(()=>{if(memory===current)panel.classList.remove('news-first')})
+ }
  function backdrop(k){
-  if(k!==0&&memory){pause();memory.remove();memory=null}
-  const shot=k<=1?'cross.webp':k<=3?'afterward.png':k<=5?'seoul16.webp':''
-  const src=shot?'url(media/'+shot+')':'none'
-  if(panel.dataset.frame!==shot){
+  // A source change on the same element flashes dark. Let the outgoing
+  // photograph or last video frame dissolve over the next photograph.
+  const shot=k<0||k>5?'':k<=1?'cross.webp':k<=3?'afterward.png':'seoul16.webp'
+  const changed=panel.dataset.frame!==shot
+  const mix=shot&&panel.dataset.frame&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+  let old
+  if(k!==0&&memory){
+   pause()
+   old=memory
+   memory=null
+   panel.classList.remove('news-first')
+  }else if(mix&&changed){
+   old=light.cloneNode(false)
+   light.append(old)
+  }
+  if(changed){
    panel.dataset.frame=shot
-   light.style.backgroundImage=src
-   if(k<5&&!matchMedia('(prefers-reduced-motion: reduce)').matches)light.animate([{opacity:.28},{opacity:1}],{duration:750})
+   light.style.backgroundImage=shot?'url(media/'+shot+')':'none'
+  }
+  if(old){
+   if(mix){
+    old.className='past-frame'
+    old.animate([{opacity:1},{opacity:0}],{duration:1050,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>old.remove()
+   }else old.remove()
   }
   panel.dataset.line=k
   if(k===0&&!memory){
    prime()
    memory=prepared;prepared=null
-   memory.addEventListener('timeupdate',()=>{
-    if(memory?.currentTime>=3.75)panel.classList.remove('news-first')
-   })
-   memory.addEventListener('error',()=>panel.classList.remove('news-first'))
+   const current=memory
+   const reveal=()=>{if(memory===current)panel.classList.remove('news-first')}
+   current.addEventListener('timeupdate',()=>{if(current.currentTime>=3.75)reveal()})
+   current.addEventListener('error',reveal,{once:true})
    panel.classList.add('news-first')
-   light.append(memory);resume()
+   light.append(current);resume()
   }
  }
  function label(){

@@ -39,10 +39,10 @@
 .ep-still .ep-question{font-size:min(3.15vw,5.7vh)}
 .ep-question span:first-child{font-size:.76em;color:var(--warm);margin-bottom:.6em}
 @media(prefers-reduced-motion:no-preference){
- .ctx-field path{stroke-dasharray:1;animation:ctx-line 1.45s ease both}
+ .ctx-field svg{animation:ctx-line 1.45s ease both}
  .ctx-track i{animation:ctx-track 1.15s .18s both}
 }
-@keyframes ctx-line{from{stroke-dashoffset:1}}
+@keyframes ctx-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes ctx-track{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){
  .ctx-field path,.ctx-dots i,.ctx-track i{transition:none}

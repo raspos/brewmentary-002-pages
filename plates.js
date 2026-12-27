@@ -151,6 +151,10 @@ window.buildPlate=function(host,id,en,advance){
   }
   controls(years.map(y=>String(y)),i=>{
    const year=years[i]
+   if(paired){
+    $('h2').textContent=i?L('11년 뒤의 주거 형태','Housing 11 years later'):L('2008년의 주거 형태','Housing in 2008')
+    $('.lead').textContent=i?L('자가 거주는 조사 대상자 본인의 주택 소유와 구분한다.','The home may belong to another household member.'):L('2008년 당시 자가 가구에 속하지 않았던 108명이다.','These 108 people did not live in owner-occupied homes in 2008.')
+   }
    $('.slug').textContent=year+(paired?'   /   03':'   /   01')
    if($('.blocks')){
     $('.art-title').textContent=housingTitle(year)
@@ -165,7 +169,7 @@ window.buildPlate=function(host,id,en,advance){
    }
    picture.innerHTML=caption(housingTitle(year))+'<div class="blocks">'+map((k,j)=>{const row=paired?db.ch3.paired.find(p=>p.group===k):yr[year][k];return paired?tower(i?row.to_owner_pct:0,row.nonowner_n,j):tower(row.own,row.ownN,j)})+'</div>'
   },0)
-  aside(paired?L('불이 켜진 창 한 칸은 1%p.','One lit window represents 1 percentage point.'):L('가구 주요 순자산을 처음 계산할 수 있었던 1999년에도 차이가 나타났다.<br>1999년 가구 주요 순자산 중앙값<br>하위 2,200만 원 · 가운데 4,160만 원 · 상위 7,200만 원<br>유효 응답자 164명','Differences were also visible in 1999, the first year when household net wealth could be calculated.<br>Median household net wealth in 1999<br>Lower ₩22m · Middle ₩41.6m · Upper ₩72m<br>164 valid responses'))
+  aside(paired?L('불이 켜진 창 한 칸은 1%p.','One lit window represents 1 percentage point.'):L('가구 주요 순자산을 처음 계산할 수 있었던 1999년에도 차이가 나타났다.<br>1999년 가구 주요 순자산 중앙값<br><strong>하위 2,200만 원 · 가운데 4,160만 원 · 상위 7,200만 원</strong><br>유효 응답자 164명','Differences were also visible in 1999, the first year when household net wealth could be calculated.<br>Median household net wealth in 1999<br><strong>Lower ₩22m · Middle ₩41.6m · Upper ₩72m</strong><br>164 valid responses'))
   source(paired?L('두 해 모두 응답한 사람 중 2008년 비자가. 가중 비율이며 명의는 알 수 없다.','Paired respondents in non-owner households in 2008. Weighted shares.'):L('연도별 유효 응답자의 가중 비율. 개인 명의는 확인할 수 없다.','Weighted shares among each year’s respondents. Household title only.'),paired?3:1)
  }
 function ribbons(pandemic){
@@ -216,11 +220,14 @@ function ribbons(pandemic){
   source(L('두 해 응답자 중 첫해 취업자 기준. 띠를 눌러 비율을 비교할 수 있다. 가중 비율.','Weighted shares. Each stream starts at 100%. Jobs refer to the main job.'),pandemic?4:2)
  }
  function balances(changes){
-  const payCopy=L('1998년에는 세 집단의 월급 중앙값 차이가 5만 원에 불과했다.<br><br>10년 뒤에는 그 격차가 100만 원으로 벌어졌다.','In 1998, the gap between the highest and lowest of the three monthly pay medians was just ₩50,000.<br><br>Ten years later, it had widened to ₩1 million.')
+  const payCopy=L('1998년에는 세 집단의 월급 중앙값 차이가 5만 원에 불과했다.<br><br><span class="pay-gap">10년 뒤에는 그 격차가 100만 원으로 벌어졌다.</span>','In 1998, the gap between the highest and lowest of the three monthly pay medians was just ₩50,000.<br><br><span class="pay-gap">Ten years later, it had widened to ₩1 million.</span>')
   copy(changes?'2019 – 2022   /   04':'1998 – 2008   /   02',changes?L('3년간 임금과 자산의 변화','Pay and assets over three years'):L('10년간 월급의 변화','Monthly pay over a decade'),changes?L('2019년과 2022년 모두 월급과 가구 주요 순자산을 확인할 수 있었던 109명의 변화액을 분석했다.','We measured changes for 109 people with records of monthly pay and household net wealth in both 2019 and 2022.'):payCopy)
   let isReal=false
   const render=i=>{
-   if(!changes&&!isReal)$('.lead').innerHTML=payCopy
+   if(!changes){
+    plate.dataset.payYear=[1998,2003,2008][i]
+    if(!isReal&&!$('.pay-gap'))$('.lead').innerHTML=payCopy
+   }
    const data=keys.map(k=>changes?db.ch4.changes['2019-2022'][k].joint:yr[[1998,2003,2008][i]][k])
    const values=data.map(x=>changes?x[(i?'net':'pay')+'_delta_'+(isReal?'real2024_':'')+'median']:x[isReal?'realPay':'pay'])
    if(!changes&&isReal)$('.lead').textContent=L('각 해의 월임금을 2024년 물가로 환산했다. 그해 조사에서 임금을 확인한 사람들의 중앙값이다.','Monthly pay is expressed in 2024 prices. Each median uses wage earners with pay data that year.')

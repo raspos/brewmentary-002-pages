@@ -1,7 +1,10 @@
 /* The words stay inside the active picture, even on letterboxed phones. */
 #filmlines{--frame-w:min(100cqw,177.778cqh);--frame-h:min(100cqh,56.25cqw);position:absolute;inset:0;margin:auto;width:var(--frame-w);height:var(--frame-h);pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
 [data-framing=tall] #filmlines{--frame-w:min(100cqw,80cqh);--frame-h:min(100cqh,125cqw)}
-#filmlines p{width:100%;margin:0;text-align:center;word-break:keep-all;text-wrap:balance;letter-spacing:-.02em;font:500 clamp(18px,min(2.09cqw,3.9cqh),46px)/1.62 Serif,serif;text-shadow:0 1px 4px #000,0 2px 18px #000c;background:linear-gradient(transparent,#00060a9c 52%,#00080ab0);padding:3em 12% 0;transition:opacity .16s linear}
+#filmlines p{width:100%;margin:0;text-align:center;word-break:keep-all;text-wrap:balance;letter-spacing:-.02em;font:500 clamp(18px,min(2.09cqw,3.9cqh),46px)/1.62 Serif,serif;text-shadow:0 1px 4px #000,0 2px 18px #000c;position:relative;padding:3em 12% 0}
+#filmlines:before{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#01060988 62%,#010609bd);opacity:0;transition:opacity .42s ease}
+#filmlines.lit:before{opacity:1}
+[data-framing=tall] #filmlines:before{inset-block-start:40%}
 #filmlines p{padding-bottom:max(calc(.11 * var(--frame-h)),calc(var(--bottom) + 1rem - (100cqh - var(--frame-h))/2))}
 #filmlines p:empty{display:none}
 #recreation{position:absolute;left:5%;top:max(6%,calc(var(--top) + 4px - (100cqh - var(--frame-h))/2));font-size:clamp(12px,1cqw,21px);font-weight:460;letter-spacing:.025em;color:#fffdf4c9;text-shadow:0 1px 5px #000}
@@ -29,9 +32,36 @@
  #filmlines p{font-size:16px;padding-inline:6%}
 }
 @media(prefers-reduced-motion:reduce){
- #filmlines p,#afterword[data-line="5"] .last-light{transition:none}
+ #filmlines:before,#afterword[data-line="5"] .last-light{transition:none}
 }
 @media(prefers-reduced-motion:no-preference){
  /* Keep the archival frame clear until the commuters appear. */
- .news-first .ep-opening{animation-delay:4.6s}
+ .news-first .ep-opening{animation-play-state:paused}
+ .last-light .past-frame{position:absolute;inset:0;z-index:1;background-size:cover;background-position:inherit}
+ #afterword[data-line="1"] .ep-line,#afterword[data-line="2"] .ep-line,#afterword[data-line="4"] .ep-line{animation-delay:.48s}
+}
+/* The 2008 sentence follows the 2008 bars. Keep both sentences for manual reading. */
+@media(prefers-reduced-motion:no-preference){
+ .timed .stage.ready .plate[data-pay-year]:not([data-pay-year="2008"]) .pay-gap{opacity:0}
+ .timed .plate[data-pay-year="2008"] .pay-gap{animation:arrival .68s .36s both}
+}
+[data-scene=windows] .aside strong{font-weight:580;color:#ffe2c4}
+@media(min-width:960px) and (min-height:660px){
+ .stage[data-scene=windows] .aside,.passage .job-timing{font-size:clamp(15px,1.16vw,20px);line-height:1.65}
+}
+#filmlines p[data-year]:before{content:attr(data-year);display:block;margin-bottom:.5em;color:#f4d7b6;font:550 max(.7em,14px)/1.4 Pretendard,sans-serif;letter-spacing:.07em}
+/* Keep the comparison controls still as the text above them changes. */
+@media(min-width:760px) and (min-height:620px){
+ .ep-spread .ep-lead{min-height:3lh}
+ [data-scene=return] .plate .lead{min-height:2lh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stage.ready:has(.typeset),.stage.ready[data-scene=paths]{animation-duration:1.02s}
+ .stage.leaving .plate .picture:not(:has(canvas)){animation:out-copy .56s ease-in both}
+}
+/* On wide screens the opening master has an extra margin with embedded
+   credits. Keep the TV in frame and clear the masthead in the reprise. */
+@media(min-aspect-ratio:1/1){
+ .last-light{overflow:hidden}
+ .last-light video{transform-origin:center bottom;transform:scale(1.145)}
 }

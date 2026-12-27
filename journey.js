@@ -74,8 +74,8 @@ const version=()=>location.protocol==='file:'?'':'?v=16'
 const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
 // Leave a full reading beat at every change of measure. Never show a
 // post-crisis comparison before the corresponding news in the next reel.
-const linger={people:22,windows:18,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:36,overlap:26,return:22,wages:14,middle:28,youth:19}
-const measures={people:[1,2,3],wages:[1],jobs:['different'],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024,'own','net'],overlap:[1,2],return:[1,2,3],middle:[2016,2020,2024,2025,1],youth:[1]}
+const linger={people:26,windows:28,jobs:20,pandemic:20,earn:22,owners:18,space:40,change:22,portraits:14,paths:46,overlap:30,return:30,wages:19,middle:33,youth:25}
+const measures={people:[1,2,3],wages:[1],jobs:['different'],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024,'own','net'],overlap:[1,2],return:[1,2,3],middle:[2024,2025,1],youth:[1]}
 const starts={earn:0,change:0,owners:0,portraits:0,paths:1998,overlap:0,middle:2011}
 function guide(host,id,step){
  if(id==='jobs'&&step==='different'){host.querySelector('[data-branch="1"]')?.dispatchEvent(new Event('click'));return}
@@ -141,7 +141,7 @@ function armClock(){
  void auto.offsetWidth
  document.body.classList.add('timed')
  if(!reduced.matches){
-  if(reading&&ms===duration)clearReading=window.reading13.stage(host,ms,en)
+  if((reading||id==='windows')&&ms===duration)clearReading=window.reading13.stage(host,ms,en)
   if(i>=codaAt){
    const line=document.querySelector('.ep-still')
    fadeLine=line.animate([{opacity:1},{opacity:0}],{delay:Math.max(0,ms-490),duration:480,fill:'forwards',easing:'ease-in'})
@@ -390,14 +390,37 @@ function refresh(){
  underlay(list[current][1],end-dt)
  const clocks=$$('.transport time')
  clocks[0].textContent=clock(dt);clocks[1].textContent=clock(end-start)
- const idx=list[current][4],line=window.beatCues[idx].find(r=>r[0]<=dt&&dt<r[1])
- const notice=$('#recreation'),prose=$('#filmlines p')
+ updateWords(dt)
+}
+// Fade words on the video clock. The browser's timeupdate event alone can skip
+// the entire fade between adjacent sentences.
+let wordFrame=0
+const notice=$('#recreation'),prose=$('#filmlines p'),shade=$('#filmlines')
+function followWords(){
+ if(wordFrame||!film(current)||video.paused||video.ended||list[current][4]===0||reduced.matches)return
+ wordFrame=requestAnimationFrame(()=>{
+  wordFrame=0
+  if(film(current)&&!video.paused){updateWords(video.currentTime);followWords()}
+ })
+}
+video.addEventListener('playing',followWords)
+function updateWords(dt){
+ const idx=list[current][4],cues=window.beatCues[idx],line=cues.find(r=>r[0]<=dt&&dt<r[1])
  const words=line?line[en?3:2]:''
  const copy=idx===0?'':words
- if(prose.textContent!==copy)prose.textContent=copy
- if(copy)prose.style.opacity=reduced.matches?1:Math.min(1,(dt-line[0])*2.8,(line[1]-dt)*3.6)
- notice.hidden=idx!==1||dt>=5
- if(!notice.hidden)notice.textContent=L('가상인물 · AI 재현','Fictional characters · AI recreation')
+ if(prose.textContent!==copy){
+  prose.textContent=copy
+  if(line?.[4])prose.dataset.year=line[4]+L('년','')
+  else delete prose.dataset.year
+ }
+ if(copy)prose.style.opacity=reduced.matches?1:Math.min(1,(dt-line[0])/.30,(line[1]-dt)/.23)
+ shade.classList.toggle('lit',idx!==0&&cues.some(r=>dt>=r[0]-.22&&dt<r[1]+.25))
+ const hideNotice=idx!==1||dt>=5
+ if(notice.hidden!==hideNotice)notice.hidden=hideNotice
+ if(!hideNotice){
+  const tag=L('가상인물 · AI 재현','Fictional characters · AI recreation')
+  if(notice.textContent!==tag)notice.textContent=tag
+ }
  const caption=!cc?'':idx===0?words:idx===1&&dt>=3&&dt<5.8?L('[문이 열린다]','[A door opens]'):''
  if($('#subtitle').textContent!==caption)$('#subtitle').textContent=caption
 }
