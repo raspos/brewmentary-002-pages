@@ -105,7 +105,7 @@ window.makeCoda=(rail,next)=>{
   if(entering)one('.last-light').style.backgroundImage='url(media/afterward.png)'
   mute(enabled)
   const credit='<div class="ep-production"><div>A <a href="'+L('https://databrew.co.kr/','https://databrew.co.kr/en/')+'" target="_blank" rel="noopener">databrew</a> BREWMENTARY</div><small>AI-native Interactive Documentary</small>'+
-   '<nav><a target="_blank" rel="noopener" href="methods.html">'+L('자료와 방법','Methods · KO')+' ↗</a><a target="_blank" rel="noopener" href="epilogue.html">'+L('에필로그 집계','End tables · KO')+' ↗</a><a target="_blank" rel="noopener" href="sources.html">'+L('기록 출처','Archive · KO')+' ↗</a></nav>'+
+   '<nav><button type="button" class="ep-source" aria-haspopup="dialog">'+L('자료와 출처','Sources & methods')+'</button></nav>'+
    '<button class="ep-replay">'+L('마지막 문장들 다시 보기','Replay the ending')+' ↺</button></div>'
   still.style.opacity=1
   still.innerHTML=!i?'<div class="ep-opening"><small>EPILOGUE</small><h2>'+lines[i][+en]+'</h2></div>':i===lines.length?credit:'<p class="'+(i===lines.length-1?'ep-question':'ep-line')+'">'+lines[i][+en]+'</p>'

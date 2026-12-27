@@ -7,7 +7,7 @@ window.makeSoundtrack13=video=>{
  bed.loop=true
  const cues=new Set([1,7,8,9,10])
  let context,gain,source,frame=0,fade=0,target=0
- let enabled=false,held=false,scene='',reel=-1,cue=-1,failed=false
+ let enabled=false,held=false,browsing=false,scene='',reel=-1,cue=-1,failed=false
  // Keep a single media clock wherever a volume envelope is supported.
  // Use Web Audio on platforms that reserve element volume for system controls.
  function connect(){
@@ -57,13 +57,19 @@ window.makeSoundtrack13=video=>{
  bed.addEventListener('error',fallback)
  function mix(){
   if(!enabled||held||failed||scene==='credits')return
-  // The anchor and opening are already mixed. Cross into the bed under
-  // the closing title, before the cut to the first newspaper.
-  if(reel===0)level(video.currentTime>=45.5?1:0,video.currentTime>=45.5?3:.14)
-  else level(scene==='tomorrow' ? .51 : cue>=0 ? .78 : 1,scene==='tomorrow'?4:1.25)
+  // Keep the same score under the anchor, then bring it forward under the
+  // images. The menu holds the picture only, so music continues while reading.
+  if(browsing){level(.48,.75);return}
+  if(reel===0){
+   const t=video.currentTime
+   if(t<8.5)level(.12,.15)
+   else if(t<39)level(.28,1.5)
+   else if(t<45.5)level(.40,3)
+   else level(1,Math.max(.25,48.7-t))
+  }else level(scene==='tomorrow' ? .85 : cue>=0 ? .78 : 1,1.25)
  }
  function follow(){
-  if(cue<0||failed||held||!enabled||video.paused||video.ended||video.seeking){
+  if(cue<0||failed||held||browsing||!enabled||video.paused||video.ended||video.seeking){
    if(!fx.paused)fx.pause()
    return
   }
@@ -71,8 +77,8 @@ window.makeSoundtrack13=video=>{
   fx.playbackRate=video.playbackRate
   if(fx.paused&&!fx.ended)fx.play().catch(()=>{})
  }
- function sync(id,index,on,paused){
-  const justStarted=!enabled||held||failed
+ function sync(id,index,on,paused,inMenu=false){
+  browsing=inMenu
   scene=id;reel=index;enabled=on;held=paused
   video.muted=!on||index!==0
   clearTimeout(fade)
@@ -83,15 +89,15 @@ window.makeSoundtrack13=video=>{
   }
   if(id==='credits'){
    fx.pause()
-   level(0,3.8)
-   fade=setTimeout(halt,3900)
+   level(0,6)
+   fade=setTimeout(halt,6100)
    return
   }
   if(bed.error){fallback();return}
   if(!bed.src){
    connect()
    level(0,0)
-   bed.src='media/score13.m4a'
+   bed.src='media/score15.m4a'
   }
   if(context?.state==='suspended'||context?.state==='interrupted')context.resume().catch(()=>{})
   if(bed.paused){
@@ -103,7 +109,6 @@ window.makeSoundtrack13=video=>{
    fx.pause();cue=next
    if(cue>=0){fx.volume=(cue===7||cue===8) ? .65 : 1;fx.src='media/foley13-'+cue+'.m4a'}
   }
-  if(justStarted&&reel===0&&video.currentTime<45.5)level(0,0)
   mix();follow()
  }
  video.addEventListener('timeupdate',()=>{if(reel===0)mix();else if(cue>=0)follow()})

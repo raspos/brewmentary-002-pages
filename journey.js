@@ -63,11 +63,12 @@ const accessible=(elem,str)=>{elem.setAttribute('aria-label',str);elem.title=str
 // owns a clock. A single paused video prepares the next reel between scenes.
 let continuous=false,ticker=0,controlsTimer=0,remaining=0,deadline=0,release=null
 const auto=$('#auto'),score=window.makeSoundtrack13(video)
+const corner=window.presentation15(video,$('.reel-credit'))
 let audioHeld=false
 function syncScore(){
- const held=audioHeld||userPaused||document.hidden||menu.open
- score.sync(list[current]?.[1],list[current]?.[4]??-1,sound,held)
- if(current>=codaAt)coda.mute(sound&&!held&&current<list.length-1)
+ const held=audioHeld||userPaused||document.hidden
+ score.sync(list[current]?.[1],list[current]?.[4]??-1,sound,held,menu.open)
+ if(current>=codaAt)coda.mute(sound&&!held&&!menu.open&&current<list.length-1)
 }
 const version=idx=>location.protocol!=='file:'&&[0,5,7,9,11].includes(idx)?'?v=14':''
 const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
@@ -310,7 +311,7 @@ function retire(old,prev,later){
   clearTimeout(timer)
   if(dispose)dispose()
   if(movie.parentNode===old){
-   clearUnderlay();movie.hidden=true;document.body.append(movie)
+   corner(-1);clearUnderlay();movie.hidden=true;document.body.append(movie)
    if(later)prime()
   }
   old.replaceChildren();old.classList.remove('leaving')
@@ -356,7 +357,7 @@ function updateUI(){
  $('#contents span').textContent=L('목차','Scenes')
  accessible($('#contents'),L('목차','Scenes'));accessible($('#closeMenu'),L('닫기','Close'))
  $('#menuitems').innerHTML=names.map((nm,ch)=>'<div class="menu-section"><button data-idx="'+chapterStarts[ch]+'"><b>'+(ch===6?'EP':number(ch))+'</b>'+nm[+en]+'</button><div>'+list.map((r,i)=>i&&r[0]===ch?'<button data-idx="'+i+'" '+(i===current?'aria-current="step"':'')+'><em>'+(film(i)?'▷':cut(i)?'≡':'◇')+'</em>'+label(i)+'</button>':'').join('')+'</div></div>').join('')+
- '<div class="further"><a href="story.html'+(en?'?lang=en':'')+'">'+L('이야기 전문','Read the story')+'</a><a href="context12.html'+(en?'?lang=en':'')+'">'+L('소득과 다음 세대','Income and youth')+'</a><a href="cast.html">'+L('인물 시트','Characters')+'</a><a href="methods.html">'+L('자료와 방법','Methods · KO')+'</a><a href="sources.html">'+L('지면 출처','Source list · KO')+'</a></div>'
+ '<div class="further"><a href="story.html'+(en?'?lang=en':'')+'">'+L('이야기 전문','Read the story')+'</a><a href="context12.html'+(en?'?lang=en':'')+'">'+L('소득과 다음 세대','Income and youth')+'</a><a href="cast.html">'+L('인물 시트','Characters')+'</a></div>'
  $$('#progress button').forEach((e,i)=>{accessible(e,label(i+1));e.classList.toggle('past',i+1<current);e.setAttribute('aria-current',i+1===current?'step':'false')})
  $('#back').innerHTML=arrow+'<span>'+L('이전','Back')+'</span>';accessible($('#back'),L('이전 장면','Previous scene'))
  $('#next').innerHTML='<span>'+(cut(current)?cut(current).hint[+en]:current===list.length-1?L('처음으로','Restart'):(current>=codaAt&&current<list.length-2?L('다음 문장','Next line'):film(current+1)?L('다음 영상','Next film'):L('다음 장면','Next scene')))+'</span>'+arrow
@@ -380,18 +381,15 @@ function playbackButtons(){
 function refresh(){
  if(!film(current))return
  const start=0,end=durations[list[current][4]],dt=video.currentTime||0
- // Keep archival attribution intact. Give the first character reveal a
- // three-second hold, then soften the repeated in-frame disclosure.
- const opening=list[current][4]===0
- const quiet=!opening||dt>=29||(dt>=17.5&&dt<25.75)
- movie.classList.toggle('quiet-credit',quiet)
  seek.max=end-start;seek.value=Math.min(dt,+seek.max)
  seek.style.setProperty('--seen',100*dt/(end-start)+'%')
  underlay(list[current][1],end-dt)
  const clocks=$$('.transport time')
  clocks[0].textContent=clock(dt);clocks[1].textContent=clock(end-start)
  const line=cc&&window.beatCues[list[current][4]].find(r=>r[0]<=dt+start&&dt+start<r[1]&&r[0]<end)
- const caption=line?line[en?3:2]:''
+ let caption=line?line[en?3:2]:''
+ // Match the English accessibility caption to the five-second notice.
+ if(en&&list[current][4]===0&&dt>=31)caption=caption.replace('\nBoth characters are fictional AI portrayals.','')
  if($('#subtitle').textContent!==caption)$('#subtitle').textContent=caption
 }
 async function resume(){
@@ -418,7 +416,7 @@ function mountFilm(target,idx,revisiting){
  movie.classList.remove('blocked','awake')
  setReel(idx)
  if(revisiting&&video.currentTime>0)video.currentTime=0
- syncScore();refresh();playbackButtons()
+ corner(idx);syncScore();refresh();playbackButtons()
  if(!continuous||userPaused)wake()
  if(!userPaused&&(gesture||!reduced.matches)&&!document.hidden)resume()
 }
@@ -504,11 +502,18 @@ $('#back').onclick=()=>go(current-1)
 $('#next').onclick=()=>go(current===list.length-1?0:current+1)
 let stoppedAt=-1
 $('#contents').onclick=()=>{
+ window.sceneSources15(rail.children[current].firstElementChild,list[current],en)
  cancelWait()
  stoppedAt=film(current)&&!video.paused?current:-1
- stopClock(true);video.pause();coda.suspend();menu.showModal();syncScore()
+ stopClock(true);video.pause();coda.suspend();menu.showModal();menu.scrollTop=0;syncScore()
 }
 menu.addEventListener('close',()=>{armClock();syncScore();if(film(current)&&video.ended)finishReel();else if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.ep-source'))return
+ $('#contents').click()
+ $('#sources').open=true
+ $('#sources summary').focus()
+})
 $('#closeMenu').onclick=()=>menu.close()
 menu.addEventListener('click',e=>{if(e.target===menu&&e.clientX<menu.getBoundingClientRect().left)menu.close()})
 let resumeOnReturn=-1

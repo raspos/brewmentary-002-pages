@@ -89,7 +89,7 @@ window.buildPlate=function(host,id,en,advance){
    if(pts.length)animate()
   })
   if(end){
-   aside('<a href="#middle">'+L('전국 소득분포로','Income across Korea')+' ↓</a>　<a href="methods.html">'+L('자료와 방법','Methods')+' ↗</a>')
+   aside('<a href="#middle">'+L('전국 소득분포로','Income across Korea')+' ↓</a>')
   }
   else aside(L('버튼을 눌러 표본이 좁혀지는 과정을 보세요.','Choose a step to narrow the sample.'))
   source(L('점 하나는 한 명. 점의 위치는 임의로 정했다.','One dot per person. Positions are illustrative.'),5,false)

@@ -173,22 +173,19 @@ body[data-mode=film] #theatre:is(.awake,.paused) #subtitle,body[data-mode=film] 
 }
 @media(prefers-reduced-motion:reduce){body[data-mode=film] :is(#mast,#dock){opacity:1!important}}
 
-/* The disclosure is part of the film. Keep this small highlight reduction
-   aligned with the encoded frame, including letterboxed presentations. */
 #theatre{container-type:size;isolation:isolate}
-.reel-credit{
- position:absolute;pointer-events:none;
- --fw:min(100cqw,177.77778cqh);--fh:min(56.25cqw,100cqh);
- left:calc(50% - var(--fw)*.5);top:calc(50% - var(--fh)*.5);
- width:calc(var(--fw)*.28);height:calc(var(--fh)*.13);
- opacity:0;mix-blend-mode:darken;
- background:radial-gradient(ellipse 54% 46% at 42% 48%,#34393a 0% 48%,#34393ab5 64%,#34393a00 100%);
- transition:opacity .55s ease
-}
-#theatre[data-framing=tall] .reel-credit{
- --fw:min(100cqw,80cqh);--fh:min(125cqw,100cqh);width:calc(var(--fw)*.57);
- background:radial-gradient(ellipse 60% 51% at 37% 46%,#34393a 0% 52%,#34393ab5 67%,#34393a00 100%)
-}
-#theatre.quiet-credit .reel-credit{opacity:.77}
+.reel-credit{position:absolute;pointer-events:none}
 .ep-actions .ep-play{grid-column:2}
-@media(prefers-reduced-motion:reduce){.reel-credit{transition:none}}
+#rail .stage :is(.footnote,.s03-note,.tr05-notes,.ep-notes,.passage footer),.film-tail .passage footer{display:none}
+#sources{font-size:14px;line-height:1.7;color:#c4cfce}
+#sources summary{cursor:pointer;color:var(--light);padding:12px 0;min-height:44px}
+#sources summary::marker{font-size:.78em}
+#sources>div{display:flex;flex-wrap:wrap;gap:4px 22px;padding-bottom:18px}
+#sources p{margin:.35em 0 .55em;width:100%;word-break:keep-all}
+#sources strong{display:block;color:#f6e6cd;font-weight:570}
+#sources a{min-height:36px;display:flex;align-items:center;color:#bed5df}
+#sources a:first-of-type{color:var(--light)}
+#sources a:hover{text-decoration:underline;text-underline-offset:.32em}
+.ep-production .ep-source{min-height:42px;font-size:inherit;color:inherit}
+.ep-production .ep-source:hover{text-decoration:underline}
+.cover-edge small:last-child{visibility:hidden}
