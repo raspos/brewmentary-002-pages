@@ -78,7 +78,7 @@ window.makeCoda=(rail,next)=>{
  audio.preload='none'
  let i=-1,en=false,sound=false,auto=false,timer=0,wasSound=false
  const L=(ko,eng)=>en?eng:ko
- panel.innerHTML='<div class="last-light" aria-hidden="true"></div><div class="ep-still" aria-live="polite" aria-atomic="true"></div><div class="ep-actions"><span></span><button type="button" class="ep-play"></button><a class="ep-text" target="_blank" rel="noopener" href="story.html"></a></div>'
+ panel.innerHTML='<div class="last-light" aria-hidden="true"></div><div class="ep-still" aria-live="polite" aria-atomic="true"></div><div class="ep-actions"><button type="button" class="ep-play"></button><a class="ep-text" target="_blank" rel="noopener" href="story.html"></a></div>'
  const one=s=>panel.querySelector(s),still=one('.ep-still'),play=one('.ep-play')
  function label(){
   play.hidden=i===lines.length
@@ -110,7 +110,6 @@ window.makeCoda=(rail,next)=>{
   still.style.opacity=1
   still.innerHTML=!i?'<div class="ep-opening"><small>EPILOGUE</small><h2>'+lines[i][+en]+'</h2></div>':i===lines.length?credit:'<p class="'+(i===lines.length-1?'ep-question':'ep-line')+'">'+lines[i][+en]+'</p>'
   if(i===lines.length)one('.ep-replay').onclick=()=>{stop();location.hash='epilogue'}
-  one('.ep-actions span').textContent=L('가상 장면 · AI 재현','AI reenactment')
   one('.ep-text').href='story.html'+(en?'?lang=en':'')
   one('.ep-text').textContent=L('이야기 전문 ↗','Read the story ↗')
   arm()

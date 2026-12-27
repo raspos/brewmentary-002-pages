@@ -92,7 +92,7 @@ window.buildPlate=function(host,id,en,advance){
    aside('<a href="#epilogue">'+L('월급 봉투를 다시 펼치다','Back to the envelope')+' ↓</a>　<a href="methods.html">'+L('자료와 방법','Methods')+' ↗</a>')
   }
   else aside(L('버튼을 눌러 표본이 좁혀지는 과정을 보세요.','Choose a step to narrow the sample.'))
-  source(L('점 하나는 한 명. 위치는 임의로 정했고 두 얼굴은 AI로 재현했다.','One dot per person. Synthetic positions, fictional AI portraits.'),5,false)
+  source(L('점 하나는 한 명. 점의 위치는 임의로 정했다.','One dot per person. Positions are illustrative.'),5,false)
   dispose=()=>{dead=true;cancelAnimationFrame(req)}
  }
  function slips(){
@@ -223,7 +223,7 @@ function ribbons(pandemic){
   controls(['1998',L('겹쳐 보기','Compare'),'2024'],i=>slide([100,50,0][i]),1)
   picture.querySelectorAll('input').forEach(b=>b.oninput=()=>slide(+b.value))
   aside('<a href="cast.html?lang='+L('ko','en')+'" target="_blank" rel="noopener">'+L('네 시기 얼굴 보기','All four ages')+' ↗</a>')
-  source(L('두 인물은 가상이며 AI로 재현했다. 특정 집단의 금액을 두 사람에게 배정하지 않았다.','Fictional AI portraits. No group result is assigned to either character.'),5,false)
+  source(L('특정 집단의 금액을 두 사람에게 배정하지 않았다.','No group result is assigned to either character.'),5,false)
  }
  if(id==='people'||id==='return')portraitDots(id==='return')
  else if(id==='wages')slips()

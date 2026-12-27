@@ -105,7 +105,7 @@ function render(host,id,en){
  const page=byId.get(id),n=+en,L=(ko,eng)=>en?eng:ko
  const read=str=>str[n].replaceAll('\n',' <br>')
  const picture=page.art?'<figure><img decoding="async" fetchpriority="high" src="'+page.art[0]+'" alt="'+page.alt[n]+'"></figure>':''
- const note=[page.note?.[n],page.art?L('AI 재현','AI reenactment'):''].filter(Boolean).join('　·　')
+ const note=page.note?.[n]||''
  host.innerHTML='<article class="passage '+page.style+'">'+picture+
   '<div class="passage-copy"><div class="passage-date">'+page.date[n]+'</div>'+
   '<h2>'+read(page.title)+'</h2><p>'+read(page.body)+'</p><p>'+read(page.tail)+'</p></div>'+

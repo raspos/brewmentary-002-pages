@@ -172,3 +172,23 @@ body[data-mode=film] #theatre:is(.awake,.paused) #subtitle,body[data-mode=film] 
  body[data-mode=film]:has(.ready #theatre:not(.awake,.paused,.blocked)) #subtitle{bottom:5vh}
 }
 @media(prefers-reduced-motion:reduce){body[data-mode=film] :is(#mast,#dock){opacity:1!important}}
+
+/* The disclosure is part of the film. Keep this small highlight reduction
+   aligned with the encoded frame, including letterboxed presentations. */
+#theatre{container-type:size;isolation:isolate}
+.reel-credit{
+ position:absolute;pointer-events:none;
+ --fw:min(100cqw,177.77778cqh);--fh:min(56.25cqw,100cqh);
+ left:calc(50% - var(--fw)*.5);top:calc(50% - var(--fh)*.5);
+ width:calc(var(--fw)*.28);height:calc(var(--fh)*.13);
+ opacity:0;mix-blend-mode:darken;
+ background:radial-gradient(ellipse 54% 46% at 42% 48%,#34393a 0% 48%,#34393ab5 64%,#34393a00 100%);
+ transition:opacity .55s ease
+}
+#theatre[data-framing=tall] .reel-credit{
+ --fw:min(100cqw,80cqh);--fh:min(125cqw,100cqh);width:calc(var(--fw)*.57);
+ background:radial-gradient(ellipse 60% 51% at 37% 46%,#34393a 0% 52%,#34393ab5 67%,#34393a00 100%)
+}
+#theatre.quiet-credit .reel-credit{opacity:.77}
+.ep-actions .ep-play{grid-column:2}
+@media(prefers-reduced-motion:reduce){.reel-credit{transition:none}}

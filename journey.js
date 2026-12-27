@@ -237,6 +237,7 @@ rail.addEventListener('click',e=>{
 function setReel(idx){
  const path=reel(idx)
  if(video.getAttribute('src')===path+'.mp4')return
+ movie.dataset.framing=path.endsWith('-m')?'tall':'wide'
  video.poster=path+'.webp'
  video.preload=navigator.connection?.saveData?'metadata':'auto'
  video.src=path+'.mp4'
@@ -363,6 +364,11 @@ function playbackButtons(){
 function refresh(){
  if(!film(current))return
  const start=0,end=durations[list[current][4]],dt=video.currentTime||0
+ // Keep archival attribution intact. Give the first character reveal a
+ // three-second hold, then soften the repeated in-frame disclosure.
+ const opening=list[current][4]===0
+ const quiet=!opening||dt>=29||(dt>=17.5&&dt<25.75)
+ movie.classList.toggle('quiet-credit',quiet)
  seek.max=end-start;seek.value=Math.min(dt,+seek.max)
  seek.style.setProperty('--seen',100*dt/(end-start)+'%')
  underlay(list[current][1],end-dt)

@@ -58,13 +58,13 @@ window.beatCues=[
    26,
    32.5,
    "[피아노] 이선영, 스물여섯. 버스 창밖을 바라본다.",
-   "[Piano] Lee Sun-young, 26, looks out of a bus window.\nShe is a fictional character."
+   "[Piano] Lee Sun-young, 26, looks out of a bus window.\nBoth characters are fictional AI portrayals."
   ],
   [
    32.5,
    39,
    "박준호, 스물일곱. 반대편 창에 아침 햇빛이 든다.",
-   "Park Jun-ho, 27. Morning light falls across the glass.\nHe is a fictional character."
+   "Park Jun-ho, 27. Morning light falls across the glass."
   ],
   [
    39,
@@ -165,28 +165,28 @@ window.beatCues=[
   [
    26,
    31.95,
-   "[가상인물] 2003년, 서른한 살 선영은 장부를 한 줄씩 맞춰 본다.",
-   "[Fiction] 2003. Sun-young, 31,\nchecks the ledger line by line."
+   "2003년, 서른한 살 선영은 장부를 한 줄씩 맞춰 본다.",
+   "2003. Sun-young, 31,\nchecks the ledger line by line."
   ],
   [
    32,
    37.95,
-   "[가상인물] 서른두 살 준호는 오늘 내보낼 상자를 센다.",
-   "[Fiction] Jun-ho, 32, counts the boxes\ngoing out today."
+   "서른두 살 준호는 오늘 내보낼 상자를 센다.",
+   "Jun-ho, 32, counts the boxes\ngoing out today."
   ]
  ],
  [
   [
    0,
    4.48,
-   "[가상인물] 서른여섯 살 선영. 첫 월급날로부터 열 해가 흘렀다.",
-   "[Fiction] Sun-young is 36.\nTen years have passed since that first payday."
+   "서른여섯 살 선영. 첫 월급날로부터 열 해가 흘렀다.",
+   "Sun-young is 36.\nTen years have passed since that first payday."
   ],
   [
    4.5,
    8.48,
-   "[가상인물] 서른일곱 살 준호는 집으로 가는 버스를 기다린다.",
-   "[Fiction] Jun-ho, now 37,\nwaits for his bus home."
+   "서른일곱 살 준호는 집으로 가는 버스를 기다린다.",
+   "Jun-ho, now 37,\nwaits for his bus home."
   ]
  ],
  [
@@ -223,8 +223,8 @@ window.beatCues=[
   [
    32,
    34.99,
-   "[가상인물] 1998년, 선영은 부모님 집에.",
-   "[Fiction] In 1998, Sun-young lived with her parents."
+   "1998년, 선영은 부모님 집에.",
+   "In 1998, Sun-young lived with her parents."
   ],
   [
    35,
@@ -249,8 +249,8 @@ window.beatCues=[
   [
    5,
    11.93,
-   "[가상인물] 2016년, 부모님 집을 떠난 선영은 전셋집 창가에 화분을 놓았다.",
-   "[Fiction] In 2016, Sun-young, 44, keeps plants by the window\nof the jeonse home she moved to after leaving her parents’ place."
+   "2016년, 부모님 집을 떠난 선영은 전셋집 창가에 화분을 놓았다.",
+   "In 2016, Sun-young, 44, keeps plants by the window\nof the jeonse home she moved to after leaving her parents’ place."
   ],
   [
    12,
@@ -275,8 +275,8 @@ window.beatCues=[
   [
    12,
    16.95,
-   "[가상인물] 마흔여덟 선영의 옆자리가 오늘도 비어 있다.",
-   "[Fiction] On the way to work, the seat\nbeside Sun-young, 48, is empty again."
+   "마흔여덟 선영의 옆자리가 오늘도 비어 있다.",
+   "On the way to work, the seat\nbeside Sun-young, 48, is empty again."
   ],
   [
    17,
@@ -298,7 +298,7 @@ window.beatCues=[
    0,
    5.94,
    "[2022년, 두 집의 저녁] 선영은 가계부를 쓰고, 준호는 급여명세서를 펼친다.",
-   "[Fiction · Two homes in 2022] Sun-young balances her books.\nJun-ho unfolds his pay slip."
+   "[Two homes in 2022] Sun-young balances her books.\nJun-ho unfolds his pay slip."
   ],
   [
    6,
@@ -315,8 +315,8 @@ window.beatCues=[
   [
    18,
    22.94,
-   "[가상인물] 1998년, 버스 창밖을 보는 스물여섯 살 이선영.",
-   "[Fiction] In 1998, Lee Sun-young, 26,\nlooks out of a bus window."
+   "1998년, 버스 창밖을 보는 스물여섯 살 이선영.",
+   "In 1998, Lee Sun-young, 26,\nlooks out of a bus window."
   ],
   [
    23,
