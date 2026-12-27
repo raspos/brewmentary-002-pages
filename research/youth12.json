@@ -1,0 +1,156 @@
+{
+  "release": 27,
+  "population": "baseline_ages_20_29_employees",
+  "population_weights": {
+    "1998-1999": [
+      "w01p",
+      "w02p_l"
+    ],
+    "2023-2024": [
+      "nw26p_c",
+      "nw27p_l"
+    ]
+  },
+  "region_at_baseline": {
+    "seven_cities": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "seoul_only": [
+      1
+    ]
+  },
+  "seven_cities": {
+    "1998-1999": {
+      "baseline_20_29_n": 1623,
+      "baseline_employees_n": 651,
+      "reinterviewed_n": 513,
+      "reinterviewed_pct": 78.8018,
+      "not_reinterviewed_n": 138,
+      "missing_job_link_n": 2,
+      "excluded_end_weight_n": 0,
+      "reinterviewed_pct_by_baseline_status": {
+        "regular": 77.8369,
+        "temporary_or_daily": 85.0575
+      },
+      "all_valid": {
+        "n": 511,
+        "same_main_job_n": 333,
+        "same_main_job_weighted_pct": 65.2197,
+        "same_main_job_unweighted_pct": 65.1663,
+        "same_main_job_baseline_weighted_pct": 65.1937,
+        "kish_n": 493.14
+      },
+      "known_months_n": 434,
+      "mean_month_gap": 14.43,
+      "months_11_to_13": {
+        "n": 127,
+        "same_main_job_n": 86,
+        "same_main_job_weighted_pct": 69.0176,
+        "same_main_job_unweighted_pct": 67.7165,
+        "same_main_job_baseline_weighted_pct": 68.3674,
+        "kish_n": 122.96
+      }
+    },
+    "2023-2024": {
+      "baseline_20_29_n": 1062,
+      "baseline_employees_n": 506,
+      "reinterviewed_n": 482,
+      "reinterviewed_pct": 95.2569,
+      "not_reinterviewed_n": 24,
+      "missing_job_link_n": 0,
+      "excluded_end_weight_n": 15,
+      "reinterviewed_pct_by_baseline_status": {
+        "regular": 94.8187,
+        "temporary_or_daily": 96.6667
+      },
+      "all_valid": {
+        "n": 467,
+        "same_main_job_n": 355,
+        "same_main_job_weighted_pct": 77.6798,
+        "same_main_job_unweighted_pct": 76.0171,
+        "same_main_job_baseline_weighted_pct": 77.9362,
+        "kish_n": 329.91
+      },
+      "known_months_n": 467,
+      "mean_month_gap": 11.22,
+      "months_11_to_13": {
+        "n": 292,
+        "same_main_job_n": 219,
+        "same_main_job_weighted_pct": 78.5225,
+        "same_main_job_unweighted_pct": 75.0,
+        "same_main_job_baseline_weighted_pct": 77.8627,
+        "kish_n": 225.47
+      }
+    }
+  },
+  "seoul_only": {
+    "1998-1999": {
+      "baseline_20_29_n": 735,
+      "baseline_employees_n": 316,
+      "reinterviewed_n": 251,
+      "reinterviewed_pct": 79.4304,
+      "not_reinterviewed_n": 65,
+      "missing_job_link_n": 1,
+      "excluded_end_weight_n": 0,
+      "reinterviewed_pct_by_baseline_status": {
+        "regular": 78.9091,
+        "temporary_or_daily": 82.9268
+      },
+      "all_valid": {
+        "n": 250,
+        "same_main_job_n": 165,
+        "same_main_job_weighted_pct": 65.8464,
+        "same_main_job_unweighted_pct": 66.0,
+        "same_main_job_baseline_weighted_pct": 65.8331,
+        "kish_n": 240.67
+      },
+      "known_months_n": 189,
+      "mean_month_gap": 14.49,
+      "months_11_to_13": {
+        "n": 49,
+        "same_main_job_n": 34,
+        "same_main_job_weighted_pct": 71.8897,
+        "same_main_job_unweighted_pct": 69.3878,
+        "same_main_job_baseline_weighted_pct": 71.3942,
+        "kish_n": 46.72
+      }
+    },
+    "2023-2024": {
+      "baseline_20_29_n": 417,
+      "baseline_employees_n": 205,
+      "reinterviewed_n": 194,
+      "reinterviewed_pct": 94.6341,
+      "not_reinterviewed_n": 11,
+      "missing_job_link_n": 0,
+      "excluded_end_weight_n": 5,
+      "reinterviewed_pct_by_baseline_status": {
+        "regular": 94.8052,
+        "temporary_or_daily": 94.1176
+      },
+      "all_valid": {
+        "n": 189,
+        "same_main_job_n": 155,
+        "same_main_job_weighted_pct": 85.4715,
+        "same_main_job_unweighted_pct": 82.0106,
+        "same_main_job_baseline_weighted_pct": 85.4909,
+        "kish_n": 137.91
+      },
+      "known_months_n": 189,
+      "mean_month_gap": 11.56,
+      "months_11_to_13": {
+        "n": 114,
+        "same_main_job_n": 93,
+        "same_main_job_weighted_pct": 86.1773,
+        "same_main_job_unweighted_pct": 81.5789,
+        "same_main_job_baseline_weighted_pct": 85.327,
+        "kish_n": 89.39
+      }
+    }
+  }
+}

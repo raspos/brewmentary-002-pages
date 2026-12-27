@@ -1,0 +1,112 @@
+.ctx12{overflow:auto;grid-template-columns:42% 52%;column-gap:6%;background:radial-gradient(ellipse at 80% 50%,#182b32,transparent 64%);grid-template-rows:minmax(min-content,1fr) auto}
+.ctx12.youth{background:radial-gradient(ellipse at 76% 45%,#342e29,transparent 63%)}
+.ctx12 .switches{column-gap:clamp(8px,1.1vw,24px);row-gap:2px}
+.ctx12 .switches button{font-size:clamp(12px,1.03vw,19px)}
+.ctx12 .aside{min-height:4.9em}
+.ctx-chart{min-width:0;font:440 clamp(13px,1.17vw,22px)/1.45 Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.ctx-title{letter-spacing:.01em;color:#d2dedf;font-size:1.05em}
+.ctx-reading,.ctx-change,.ctx-cohort>div:first-child{display:flex;gap:1.2em;align-items:baseline}
+.ctx-reading{margin:1vh 0 3vh;color:var(--light)}
+.ctx-reading span{font-size:1.3em}
+.ctx-reading b,.ctx-cohort strong{font:520 clamp(36px,min(4vw,7vh),84px)/1.28 Serif,serif;letter-spacing:-.03em}
+.ctx-reading small{margin-left:auto;color:#b3c9d2;font-size:.88em}
+.ctx-field,.ctx-axis{position:relative;margin-inline:3.1em 1.25em}
+.ctx-field{height:clamp(120px,28vh,480px)}
+.ctx-field svg,.ctx-dots,.ctx-field input{position:absolute;inset:0;width:100%;height:100%}
+.ctx-grid{position:absolute;width:100%;border-top:1px solid #e3f9ff25}
+.ctx-grid span,.ctx-axis span{position:absolute;color:#bcced2;font-size:.9em;line-height:1.1}
+.ctx-grid span{right:calc(100% + .65em);transform:translateY(-50%)}
+.ctx-axis{height:2em}
+.ctx-axis span{transform:translateX(-50%)}
+.ctx-field path{stroke:var(--light);stroke-width:2.6px;stroke-linejoin:round;transition:d .55s ease-in-out}
+.ctx-dots i{position:absolute;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:var(--light);transition:top .55s ease-in-out}
+.ctx-dots i.picked{width:12px;height:12px;box-shadow:0 0 0 6px #fed3a32c,0 0 26px #ffc98ea6}
+.ctx-dots i.picked:after{content:"";position:absolute;bottom:50%;left:50%;height:2.6em;border-left:1px dotted var(--light)}
+.ctx-field input{appearance:none;border:0;padding:0;margin:0;background:transparent;color:transparent;cursor:ew-resize;touch-action:pan-y;width:calc(100% + 24px);left:-12px}
+.ctx-field input::-webkit-slider-thumb{appearance:none;width:24px;height:40px;background:transparent}
+.ctx-field input::-moz-range-thumb{width:24px;height:40px;background:transparent;border:0}
+.ctx-change{justify-content:space-between;border-top:1px solid #dbe6ec40;padding-top:.7em;margin-top:1.5vh}
+.ctx-change b{font-weight:550;color:var(--light);font-size:1.28em}
+.ctx-cohort{margin:3vh 0;color:var(--light)}
+.ctx-cohort:first-child{color:var(--cool)}
+.ctx-cohort>div:first-child{justify-content:space-between}
+.ctx-cohort span{font-size:1.3em}
+.ctx-track{height:clamp(21px,4vh,70px);background:#faf8ed24;margin:.55em 0;mask:repeating-linear-gradient(90deg,#000 0 calc(1% - 1px),transparent calc(1% - 1px) 1%)}
+.ctx-track i{display:block;height:100%;background:currentColor;transform-origin:left;transition:width .6s ease}
+.ctx-cohort small,.ctx-warning{color:#ccd2d1;font-size:.94em}
+.ctx-warning{border-top:1px solid #e5dcc938;padding-top:1em}
+.ep-question span{display:block;text-wrap:balance;word-break:keep-all}
+.ep-still .ep-question{font-size:min(3.15vw,5.7vh)}
+.ep-question span:first-child{font-size:.76em;color:var(--warm);margin-bottom:.6em}
+@media(prefers-reduced-motion:no-preference){
+ .ctx-field path{stroke-dasharray:1;animation:ctx-line 1.45s ease both}
+ .ctx-track i{animation:ctx-track 1.15s .18s both}
+}
+@keyframes ctx-line{from{stroke-dashoffset:1}}
+@keyframes ctx-track{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){
+ .ctx-field path,.ctx-dots i,.ctx-track i{transition:none}
+}
+@media(max-aspect-ratio:1/1){
+ .ctx12{grid-template-columns:100%;grid-template-rows:auto minmax(min-content,1fr) auto}
+ .ctx12 .switches{gap:0;justify-content:space-between}
+ .ctx12.youth .switches{justify-content:start;gap:6vw}
+ .ctx12 .switches button{font-size:clamp(11px,3.24vw,17px)}
+ .ctx12 .aside{min-height:3em}
+ .ctx-chart{font-size:clamp(12px,3.2vw,18px)}
+ .ctx-field{height:clamp(92px,20vh,34vw)}
+ .ctx-reading{margin:.32em 0 1.3em;gap:.7em}
+ .ctx-reading b,.ctx-cohort strong{font-size:clamp(27px,4.35vh,54px)}
+ .ctx-reading small{font-size:.92em}
+ .ctx-change{margin-top:0;padding-top:.3em}
+ .ctx-cohort{margin:1.6vh 0}
+ .ctx-track{margin:.25em 0;height:3.4vh}
+ .ctx-warning{padding-top:.55em}
+ .ctx-dots i.picked:after{height:1.4em}
+ .ep-still .ep-question{font-size:clamp(18px,min(5.8vw,3.35vh),46px);line-height:1.7}
+ .ep-question span:first-child{font-size:.86em}
+}
+@media(max-height:730px) and (orientation:portrait){
+ .ctx-field{height:16vh}
+ .ctx-reading{margin:.24em 0 1em}
+ .ctx12 .aside{min-height:0}
+ .ctx-cohort{margin:1vh 0}
+ .ctx12 .switches button{min-height:33px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .ctx12{grid-template-columns:46% 52%;column-gap:2%}
+ .ctx12 .switches button{font-size:11px}
+ .ctx-chart{font-size:11px}
+ .ctx-field{height:23vh}
+ .ctx-reading b,.ctx-cohort strong{font-size:23px}
+ .ctx12 .aside{min-height:0}
+ .ctx-reading{margin:.1em 0 1em}
+ .ctx-change,.ctx-warning{margin-top:0;padding-top:.3em}
+ .ctx-dots i.picked:after{height:1.4em}
+ .ctx-track{height:12px;margin:3px 0}
+ .ctx-cohort{margin:1.5vh 0}
+ .ep-still .ep-question{font-size:4.6vh}
+}
+.ctx12 .footnote a{flex:none;max-width:none;white-space:nowrap}
+[data-scene=stay] .typeset h2{font-size:clamp(24px,min(4.5vw,7.5vh),76px)}
+@media(max-width:600px){
+ [data-scene=stay] .typeset h2{font-size:1.97em}
+ .ctx12 .aside{margin-top:9px}
+}
+@media(max-width:360px) and (max-height:635px){
+ .ctx12{padding:4px 4vw;gap:3px}
+ .ctx12 .aside{margin-top:3px;line-height:1.28}
+ .ctx12 .switches{margin-top:1px}
+ .ctx12 .switches button{min-height:30px}
+ .ctx12 h2{line-height:1.21;font-size:19px}
+ .ctx12 .lead{line-height:1.39}
+ .ctx12 .footnote{padding-top:3px;gap:5px}
+ .ctx12 .ctx-chart{font-size:11px}
+ .ctx12 .ctx-reading small{font-size:10px}
+ .ctx12 .ctx-field{height:14vh}
+ .ctx12 .ctx-track{height:2.7vh;margin:1px 0}
+ .ctx12 .ctx-cohort{margin:.4vh 0}
+ .ctx12 .ctx-warning{padding-top:.3em}
+ .ctx12 .ctx-cohort strong{font-size:22px}
+ .ctx12 .ctx-dots i.picked:after{height:.96em}
+}

@@ -30,7 +30,7 @@ window.buildDistribution=(host,en)=>{
    $('h2').innerHTML=jobs?L('월급을 세면 <br>누가 빠질까.','Who is missing <br>from the pay figures?'):L('월급이 비슷하면 <br>살림도 비슷할까.','Similar pay, <br>similar means?')
    $('.ep-lead').textContent=[
     L('1998년, 월급이 70만~100만 원이던 247명이다. 도형의 모양과 색은 26년 뒤 가구 순자산으로 나눈 세 집단을 뜻한다.','In 1998, 247 people earned ₩700,000 to ₩1 million a month. The colors show their household wealth 26 years later.'),
-    L('2024년 월급이 400만 원 이상인 53명 중 13명은 가구 순자산 하위 집단에, 15명은 상위 집단에 속했다.','Of the 53 earning at least ₩4 million a month in 2024, 13 were in the lower household wealth group and 15 in the upper one.'),
+    L('2024년 월급이 400만 원 이상인 53명 중 가구 주요 순자산 하위 집단은 13명, 가운데는 25명, 상위는 15명이었다.','Of the 53 earning at least ₩4 million a month in 2024, 13 were in the lower household wealth group, 25 in the middle and 15 in the upper group.'),
     L('247명 중 47명은 월급을 받지 않고 일했고, 46명은 조사 당시 일자리가 없었다. 이 93명의 소득이 0원이라는 뜻은 아니다.','Of 247 people, 47 were in non-wage work and 46 were not working at the interview. They could still have other income.')
    ][i]
    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
@@ -71,9 +71,9 @@ window.makeCoda=(rail,next)=>{
   ['월급 봉투에는<br>한 달 일한 값이 적혀 있었다.','The envelope told them<br>what a month of work was worth.'],
   ['다음 달에도 같은 일터에 나갈 수 있을지,<br>다음 계약 때도 이 집에 살 수 있을지.','Would the job still be there next month?<br>Could they stay when the lease ran out?'],
   ['봉투에 적혀 있지 않은 일들이<br>두 사람의 스물여섯 해를 채웠다.','What the envelope left out<br>filled the next twenty-six years.'],
-  ['오늘 첫 월급을 받은 청년이<br>다섯 해 뒤를 계획하려면 <span class="ep-keep">무엇이 필요할까.</span>','What would it take for someone paid for the first time today<br>to make plans five years ahead?']
+  ['<span>한 세대 전, 월급을 받으면 내일을 계획할 수 있었을까.</span><span>오늘 첫 월급을 받은 청년은 어떤 미래를 그릴 수 있을까.</span>','<span>A generation ago, could you plan a future on a paycheck?</span><span>What plans can you make with your first paycheck today?</span>']
  ]
- const timing=[3450,6950,6950,7350,6650,13500]
+ const timing=[3450,6950,6950,7350,6650,15500]
  const audio=new Audio()
  audio.preload='none'
  let i=-1,en=false,sound=false,auto=false,timer=0,wasSound=false

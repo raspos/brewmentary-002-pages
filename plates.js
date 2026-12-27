@@ -120,7 +120,7 @@ window.buildPlate=function(host,id,en,advance){
   source(L('금액은 가중중앙값, 굵은 선은 각 집단의 25~75분위.','Weighted medians and the middle 50% in each group.'))
  }
  function lamps(paired){
-  copy(paired?'2008 – 2019   /   03':'1998   /   01',paired?L('열한 해 뒤,<br>자가로 바뀐 집들.','Eleven years later, living in an owned home.'):L('부모님 집에 살아도<br>‘자가’일 수 있다.','The home could belong to a parent.'),paired?L('108명 중 2019년에 자가 가구에 속한 비율은 하위 집단에서 20.9%, 상위 집단에서 80.7%였다.','Of these 108 people, 20.9% in the lower group and 80.7% in the upper group lived in a home their household owned in 2019.'):L('첫 조사에 참여한 20대 2,697명 중 1,789명은 가구주의 자녀였다. 조사표에는 그 가구가 살던 집의 소유 여부가 남았다.','In the first wave, 1,789 of 2,697 young people were children of the household head. The survey recorded ownership at the household level.'))
+  copy(paired?'2008 – 2019   /   03':'1998   /   01',paired?L('열한 해 뒤,<br>자가로 바뀐 집들.','Eleven years later, living in an owned home.'):L('부모님 집에 살아도<br>‘자가’일 수 있다.','The home could belong to a parent.'),paired?L('2008년 비자가 가구에 살던 108명. 2019년에 자가 가구에 속한 비율은 하위 20.9%, 가운데 53.1%, 상위 80.7%였다.','Of these 108 people, 20.9% in the lower group, 53.1% in the middle and 80.7% in the upper group lived in a home their household owned in 2019.'):L('첫 조사에 참여한 20대 2,697명 중 1,789명은 가구주의 자녀였다. 조사표에는 그 가구가 살던 집의 소유 여부가 남았다.','In the first wave, 1,789 of 2,697 young people were children of the household head. The survey recorded ownership at the household level.'))
   const years=paired?[2008,2019]:[1998,2008,2019,2024]
   function tower(value,n,j){
    let s=''
@@ -146,7 +146,7 @@ window.buildPlate=function(host,id,en,advance){
    }
    picture.innerHTML=caption(year+'　/　'+L('자가 가구에 속한 비율','In owner-occupying households'))+'<div class="blocks">'+map((k,j)=>{const row=paired?db.ch3.paired.find(p=>p.group===k):yr[year][k];return paired?tower(i?row.to_owner_pct:0,row.nonowner_n,j):tower(row.own,row.ownN,j)})+'</div>'
   },paired?1:0)
-  aside(L('불이 켜진 창 한 칸은 1%p.','One lit window represents 1 percentage point.'))
+  aside(paired?L('불이 켜진 창 한 칸은 1%p.','One lit window represents 1 percentage point.'):L('가구 주요 순자산을 처음 계산할 수 있었던 1999년, 164명의 집단별 중앙값은 하위부터 2,200만·4,160만·7,200만 원이었다.','For 164 people with data in 1999, the first comparable year, median household net wealth was ₩22m, ₩41.6m and ₩72m, from lower to upper.'))
   source(paired?L('두 해 모두 응답한 사람 중 2008년 비자가. 가중 비율이며 명의는 알 수 없다.','Paired respondents in non-owner households in 2008. Weighted shares.'):L('연도별 유효 응답자의 가중 비율. 개인 명의는 확인할 수 없다.','Weighted shares among each year’s respondents. Household title only.'),paired?3:1)
  }
 function ribbons(pandemic){

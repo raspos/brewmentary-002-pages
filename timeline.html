@@ -6,7 +6,7 @@
 @media(max-width:680px){.hero{margin:20px 0}.hero figure{display:none}.intro p{font-size:14px}.control{gap:8px 10px}.control select{font-size:15px;padding:7px}.status{align-items:flex-start;flex-direction:column;margin-top:16px;gap:10px}.status>div:first-child{display:flex;align-items:center;gap:14px}.status small{font-size:12px}.group{justify-content:space-between;width:100%;gap:8px}.readout{min-width:0;flex:1}.readout strong{font-size:clamp(15px,4.2vw,21px)}.readout span{font-size:12px}.nav{gap:5px}.nav #play{min-width:66px}header{padding:8px 0;gap:5px}header b{font-size:10px;letter-spacing:1px}footer{flex-direction:column;gap:9px}.notes{font-size:13px}.control label{min-height:36px}}
 </style></head><body>
 <header><a href="index.html#paths" id="back"></a><b>BREWMENTARY 002</b><button id="lang"></button></header>
-<main><div class="row hero"><div class="intro"><h1 id="title"></h1><p id="lead"></p></div>
+<main><div class="row hero"><div class="intro"><h1 id="title"></h1><p id="lead"></p><a id="incomeLink" href="index.html#middle" style="font-size:.9em;color:#f2c4a0;text-decoration:underline;text-underline-offset:4px"></a></div>
 <figure><div class="heads" aria-hidden="true"><div class="faces" style="background-image:url(media/sun-ages.webp)"></div><div class="faces" style="background-image:url(media/jun-ages.webp)"></div></div><figcaption id="cast"></figcaption></figure></div>
 <div class="control"><select id="measure"></select><label id="realLabel"><input type="checkbox" id="real"><span id="money"></span></label><label><input type="checkbox" id="mid"><span id="middle"></span></label></div>
 <div class="status row"><div><h2 id="year"></h2><small id="unit"></small></div><div class="group" id="values" aria-live="polite"></div></div>
@@ -32,7 +32,9 @@ function localize(){
  txt("title","같은 임금대에서 출발한 26년","Similar wages, 26 years apart");
  txt("back","← 본편 5장","← Chapter 5");
  txt("lang","EN","한국어");aria($("lang"),"Switch to English","한국어로 전환");
- txt("lead","1998년 월급이 70만~100만 원이었던 20대 가운데 247명을 2024년 가구 주요순자산으로 나눴습니다. 하위 71명, 가운데 108명, 상위 68명의 기록을 한 해씩 짚어 봅니다.","We grouped 247 people who were in their twenties and earned ₩700,000–₩1 million a month in 1998 by their household net assets in 2024. Follow all three groups year by year, with 71 people in the lower group, 108 in the middle and 68 in the upper.");
+ txt("lead","1998년 월급이 70만~100만 원이던 20대 247명을 2024년 가구 주요 순자산으로 나눴습니다. 하위 71명, 가운데 108명, 상위 68명입니다. 이때 ‘가운데’는 자산 순위를 가리킵니다.","We ranked 247 people who were in their twenties earning ₩700,000–₩1 million a month in 1998 by household net wealth in 2024. The lower, middle and upper groups contain 71, 108 and 68 people. The middle refers to wealth rank.");
+ txt("incomeLink","전국 소득분포로 본 가운데는 어떻게 달라졌을까　↗","How did the middle change by income?　↗")
+ $("incomeLink").href="index.html?lang="+(en?"en":"ko")+"#middle"
  metric.innerHTML=t(["월평균 임금","취업 비율","임금근로자 중 상용 비율","자가 거주 비율","가구 주요순자산","가구 부채"],["Monthly wage","Employment share","Permanent share of wage workers","Owner-occupied housing","Household net assets¹","Household debt"]).map(x=>"<option>"+x+"</option>").join("");metric.selectedIndex=m;
  aria(metric,"지표","Measure");aria(range,"조사 연도","Survey year");aria($("prev"),"이전 연도","Previous year");aria($("next"),"다음 연도","Next year");
  txt("money","2024년 가격","2024 prices");txt("middle","가운데 108명","Middle 108");

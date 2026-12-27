@@ -38,6 +38,8 @@ const list=[
  [5,'faces','우리가 따라온 얼굴','The faces we followed',10],
  [6,'overlap','월급과 살림','Pay and wealth'],
  [6,'return','첫날의 사람들','Who answered again?'],
+ [6,'middle','가운데는 줄었을까','Has the middle shrunk?'],
+ [6,'youth','다시, 20대의 일터','Two cohorts in their twenties'],
  [6,'epilogue','1998년은 끝났는가','Did 1998 ever end?'],
  [6,'call','첫 월급 소식','Payday news'],
  [6,'month','한 달치','One month'],
@@ -63,8 +65,8 @@ const auto=$('#auto')
 const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
 // Leave a full reading beat at every change of measure. Never show a
 // post-crisis comparison before the corresponding news in the next reel.
-const linger={people:22,windows:12,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:26,overlap:24,return:21,wages:14}
-const measures={people:[1,2,3],wages:[1],jobs:[1],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],overlap:[1,2],return:[1,2,3]}
+const linger={people:22,windows:12,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:26,overlap:24,return:21,wages:14,middle:30,youth:23}
+const measures={people:[1,2,3],wages:[1],jobs:[1],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],overlap:[1,2],return:[1,2,3],middle:[1,2],youth:[1]}
 const starts={earn:0,change:0,owners:0,portraits:0,paths:1998,overlap:0}
 function guide(host,id,step){
  if(id==='space'){
@@ -113,7 +115,7 @@ function armClock(){
  const words=host.querySelector('.passage-copy,.edition-copy')?.textContent.trim()
  const paper=host.querySelector('.inkroom')
  const reading=words?Math.min(29,Math.max(paper?12:11,(paper?4.2:2.8)+(en?words.split(/\s+/).length/3:words.length/9))):0
- const duration=current>=codaAt?[3450,6950,6950,7350,6650,13500][i-codaAt]:1000*(reading||linger[id]||15)
+ const duration=current>=codaAt?[3450,6950,6950,7350,6650,15500][i-codaAt]:1000*(reading||linger[id]||15)
  // Re-enter a chart from the expanded timeline at its selected survey year.
  const picked=id==='paths'&&host.querySelector('.tr05-graph input[data-picked="1"]')
  const elapsedSteps=picked?measures.paths.filter(y=>y<=+picked.value).length:0
@@ -182,9 +184,9 @@ function countdown(){
  idle=setTimeout(countdown,Math.max(45,resumeAt-performance.now()-(count-1)*1000+10))
 }
 function explore(e){
- if(!e.isTrusted||(!continuous&&!waiting)||document.body.dataset.mode!=='graphic'||reduced.matches)return
+ if(!e.isTrusted||(!continuous&&!waiting)||document.body.dataset.mode!=='graphic')return
  if(!e.target.closest('.stage.ready :is(button,input,canvas,[data-branch],[role=slider])'))return
- if(e.target.closest('.inkroom,[data-run]')){manual();return}
+ if(reduced.matches||e.target.closest('.inkroom,[data-run]')){manual();return}
  if(continuous){
   setAuto(false)
   waiting=true
@@ -337,7 +339,7 @@ function updateUI(){
  $('#contents span').textContent=L('목차','Scenes')
  accessible($('#contents'),L('목차','Scenes'));accessible($('#closeMenu'),L('닫기','Close'))
  $('#menuitems').innerHTML=names.map((nm,ch)=>'<div class="menu-section"><button data-idx="'+chapterStarts[ch]+'"><b>'+(ch===6?'EP':number(ch))+'</b>'+nm[+en]+'</button><div>'+list.map((r,i)=>i&&r[0]===ch?'<button data-idx="'+i+'" '+(i===current?'aria-current="step"':'')+'><em>'+(film(i)?'▷':cut(i)?'≡':'◇')+'</em>'+label(i)+'</button>':'').join('')+'</div></div>').join('')+
- '<div class="further"><a href="story.html'+(en?'?lang=en':'')+'">'+L('이야기 전문','Read the story')+'</a><a href="cast.html">'+L('인물 시트','Characters')+'</a><a href="methods.html">'+L('자료와 방법','Methods · KO')+'</a><a href="sources.html">'+L('지면 출처','Source list · KO')+'</a></div>'
+ '<div class="further"><a href="story.html'+(en?'?lang=en':'')+'">'+L('이야기 전문','Read the story')+'</a><a href="context12.html'+(en?'?lang=en':'')+'">'+L('소득과 다음 세대','Income and youth')+'</a><a href="cast.html">'+L('인물 시트','Characters')+'</a><a href="methods.html">'+L('자료와 방법','Methods · KO')+'</a><a href="sources.html">'+L('지면 출처','Source list · KO')+'</a></div>'
  $$('#progress button').forEach((e,i)=>{accessible(e,label(i+1));e.classList.toggle('past',i+1<current);e.setAttribute('aria-current',i+1===current?'step':'false')})
  $('#back').innerHTML=arrow+'<span>'+L('이전','Back')+'</span>';accessible($('#back'),L('이전 장면','Previous scene'))
  $('#next').innerHTML='<span>'+(cut(current)?cut(current).hint[+en]:current===list.length-1?L('처음으로','Restart'):(current>=codaAt&&current<list.length-2?L('다음 문장','Next line'):film(current+1)?L('다음 영상','Next film'):L('다음 장면','Next scene')))+'</span>'+arrow
@@ -423,6 +425,7 @@ function activate(i,force=false){
  else if(i>=codaAt)coda.show(i-codaAt,en,sound)
  else if(id==='dateline')cleanup=window.buildPrint(host,id,en,cut(i))
  else if(cut(i))window.storyCuts.render(host,id,en)
+ else if(id==='middle'||id==='youth')window.buildContext12(host,id,en)
  else if(id==='overlap')window.buildDistribution(host,en)
  else if(id.startsWith('press'))cleanup=window.buildPrint(host,id,en)
  else if(id==='space')cleanup=window.buildSpace03(host,en)

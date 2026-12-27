@@ -5,7 +5,7 @@ const pages=[
  {
   after:'news',id:'dateline',name:['뉴스가 끝난 뒤','After the news'],date:['1997년 11월 22일','22 November 1997'],style:'front',hint:['첫 조사','First survey'],
   title:['뉴스에는 날짜가 남는다.','A news story carries a date.'],
-  body:['밤사이 텔레비전에서 들은 소식이 이튿날 아침 신문에 실렸다. 그 위기가 한 집의 살림에서 언제 끝났는지는 어디에 남을까.','That night’s news made the morning paper. Where would you look for the day the crisis finally ended in someone’s home?'],
+  body:['밤사이 텔레비전에서 들은 소식이 이튿날 아침 신문에 실렸다. 연간 실업률은 1997년 2.6%에서 이듬해 7.0%로 뛰었다. 한 집의 살림에서 위기가 끝난 날은 어디에 남을까.','That night’s news made the morning paper. Unemployment rose from 2.6% in 1997 to 7.0% in 1998. Where would you look for the day the crisis ended in someone’s home?'],
   tail:['이듬해 한국노동패널이 처음 만난 20대의 기록을 따라간다. 선영과 준호는 그 기록을 바탕으로 만든 가상인물이다.','The Korean Labor and Income Panel Study began the next year. Alongside two fictional characters, Sun-young and Jun-ho, we follow the people who were then in their twenties.']
  },
  {
@@ -31,8 +31,8 @@ const pages=[
   art:['media/page-stop.webp'],style:'nocturne',hint:['그날의 1면','Front page'],
   alt:['비가 갠 저녁, 사람들이 정류장에 줄을 서 있고 버스가 들어온다.','An evening bus pulls up beside a line of commuters.'],
   title:['누가 일터를 옮겼는지,\n정류장에서는 알 수 없다.','At a bus stop, you can’t tell\nwho changed jobs.'],
-  body:['2007년에 일하고 이듬해에도 응답한 사람들 가운데, 가구 순자산 하위와 상위 집단 모두 약 96%가 여전히 일하고 있었다.','Among those working in 2007 who answered again in 2008, about 96% in both the lower and upper wealth groups were still working.'],
-  tail:['주된 일자리까지 같았던 비율은 하위 65.1%, 상위 86.0%였다. 두 집단의 그해 면접 117건 중 106건은 9월 17일 신문이 나오기 전에 끝났다.','The shares in the same main job were 65.1% and 86.0%. Of 117 interviews in the two groups, 106 took place before the September 17 edition appeared.'],
+  body:['2007년에 일하고 이듬해에도 응답한 사람들. 하위·가운데·상위 세 집단에서 94% 이상이 다시 일하고 있었다. 주된 일자리까지 같았던 비율은 각각 65.1%, 86.4%, 86.0%였다.','Among those working in 2007 who answered in 2008, over 94% in each group were working again. In order of household wealth, 65.1%, 86.4% and 86.0% were in the same main job.'],
+  tail:['달력도 함께 봐야 한다. 하위와 상위 집단의 그해 면접 117건 중 106건은 9월 17일 신문이 나오기 전에 끝났다.','Timing matters. In the lower and upper groups, 106 of the year’s 117 interviews were over before the September 17 edition appeared.'],
   note:['2024년 가구 주요 순자산 기준 · 가중 비율','Grouped by 2024 household net wealth · Weighted shares'],source:'chapter02.html'
  },
  {
@@ -71,9 +71,17 @@ const pages=[
   after:'portraits',id:'samepay',name:['같은 350만 원','The same ₩3.5 million'],date:['2024년　다시 월급날','2024　Payday again'],
   style:'typeset',hint:['26년의 기록','Trace 26 years'],
   title:['350만 원.','₩3.5 million.'],
-  body:['2024년, 가구 주요 순자산이 가운데인 집단과 상위 집단의 월임금 중앙값이 같았다.','In the middle and upper groups by household net wealth in 2024, wage earners had exactly the same median monthly pay.'],
-  tail:['가구 주요 순자산 중앙값은 각각 3억 원과 7억 원이었다. 이 두 집단을 나눈 기준은 마지막 해의 순자산이다. 월급은 그전에도 비슷했을까.','Median household net wealth was ₩300 million and ₩700 million. We used that final measure to form the groups. Looking back, had their pay always been so close?'],
+  body:['2024년, 가구 주요 순자산 가운데 집단과 상위 집단에서 월급을 받은 사람들의 월임금 중앙값은 같았다.','In the middle and upper groups by household net wealth in 2024, wage earners had exactly the same median monthly pay.'],
+  tail:['가구 주요 순자산 중앙값은 각각 3억 원과 7억 원이었다. 월급을 받은 사람끼리만 비교해도 3억 원과 6억 1,900만 원이었다. 월급은 그전에도 비슷했을까.','Median household net wealth was ₩300 million and ₩700 million. Among wage earners alone, it was ₩300 million and ₩619 million. Had their pay always been so close?'],
   note:['가중중앙값 · 임금 응답 75명과 39명 · 가구 자산 응답 108명과 68명','Weighted medians · Pay responses 75 and 39 · Wealth responses 108 and 68'],source:'chapter05.html'
+ },
+ {
+  after:'middle',id:'stay',name:['내년에도 그 자리에','Still there next year?'],date:['2023 — 2024　개인 소득 순위','2023 — 2024　Individual income ranks'],
+  style:'typeset',hint:['다시, 20대','In their twenties'],
+  title:['그 안에 있던 사람도\n그대로였을까.','Did the same people\nstay in the middle?'],
+  body:['가구에서 개인으로 눈을 돌렸다. 두 해 모두 근로소득이나 사업소득을 신고한 사람을 해마다 소득순으로 다섯 등분했다. 2023년 세 번째 칸에 있던 사람 중 이듬해에도 그 칸에 남은 비율은 57.6%였다.','Now rank people with reported earnings from work or business in both years into five equal groups. Of those in the third group in 2023, 57.6% were there again a year later.'],
+  tail:['가구의 생활수준은 이 순위만으로 알 수 없다. 월급 봉투를 받던 두 사람의 나이로 돌아가, 일터가 어떻게 바뀌었는지 보자.','A person’s rank tells us little about life at home. Return to the age Sun-young and Jun-ho were on payday. Who was still going to the same job a year later?'],
+  note:['국가데이터처 소득이동통계 · 15세 이상 · 세전 개인소득 3분위 잔류율','Income Mobility Statistics · Ages 15+ · Third quintile of individual pretax earnings'],source:'context12.html#mobility'
  },
  {
   after:'faces',id:'crowd',name:['두 사람 뒤의 사람들','Behind the two faces'],date:['에필로그','Epilogue'],
@@ -101,7 +109,7 @@ function render(host,id,en){
  host.innerHTML='<article class="passage '+page.style+'">'+picture+
   '<div class="passage-copy"><div class="passage-date">'+page.date[n]+'</div>'+
   '<h2>'+read(page.title)+'</h2><p>'+read(page.body)+'</p><p>'+read(page.tail)+'</p></div>'+
-  '<footer><span>'+note+'</span>'+(page.source?'<a href="'+page.source+'" target="_blank" rel="noopener">'+L('자료와 방법 ↗','Methods ↗')+'</a>':'')+'</footer></article>'
+  '<footer><span>'+note+'</span>'+(page.source?'<a href="'+(en&&page.id==='stay'?'context12.html?lang=en#mobility':page.source)+'" target="_blank" rel="noopener">'+L('자료와 방법 ↗','Methods ↗')+'</a>':'')+'</footer></article>'
 }
 window.storyCuts={insert,render,find:id=>byId.get(id)}
 })()
