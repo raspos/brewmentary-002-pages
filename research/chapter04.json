@@ -1,0 +1,851 @@
+{
+  "release": 27,
+  "weight": "w27p_l",
+  "money_unit": "nominal_10000_KRW",
+  "grouping": "household_net_asset_proxy_2024",
+  "sample": 247,
+  "groups": {
+    "lower": 71,
+    "middle": 108,
+    "upper": 68
+  },
+  "net_2024_cutoffs": [
+    15000.0,
+    48672.0
+  ],
+  "years": {
+    "2019": {
+      "lower": {
+        "respondents": 67,
+        "distinct_hh": 67,
+        "head_or_spouse": 65,
+        "child_of_head": 2,
+        "working_n": 67,
+        "working_weighted_pct": 75.3647,
+        "working_kish_n": 34.685,
+        "pay_n": 47,
+        "pay_kish_n": 39.603,
+        "pay_weighted_median": 240.0,
+        "pay_weighted_real2024": 275.503,
+        "net_n": 66,
+        "net_kish_n": 34.043,
+        "net_weighted_median": 4700.0,
+        "net_weighted_real2024": 5395.271,
+        "debt_n": 66,
+        "debt_kish_n": 34.043,
+        "debt_weighted_median": 300.0,
+        "debt_weighted_real2024": 344.379,
+        "positive_debt_weighted_pct": 52.8977
+      },
+      "middle": {
+        "respondents": 101,
+        "distinct_hh": 100,
+        "head_or_spouse": 98,
+        "child_of_head": 3,
+        "working_n": 101,
+        "working_weighted_pct": 78.1891,
+        "working_kish_n": 49.691,
+        "pay_n": 69,
+        "pay_kish_n": 35.011,
+        "pay_weighted_median": 300.0,
+        "pay_weighted_real2024": 344.379,
+        "net_n": 93,
+        "net_kish_n": 46.129,
+        "net_weighted_median": 18500.0,
+        "net_weighted_real2024": 21236.704,
+        "debt_n": 101,
+        "debt_kish_n": 49.691,
+        "debt_weighted_median": 0.0,
+        "debt_weighted_real2024": 0.0,
+        "positive_debt_weighted_pct": 42.2902
+      },
+      "upper": {
+        "respondents": 63,
+        "distinct_hh": 63,
+        "head_or_spouse": 58,
+        "child_of_head": 5,
+        "working_n": 63,
+        "working_weighted_pct": 74.2757,
+        "working_kish_n": 42.549,
+        "pay_n": 31,
+        "pay_kish_n": 20.861,
+        "pay_weighted_median": 315.0,
+        "pay_weighted_real2024": 361.598,
+        "net_n": 60,
+        "net_kish_n": 40.627,
+        "net_weighted_median": 42700.0,
+        "net_weighted_real2024": 49016.609,
+        "debt_n": 63,
+        "debt_kish_n": 42.549,
+        "debt_weighted_median": 1700.0,
+        "debt_weighted_real2024": 1951.481,
+        "positive_debt_weighted_pct": 55.7155
+      }
+    },
+    "2020": {
+      "lower": {
+        "respondents": 68,
+        "distinct_hh": 68,
+        "head_or_spouse": 65,
+        "child_of_head": 3,
+        "working_n": 68,
+        "working_weighted_pct": 74.6009,
+        "working_kish_n": 35.3,
+        "pay_n": 48,
+        "pay_kish_n": 40.544,
+        "pay_weighted_median": 250.0,
+        "pay_weighted_real2024": 285.45,
+        "net_n": 67,
+        "net_kish_n": 34.425,
+        "net_weighted_median": 4000.0,
+        "net_weighted_real2024": 4567.2,
+        "debt_n": 68,
+        "debt_kish_n": 35.3,
+        "debt_weighted_median": 700.0,
+        "debt_weighted_real2024": 799.26,
+        "positive_debt_weighted_pct": 57.7088
+      },
+      "middle": {
+        "respondents": 101,
+        "distinct_hh": 100,
+        "head_or_spouse": 99,
+        "child_of_head": 2,
+        "working_n": 101,
+        "working_weighted_pct": 83.7263,
+        "working_kish_n": 49.983,
+        "pay_n": 72,
+        "pay_kish_n": 34.038,
+        "pay_weighted_median": 290.0,
+        "pay_weighted_real2024": 331.122,
+        "net_n": 92,
+        "net_kish_n": 45.69,
+        "net_weighted_median": 20080.0,
+        "net_weighted_real2024": 22927.344,
+        "debt_n": 100,
+        "debt_kish_n": 49.324,
+        "debt_weighted_median": 0.0,
+        "debt_weighted_real2024": 0.0,
+        "positive_debt_weighted_pct": 47.2946
+      },
+      "upper": {
+        "respondents": 61,
+        "distinct_hh": 61,
+        "head_or_spouse": 56,
+        "child_of_head": 5,
+        "working_n": 61,
+        "working_weighted_pct": 74.9094,
+        "working_kish_n": 41.002,
+        "pay_n": 33,
+        "pay_kish_n": 21.397,
+        "pay_weighted_median": 340.0,
+        "pay_weighted_real2024": 388.212,
+        "net_n": 59,
+        "net_kish_n": 39.625,
+        "net_weighted_median": 45000.0,
+        "net_weighted_real2024": 51381.0,
+        "debt_n": 61,
+        "debt_kish_n": 41.002,
+        "debt_weighted_median": 5000.0,
+        "debt_weighted_real2024": 5709.0,
+        "positive_debt_weighted_pct": 68.1325
+      }
+    },
+    "2021": {
+      "lower": {
+        "respondents": 68,
+        "distinct_hh": 68,
+        "head_or_spouse": 64,
+        "child_of_head": 4,
+        "working_n": 68,
+        "working_weighted_pct": 74.3482,
+        "working_kish_n": 35.693,
+        "pay_n": 44,
+        "pay_kish_n": 36.127,
+        "pay_weighted_median": 240.0,
+        "pay_weighted_real2024": 267.348,
+        "net_n": 66,
+        "net_kish_n": 34.399,
+        "net_weighted_median": 5000.0,
+        "net_weighted_real2024": 5569.756,
+        "debt_n": 67,
+        "debt_kish_n": 35.058,
+        "debt_weighted_median": 500.0,
+        "debt_weighted_real2024": 556.976,
+        "positive_debt_weighted_pct": 53.4336
+      },
+      "middle": {
+        "respondents": 106,
+        "distinct_hh": 104,
+        "head_or_spouse": 103,
+        "child_of_head": 3,
+        "working_n": 106,
+        "working_weighted_pct": 77.4534,
+        "working_kish_n": 52.924,
+        "pay_n": 74,
+        "pay_kish_n": 38.339,
+        "pay_weighted_median": 300.0,
+        "pay_weighted_real2024": 334.185,
+        "net_n": 99,
+        "net_kish_n": 49.732,
+        "net_weighted_median": 23500.0,
+        "net_weighted_real2024": 26177.854,
+        "debt_n": 106,
+        "debt_kish_n": 52.924,
+        "debt_weighted_median": 500.0,
+        "debt_weighted_real2024": 556.976,
+        "positive_debt_weighted_pct": 51.2797
+      },
+      "upper": {
+        "respondents": 63,
+        "distinct_hh": 63,
+        "head_or_spouse": 58,
+        "child_of_head": 5,
+        "working_n": 63,
+        "working_weighted_pct": 81.3007,
+        "working_kish_n": 42.661,
+        "pay_n": 37,
+        "pay_kish_n": 24.6,
+        "pay_weighted_median": 315.0,
+        "pay_weighted_real2024": 350.895,
+        "net_n": 58,
+        "net_kish_n": 39.815,
+        "net_weighted_median": 62900.0,
+        "net_weighted_real2024": 70067.532,
+        "debt_n": 63,
+        "debt_kish_n": 42.661,
+        "debt_weighted_median": 900.0,
+        "debt_weighted_real2024": 1002.556,
+        "positive_debt_weighted_pct": 54.6214
+      }
+    },
+    "2022": {
+      "lower": {
+        "respondents": 66,
+        "distinct_hh": 66,
+        "head_or_spouse": 62,
+        "child_of_head": 4,
+        "working_n": 66,
+        "working_weighted_pct": 78.8232,
+        "working_kish_n": 34.434,
+        "pay_n": 40,
+        "pay_kish_n": 32.98,
+        "pay_weighted_median": 280.0,
+        "pay_weighted_real2024": 296.792,
+        "net_n": 66,
+        "net_kish_n": 34.434,
+        "net_weighted_median": 4900.0,
+        "net_weighted_real2024": 5193.854,
+        "debt_n": 66,
+        "debt_kish_n": 34.434,
+        "debt_weighted_median": 0.0,
+        "debt_weighted_real2024": 0.0,
+        "positive_debt_weighted_pct": 48.8834
+      },
+      "middle": {
+        "respondents": 102,
+        "distinct_hh": 100,
+        "head_or_spouse": 99,
+        "child_of_head": 2,
+        "working_n": 102,
+        "working_weighted_pct": 80.0021,
+        "working_kish_n": 50.813,
+        "pay_n": 72,
+        "pay_kish_n": 34.264,
+        "pay_weighted_median": 350.0,
+        "pay_weighted_real2024": 370.99,
+        "net_n": 96,
+        "net_kish_n": 46.879,
+        "net_weighted_median": 25000.0,
+        "net_weighted_real2024": 26499.257,
+        "debt_n": 102,
+        "debt_kish_n": 50.813,
+        "debt_weighted_median": 0.0,
+        "debt_weighted_real2024": 0.0,
+        "positive_debt_weighted_pct": 49.4368
+      },
+      "upper": {
+        "respondents": 63,
+        "distinct_hh": 63,
+        "head_or_spouse": 58,
+        "child_of_head": 5,
+        "working_n": 63,
+        "working_weighted_pct": 80.4972,
+        "working_kish_n": 42.799,
+        "pay_n": 36,
+        "pay_kish_n": 24.334,
+        "pay_weighted_median": 340.0,
+        "pay_weighted_real2024": 360.39,
+        "net_n": 58,
+        "net_kish_n": 39.742,
+        "net_weighted_median": 71000.0,
+        "net_weighted_real2024": 75257.891,
+        "debt_n": 63,
+        "debt_kish_n": 42.799,
+        "debt_weighted_median": 2300.0,
+        "debt_weighted_real2024": 2437.932,
+        "positive_debt_weighted_pct": 55.0047
+      }
+    }
+  },
+  "pairs": {
+    "2019-2020": {
+      "lower": {
+        "prior_working_n": 57,
+        "prior_working_kish_n": 47.984,
+        "working_n": 55,
+        "working_weighted_pct": 95.7569,
+        "same_main_job_n": 50,
+        "same_main_job_weighted_pct": 85.3761,
+        "same_main_job_unweighted_pct": 87.7193
+      },
+      "middle": {
+        "prior_working_n": 78,
+        "prior_working_kish_n": 39.766,
+        "working_n": 75,
+        "working_weighted_pct": 96.6967,
+        "same_main_job_n": 65,
+        "same_main_job_weighted_pct": 82.7839,
+        "same_main_job_unweighted_pct": 83.3333
+      },
+      "upper": {
+        "prior_working_n": 39,
+        "prior_working_kish_n": 26.4,
+        "working_n": 38,
+        "working_weighted_pct": 96.5885,
+        "same_main_job_n": 35,
+        "same_main_job_weighted_pct": 90.7855,
+        "same_main_job_unweighted_pct": 89.7436
+      }
+    },
+    "2020-2021": {
+      "lower": {
+        "prior_working_n": 56,
+        "prior_working_kish_n": 47.241,
+        "working_n": 51,
+        "working_weighted_pct": 89.7079,
+        "same_main_job_n": 43,
+        "same_main_job_weighted_pct": 75.3198,
+        "same_main_job_unweighted_pct": 76.7857
+      },
+      "middle": {
+        "prior_working_n": 84,
+        "prior_working_kish_n": 39.438,
+        "working_n": 81,
+        "working_weighted_pct": 91.5251,
+        "same_main_job_n": 78,
+        "same_main_job_weighted_pct": 84.9725,
+        "same_main_job_unweighted_pct": 92.8571
+      },
+      "upper": {
+        "prior_working_n": 43,
+        "prior_working_kish_n": 28.205,
+        "working_n": 42,
+        "working_weighted_pct": 98.8507,
+        "same_main_job_n": 41,
+        "same_main_job_weighted_pct": 97.1154,
+        "same_main_job_unweighted_pct": 95.3488
+      }
+    },
+    "2021-2022": {
+      "lower": {
+        "prior_working_n": 54,
+        "prior_working_kish_n": 42.21,
+        "working_n": 54,
+        "working_weighted_pct": 100.0,
+        "same_main_job_n": 48,
+        "same_main_job_weighted_pct": 88.7038,
+        "same_main_job_unweighted_pct": 88.8889
+      },
+      "middle": {
+        "prior_working_n": 81,
+        "prior_working_kish_n": 41.462,
+        "working_n": 77,
+        "working_weighted_pct": 93.5939,
+        "same_main_job_n": 70,
+        "same_main_job_weighted_pct": 86.1649,
+        "same_main_job_unweighted_pct": 86.4198
+      },
+      "upper": {
+        "prior_working_n": 46,
+        "prior_working_kish_n": 30.908,
+        "working_n": 44,
+        "working_weighted_pct": 97.3158,
+        "same_main_job_n": 43,
+        "same_main_job_weighted_pct": 95.7495,
+        "same_main_job_unweighted_pct": 93.4783
+      }
+    }
+  },
+  "changes": {
+    "2019-2020": {
+      "lower": {
+        "pay": {
+          "n": 45,
+          "kish_n": 37.772,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -1.103,
+          "pay_delta_unweighted_median": 0.0
+        },
+        "net": {
+          "n": 65,
+          "kish_n": 33.174,
+          "net_delta_median": 40.0,
+          "net_delta_real2024_median": 43.772,
+          "net_delta_unweighted_median": 40.0
+        },
+        "debt": {
+          "n": 66,
+          "kish_n": 34.043,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 67,
+        "joint": {
+          "n": 43,
+          "kish_n": 35.874,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -1.103,
+          "pay_delta_unweighted_median": 0.0,
+          "net_delta_median": 100.0,
+          "net_delta_real2024_median": 120.31,
+          "net_delta_unweighted_median": 260.0
+        },
+        "joint_head_or_spouse": {
+          "n": 41,
+          "kish_n": 33.954,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -0.49,
+          "pay_delta_unweighted_median": 0.0,
+          "net_delta_median": 100.0,
+          "net_delta_real2024_median": 120.31,
+          "net_delta_unweighted_median": 260.0
+        }
+      },
+      "middle": {
+        "pay": {
+          "n": 64,
+          "kish_n": 32.013,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -1.839,
+          "pay_delta_unweighted_median": 0.0
+        },
+        "net": {
+          "n": 86,
+          "kish_n": 42.492,
+          "net_delta_median": 0.0,
+          "net_delta_real2024_median": 0.0,
+          "net_delta_unweighted_median": 500.0
+        },
+        "debt": {
+          "n": 96,
+          "kish_n": 46.879,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 97,
+        "joint": {
+          "n": 56,
+          "kish_n": 28.789,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -1.839,
+          "pay_delta_unweighted_median": 0.0,
+          "net_delta_median": 800.0,
+          "net_delta_real2024_median": 793.906,
+          "net_delta_unweighted_median": 1000.0
+        },
+        "joint_head_or_spouse": {
+          "n": 54,
+          "kish_n": 27.132,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -1.839,
+          "pay_delta_unweighted_median": 0.0,
+          "net_delta_median": 500.0,
+          "net_delta_real2024_median": 451.366,
+          "net_delta_unweighted_median": 1000.0
+        }
+      },
+      "upper": {
+        "pay": {
+          "n": 28,
+          "kish_n": 18.231,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -1.594,
+          "pay_delta_unweighted_median": 0.0
+        },
+        "net": {
+          "n": 56,
+          "kish_n": 37.569,
+          "net_delta_median": 1500.0,
+          "net_delta_real2024_median": 1473.632,
+          "net_delta_unweighted_median": 2250.0
+        },
+        "debt": {
+          "n": 60,
+          "kish_n": 40.352,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 60,
+        "joint": {
+          "n": 26,
+          "kish_n": 16.771,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -1.594,
+          "pay_delta_unweighted_median": 0.0,
+          "net_delta_median": 0.0,
+          "net_delta_real2024_median": -155.455,
+          "net_delta_unweighted_median": 3350.0
+        },
+        "joint_head_or_spouse": {
+          "n": 23,
+          "kish_n": 14.474,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -2.084,
+          "pay_delta_unweighted_median": 0.0,
+          "net_delta_median": 0.0,
+          "net_delta_real2024_median": -155.455,
+          "net_delta_unweighted_median": 3700.0
+        }
+      }
+    },
+    "2019-2021": {
+      "lower": {
+        "pay": {
+          "n": 39,
+          "kish_n": 33.152,
+          "pay_delta_median": 5.0,
+          "pay_delta_real2024_median": -0.753,
+          "pay_delta_unweighted_median": 7.0
+        },
+        "net": {
+          "n": 64,
+          "kish_n": 32.953,
+          "net_delta_median": 20.0,
+          "net_delta_real2024_median": 11.746,
+          "net_delta_unweighted_median": 487.5
+        },
+        "debt": {
+          "n": 65,
+          "kish_n": 33.617,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 66,
+        "joint": {
+          "n": 38,
+          "kish_n": 32.228,
+          "pay_delta_median": 5.0,
+          "pay_delta_real2024_median": -0.753,
+          "pay_delta_unweighted_median": 6.0,
+          "net_delta_median": 700.0,
+          "net_delta_real2024_median": 421.061,
+          "net_delta_unweighted_median": 800.0
+        },
+        "joint_head_or_spouse": {
+          "n": 36,
+          "kish_n": 30.308,
+          "pay_delta_median": 7.0,
+          "pay_delta_real2024_median": -0.716,
+          "pay_delta_unweighted_median": 8.5,
+          "net_delta_median": 900.0,
+          "net_delta_real2024_median": 421.061,
+          "net_delta_unweighted_median": 800.0
+        }
+      },
+      "middle": {
+        "pay": {
+          "n": 65,
+          "kish_n": 32.553,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -6.796,
+          "pay_delta_unweighted_median": 10.0
+        },
+        "net": {
+          "n": 91,
+          "kish_n": 44.842,
+          "net_delta_median": 2500.0,
+          "net_delta_real2024_median": 2124.221,
+          "net_delta_unweighted_median": 3100.0
+        },
+        "debt": {
+          "n": 101,
+          "kish_n": 49.691,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 101,
+        "joint": {
+          "n": 57,
+          "kish_n": 28.952,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -6.796,
+          "pay_delta_unweighted_median": 10.0,
+          "net_delta_median": 2700.0,
+          "net_delta_real2024_median": 2428.101,
+          "net_delta_unweighted_median": 3100.0
+        },
+        "joint_head_or_spouse": {
+          "n": 54,
+          "kish_n": 26.737,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -6.796,
+          "pay_delta_unweighted_median": 10.0,
+          "net_delta_median": 2500.0,
+          "net_delta_real2024_median": 2428.101,
+          "net_delta_unweighted_median": 3050.0
+        }
+      },
+      "upper": {
+        "pay": {
+          "n": 29,
+          "kish_n": 19.112,
+          "pay_delta_median": 0.0,
+          "pay_delta_real2024_median": -5.606,
+          "pay_delta_unweighted_median": 0.0
+        },
+        "net": {
+          "n": 54,
+          "kish_n": 37.146,
+          "net_delta_median": 20200.0,
+          "net_delta_real2024_median": 21050.923,
+          "net_delta_unweighted_median": 21402.5
+        },
+        "debt": {
+          "n": 61,
+          "kish_n": 41.063,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 61,
+        "joint": {
+          "n": 24,
+          "kish_n": 16.105,
+          "pay_delta_median": 2.0,
+          "pay_delta_real2024_median": -5.134,
+          "pay_delta_unweighted_median": 1.0,
+          "net_delta_median": 15700.0,
+          "net_delta_real2024_median": 16955.568,
+          "net_delta_unweighted_median": 17750.0
+        },
+        "joint_head_or_spouse": {
+          "n": 22,
+          "kish_n": 14.235,
+          "pay_delta_median": 20.0,
+          "pay_delta_real2024_median": 13.445,
+          "pay_delta_unweighted_median": 3.5,
+          "net_delta_median": 15700.0,
+          "net_delta_real2024_median": 16955.568,
+          "net_delta_unweighted_median": 17750.0
+        }
+      }
+    },
+    "2019-2022": {
+      "lower": {
+        "pay": {
+          "n": 34,
+          "kish_n": 28.871,
+          "pay_delta_median": 27.0,
+          "pay_delta_real2024_median": 2.706,
+          "pay_delta_unweighted_median": 28.5
+        },
+        "net": {
+          "n": 63,
+          "kish_n": 32.356,
+          "net_delta_median": 500.0,
+          "net_delta_real2024_median": 26.611,
+          "net_delta_unweighted_median": 1000.0
+        },
+        "debt": {
+          "n": 63,
+          "kish_n": 32.356,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 64,
+        "joint": {
+          "n": 33,
+          "kish_n": 27.971,
+          "pay_delta_median": 17.0,
+          "pay_delta_real2024_median": 0.603,
+          "pay_delta_unweighted_median": 27.0,
+          "net_delta_median": 1400.0,
+          "net_delta_real2024_median": 1035.364,
+          "net_delta_unweighted_median": 1400.0
+        },
+        "joint_head_or_spouse": {
+          "n": 32,
+          "kish_n": 26.984,
+          "pay_delta_median": 27.0,
+          "pay_delta_real2024_median": 2.706,
+          "pay_delta_unweighted_median": 28.5,
+          "net_delta_median": 1400.0,
+          "net_delta_real2024_median": 1035.364,
+          "net_delta_unweighted_median": 1500.0
+        }
+      },
+      "middle": {
+        "pay": {
+          "n": 59,
+          "kish_n": 29.062,
+          "pay_delta_median": 20.0,
+          "pay_delta_real2024_median": -9.001,
+          "pay_delta_unweighted_median": 20.0
+        },
+        "net": {
+          "n": 85,
+          "kish_n": 40.95,
+          "net_delta_median": 7800.0,
+          "net_delta_real2024_median": 6667.527,
+          "net_delta_unweighted_median": 8000.0
+        },
+        "debt": {
+          "n": 96,
+          "kish_n": 47.023,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 96,
+        "joint": {
+          "n": 51,
+          "kish_n": 24.76,
+          "pay_delta_median": 20.0,
+          "pay_delta_real2024_median": -1.67,
+          "pay_delta_unweighted_median": 30.0,
+          "net_delta_median": 8730.0,
+          "net_delta_real2024_median": 6667.527,
+          "net_delta_unweighted_median": 8730.0
+        },
+        "joint_head_or_spouse": {
+          "n": 48,
+          "kish_n": 22.529,
+          "pay_delta_median": 20.0,
+          "pay_delta_real2024_median": -5.188,
+          "pay_delta_unweighted_median": 25.0,
+          "net_delta_median": 8730.0,
+          "net_delta_real2024_median": 7300.212,
+          "net_delta_unweighted_median": 8865.0
+        }
+      },
+      "upper": {
+        "pay": {
+          "n": 28,
+          "kish_n": 18.65,
+          "pay_delta_median": 30.0,
+          "pay_delta_real2024_median": 11.568,
+          "pay_delta_unweighted_median": 30.0
+        },
+        "net": {
+          "n": 52,
+          "kish_n": 35.194,
+          "net_delta_median": 32840.0,
+          "net_delta_real2024_median": 32051.01,
+          "net_delta_unweighted_median": 32920.0
+        },
+        "debt": {
+          "n": 59,
+          "kish_n": 39.336,
+          "debt_delta_median": 0.0,
+          "debt_delta_real2024_median": 0.0,
+          "debt_delta_unweighted_median": 0.0
+        },
+        "paired_n": 59,
+        "joint": {
+          "n": 25,
+          "kish_n": 16.724,
+          "pay_delta_median": 30.0,
+          "pay_delta_real2024_median": 11.568,
+          "pay_delta_unweighted_median": 30.0,
+          "net_delta_median": 28500.0,
+          "net_delta_real2024_median": 25883.54,
+          "net_delta_unweighted_median": 28500.0
+        },
+        "joint_head_or_spouse": {
+          "n": 21,
+          "kish_n": 13.408,
+          "pay_delta_median": 40.0,
+          "pay_delta_real2024_median": 12.85,
+          "pay_delta_unweighted_median": 30.0,
+          "net_delta_median": 21200.0,
+          "net_delta_real2024_median": 18715.493,
+          "net_delta_unweighted_median": 26100.0
+        }
+      }
+    }
+  },
+  "interviews": {
+    "2019": {
+      "respondents": 231,
+      "first_month": "2019-04",
+      "last_month": "2019-11",
+      "next_year_n": 0
+    },
+    "2020": {
+      "respondents": 230,
+      "first_month": "2020-05",
+      "last_month": "2021-01",
+      "next_year_n": 4,
+      "reference_date": "2020-02-21",
+      "before": 0,
+      "same_day": 0,
+      "after": 230
+    },
+    "2021": {
+      "respondents": 237,
+      "first_month": "2021-04",
+      "last_month": "2021-12",
+      "next_year_n": 0,
+      "reference_date": "2021-09-03",
+      "before": 184,
+      "same_day": 0,
+      "after": 53
+    },
+    "2022": {
+      "respondents": 231,
+      "first_month": "2022-04",
+      "last_month": "2022-12",
+      "next_year_n": 0
+    }
+  },
+  "interviews_two_tails": {
+    "2019": {
+      "respondents": 130,
+      "first_month": "2019-04",
+      "last_month": "2019-11",
+      "next_year_n": 0
+    },
+    "2020": {
+      "respondents": 129,
+      "first_month": "2020-05",
+      "last_month": "2021-01",
+      "next_year_n": 1,
+      "reference_date": "2020-02-21",
+      "before": 0,
+      "same_day": 0,
+      "after": 129
+    },
+    "2021": {
+      "respondents": 131,
+      "first_month": "2021-04",
+      "last_month": "2021-12",
+      "next_year_n": 0,
+      "reference_date": "2021-09-03",
+      "before": 104,
+      "same_day": 0,
+      "after": 27
+    },
+    "2022": {
+      "respondents": 129,
+      "first_month": "2022-04",
+      "last_month": "2022-12",
+      "next_year_n": 0
+    }
+  }
+}

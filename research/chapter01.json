@@ -1,0 +1,111 @@
+{
+  "version": 27,
+  "base_year": 1998,
+  "money_unit": "nominal_10000_KRW",
+  "weight": "w27p_l",
+  "grouping_variable": "household_net_asset_proxy_2024",
+  "sample": {
+    "age20_29": 2697,
+    "child_of_head": 1789,
+    "age20_29_matched_2024": 1344,
+    "monthly_pay_70_to_100": 490,
+    "matched_2024": 269,
+    "net_2024_available": 247
+  },
+  "net_2024_cutoffs": [
+    15000.0,
+    48672.0
+  ],
+  "groups": {
+    "lower": {
+      "respondents": 71,
+      "distinct_households": 69,
+      "child_of_head": 48,
+      "monthly_pay_n": 71,
+      "monthly_pay_q25_q50_q75": [
+        75.0,
+        80.0,
+        90.0
+      ],
+      "tenure_n": 71,
+      "tenure_weighted_pct": {
+        "owner": 43.5122,
+        "jeonse": 36.3119,
+        "monthly_rent": 10.7422,
+        "other": 9.4337
+      },
+      "owner_n": 37,
+      "owner_unweighted_pct": 52.1127,
+      "market_value_among_owners": {
+        "eligible_n": 37,
+        "valid_n": 32,
+        "weighted_median": 6000.0
+      },
+      "deposit_among_jeonse": {
+        "eligible_n": 21,
+        "valid_n": 21,
+        "weighted_median": 1500.0
+      }
+    },
+    "middle": {
+      "respondents": 108,
+      "distinct_households": 105,
+      "child_of_head": 78,
+      "monthly_pay_n": 108,
+      "monthly_pay_q25_q50_q75": [
+        75.0,
+        80.0,
+        90.0
+      ],
+      "tenure_n": 108,
+      "tenure_weighted_pct": {
+        "owner": 62.9661,
+        "jeonse": 27.8313,
+        "monthly_rent": 6.0385,
+        "other": 3.164
+      },
+      "owner_n": 64,
+      "owner_unweighted_pct": 59.2593,
+      "market_value_among_owners": {
+        "eligible_n": 64,
+        "valid_n": 59,
+        "weighted_median": 7000.0
+      },
+      "deposit_among_jeonse": {
+        "eligible_n": 34,
+        "valid_n": 34,
+        "weighted_median": 3000.0
+      }
+    },
+    "upper": {
+      "respondents": 68,
+      "distinct_households": 66,
+      "child_of_head": 51,
+      "monthly_pay_n": 68,
+      "monthly_pay_q25_q50_q75": [
+        80.0,
+        85.0,
+        100.0
+      ],
+      "tenure_n": 68,
+      "tenure_weighted_pct": {
+        "owner": 65.408,
+        "jeonse": 29.8639,
+        "monthly_rent": 2.8028,
+        "other": 1.9253
+      },
+      "owner_n": 43,
+      "owner_unweighted_pct": 63.2353,
+      "market_value_among_owners": {
+        "eligible_n": 43,
+        "valid_n": 39,
+        "weighted_median": 10000.0
+      },
+      "deposit_among_jeonse": {
+        "eligible_n": 21,
+        "valid_n": 21,
+        "weighted_median": 4000.0
+      }
+    }
+  }
+}

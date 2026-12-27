@@ -1,0 +1,383 @@
+(()=>{
+'use strict'
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
+const rail=$('#rail'),video=$('video'),movie=$('#theatre'),seek=$('#seek'),menu=$('#menu')
+const q=new URLSearchParams(location.search),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let en=q.get('lang')==='en',sound=false,cc=en,current=-1,cleanup=null,gesture=false,fromSeek=false,userPaused=false,token=0
+const L=(k,e)=>en?e:k,clock=s=>Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)
+const names=[['프롤로그','Prologue'],['1998년의 두 청년','Two young people'],['같은 시대의 다른 경로','Different paths'],['집이라는 변수','A place to live'],['다시 찾아온 위기','A crisis returns'],['26년 후','Twenty-six years later'],['에필로그','Epilogue']]
+const durations=[49,29,7,38,8.5,43,19,22,5,42,7]
+// Chapter, stable hash, Korean, English, optional independent film reel.
+const list=[
+ [0,'cover','끝나지 않은 1998년','The Year That Never Ended'],
+ [0,'news','1997년, 그날의 뉴스','The news that night',0],
+ [0,'people','2,697명에서 247명까지','From 2,697 to 247'],
+ [1,'payday','첫 월급날','The first payday',1],
+ [1,'wages','봉투 안의 월급','What was in the envelope?'],
+ [1,'keys','현관 열쇠','The key to the door',2],
+ [1,'windows','누구의 집이었을까','Whose home was it?'],
+ [2,'card','2003년 카드대란','The credit card crisis',3],
+ [2,'press03','카드사에 쏠린 눈','The credit card rescue'],
+ [2,'jobs','같은 일자리였을까','Still in the same job?'],
+ [2,'shock','2008년 금융위기','The global financial crisis',4],
+ [2,'press08','월가의 충격','The Wall Street shock'],
+ [2,'earn','10년 사이의 월급','Ten years of pay'],
+ [3,'home','창문을 지나서','Through the window',5],
+ [3,'space','집 안의 장부','Inside the apartment'],
+ [3,'curtain','두 집의 창가','Two windows',6],
+ [3,'owners','11년 뒤의 집','Eleven years later'],
+ [4,'empty','2020년의 빈자리','The empty seat',7],
+ [4,'press20','2020년 2월의 1면','February 2020'],
+ [4,'pandemic','두 번의 조사, 한 일자리','Two surveys, one job'],
+ [4,'market','2021년, 차창 밖','Outside the window',8],
+ [4,'press21','서울의 전셋값','Seoul deposits'],
+ [4,'change','109명의 두 장부','Two ledgers, 109 people'],
+ [5,'morning','두 사람의 아침','Two mornings',9],
+ [5,'portraits','스물여섯 해의 얼굴','Faces across 26 years'],
+ [5,'paths','26년의 궤적','Follow 26 years'],
+ [5,'faces','우리가 따라온 얼굴','The faces we followed',10],
+ [6,'overlap','월급과 살림','Pay and wealth'],
+ [6,'return','첫날의 사람들','Who answered again?'],
+ [6,'epilogue','1998년은 끝났는가','Did 1998 ever end?'],
+ [6,'call','첫 월급 소식','Payday news'],
+ [6,'month','한 달치','One month'],
+ [6,'nextmonth','다음 달','Next month'],
+ [6,'unwritten','적혀 있지 않은 것들','What went unwritten'],
+ [6,'tomorrow','오늘의 첫 월급','A first paycheck today'],
+ [6,'credits','만든 이들','Credits']
+]
+window.storyCuts.insert(list)
+const cut=i=>window.storyCuts.find(list[i]?.[1])
+const codaAt=list.findIndex(r=>r[1]==='epilogue')
+let coda
+const film=i=>Number.isInteger(list[i]?.[4]),label=i=>list[i][en?3:2],number=n=>('0'+n).slice(-2)
+const arrow='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h21m-8-8 8 8-8 8"/></svg>'
+const triangle='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3 21 12 6 21Z"/></svg>'
+const pause='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>'
+const accessible=(elem,str)=>{elem.setAttribute('aria-label',str);elem.title=str}
+
+// The same rail drives manual reading and the timed cut. Only the current beat
+// owns a clock. A single paused video prepares the next reel between scenes.
+let continuous=false,ticker=0,controlsTimer=0,remaining=0,deadline=0,release=null
+const auto=$('#auto')
+const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
+const linger={people:21,windows:16,jobs:20,pandemic:20,earn:17,owners:16,space:22,change:17,portraits:13,paths:25,overlap:21,return:16,wages:15}
+const measures={people:[1,2,3],wages:[1,0],jobs:[1,2],earn:[1,2],owners:[1],pandemic:[1,2],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],return:[1,2,3,0]}
+const starts={earn:0,change:0,owners:0,portraits:0,paths:1998}
+function guide(host,id,step){
+ if(id==='paths'){
+  const time=host.querySelector('.tr05-graph input')
+  if(time){time.value=step;time.dispatchEvent(new Event('input',{bubbles:true}))}
+  return
+ }
+ host.querySelector('.switches button[data-option="'+step+'"]')?.click()
+}
+function autoLabel(){
+ auto.setAttribute('aria-pressed',continuous)
+ const desc=continuous?L('자동 재생 정지','Pause autoplay'):L('자동 재생','Autoplay')
+ accessible(auto,desc)
+ auto.innerHTML=(continuous?pause:triangle)+'<span>'+desc+'</span>'
+ auto.hidden=current<=0||current===list.length-1
+ document.body.classList.toggle('continuous',continuous)
+}
+function stopClock(save){
+ if(save&&ticker)remaining=Math.max(1600,deadline-performance.now())
+ clearTimeout(ticker);ticker=0
+ document.body.classList.remove('timed')
+}
+function setAuto(on){
+ if(!on)stopClock(true)
+ continuous=on
+ autoLabel()
+ if(on)armClock()
+}
+function armClock(){
+ stopClock(false)
+ if(!continuous||film(current)||!current||document.hidden||menu.open)return
+ if(current>=list.length-1){setAuto(false);return}
+ const i=current,id=list[i][1],host=rail.children[i].firstElementChild
+ const words=host.querySelector('.passage-copy,.edition-copy')?.textContent.trim()
+ const reading=words?Math.min(26,Math.max(13,3+(en?words.split(/\s+/).length/3:words.length/10))):0
+ const duration=current>=codaAt?[3450,6950,6950,7350,6650,13500][i-codaAt]:1000*(reading||linger[id]||15)
+ // Re-enter a chart from the expanded timeline at its selected survey year.
+ const picked=id==='paths'&&host.querySelector('.tr05-graph input[data-picked="1"]')
+ const elapsedSteps=picked?measures.paths.filter(y=>y<=+picked.value).length:0
+ const ms=remaining||duration*(1-elapsedSteps/((measures[id]?.length||0)+1))
+ remaining=0;deadline=performance.now()+ms
+ document.body.style.setProperty('--hold',ms+'ms')
+ document.body.classList.add('timed')
+ const steps=measures[id]||[]
+ if(!picked&&ms===duration&&id in starts)guide(host,id,starts[id])
+ function advance(){
+  if(!continuous||current!==i||document.hidden||menu.open)return
+  const elapsed=duration-(deadline-performance.now())
+  const next=steps.findIndex((_,k)=>duration*(k+1)/(steps.length+1)>elapsed+40)
+  if(next<0){ticker=setTimeout(()=>{if(current===i&&continuous&&!menu.open&&!document.hidden)go(i+1)},Math.max(10,deadline-performance.now()));return}
+  ticker=setTimeout(()=>{
+   if(continuous&&current===i&&!document.hidden&&!menu.open){
+    guide(host,id,steps[next])
+    advance()
+   }
+  },Math.max(1,duration*(next+1)/(steps.length+1)-elapsed))
+ }
+ advance()
+}
+function manual(){
+ if(continuous)setAuto(false)
+}
+function wake(){
+ clearTimeout(controlsTimer);movie.classList.add('awake')
+ controlsTimer=setTimeout(()=>movie.classList.remove('awake'),1750)
+}
+movie.addEventListener('pointermove',wake,{passive:true})
+movie.addEventListener('pointerdown',wake,{passive:true})
+auto.onclick=()=>{
+ gesture=true
+ if(continuous){
+  manual()
+  if(film(current)){userPaused=true;video.pause();wake()}
+  if(current>=codaAt)coda.mute(false)
+ }else{
+  if(current>=codaAt){coda.stop();coda.mute(sound)}
+  setAuto(true)
+  if(film(current)){userPaused=false;if(video.ended)go(current+1);else resume()}
+ }
+}
+for(const type of ['wheel','touchmove'])document.addEventListener(type,manual,{passive:true,capture:true})
+document.addEventListener('click',e=>{
+ if(e.isTrusted&&e.target.closest('#next,#back,#menuitems,#progress,.stage.ready button,.stage.ready a,.front-page,.ep-play,.ep-replay')&&!e.target.closest('#theatre,.cover-copy'))manual()
+},true)
+rail.addEventListener('input',e=>{
+ if(e.isTrusted&&e.target.closest('.stage.ready .tr05-graph')){manual();remaining=0}
+})
+rail.addEventListener('click',e=>{
+ if(e.isTrusted&&e.target.closest('.stage.ready .tr05-year button'))remaining=0
+})
+rail.addEventListener('pointerdown',e=>{if(e.target.closest('.stage.ready canvas,.stage.ready input,[role=slider]')&&!e.target.closest('#theatre'))manual()},{passive:true})
+function setReel(idx){
+ const path=reel(idx)
+ if(video.getAttribute('src')===path+'.mp4')return
+ video.poster=path+'.webp'
+ video.preload=navigator.connection?.saveData?'metadata':'auto'
+ video.src=path+'.mp4'
+ video.load()
+}
+function prepare(i){
+ const next=i+1,key=list[next]?.[1]
+ const thumb=window.editionSrc(key)||cut(next)?.art?.[0]
+ if(thumb){const im=new Image();im.src=thumb;im.decode().catch(()=>{})}
+ if(!film(next)||navigator.connection?.saveData)return
+ const im=new Image();im.src=reel(list[next][4])+'.webp'
+ if(!film(i)&&movie.hidden)setReel(list[next][4])
+}
+// Leave the preceding surface in place until the incoming one has developed.
+function retire(old,prev,later){
+ const dispose=cleanup
+ cleanup=null
+ if(film(prev))video.pause()
+ old.classList.remove('ready')
+ const finish=()=>{
+  clearTimeout(timer)
+  if(dispose)dispose()
+  if(movie.parentNode===old){movie.hidden=true;document.body.append(movie)}
+  old.replaceChildren();old.classList.remove('leaving')
+  release=null
+ }
+ let timer
+ if(later){old.classList.add('leaving');release=finish;timer=setTimeout(finish,810)}
+ else finish()
+}
+
+function go(i,instant=false){
+ if(i<0||i>=list.length)return
+ if(menu.open)menu.close()
+ const top=rail.children[i].offsetTop
+ const jump=instant||reduced.matches||Math.abs(i-current)>1
+ if(jump){
+  rail.scrollTo({top,behavior:'instant'})
+  activate(i)
+ }else rail.scrollTo({top,behavior:'smooth'})
+}
+const chapterStarts=names.map((v,i)=>list.findIndex((r,j)=>r[0]===i&&j>0))
+function init(){
+ rail.innerHTML=list.map((r,i)=>'<section class="beat" data-step="'+i+'" aria-label="'+label(i)+'"><div class="stage"></div></section>').join('')
+ coda=window.makeCoda(rail,()=>go(current+1))
+ $('#progress').innerHTML=list.slice(1).map((r,i)=>'<button data-idx="'+(i+1)+'" '+(film(i+1)?'class="reel"':'')+'></button>').join('')
+ $('#progress').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.idx)}
+ $('#menuitems').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.idx)}
+ let first=list.findIndex(r=>r[1]===location.hash.slice(1))
+ if(first<0)first=q.has('chapter')?chapterStarts[+q.get('chapter')]||0:0
+ go(first,true)
+}
+function soundLabel(){
+ const word=sound?L('소리 켬','Sound on'):L('소리 끔','Sound off')
+ $('#sound').innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9H7L13 4V20L7 15H3Z"/><path d="'+(sound?'M17 8Q21 12 17 16M20 5Q27 12 20 19':'M17 9L23 15M17 15L23 9')+'"/></svg><span>'+word+'</span>'
+ accessible($('#sound'),word);$('#sound').setAttribute('aria-pressed',sound);video.muted=!sound
+}
+function updateUI(){
+ document.documentElement.lang=en?'en':'ko'
+ $('#lang').textContent=en?'한국어':'EN';accessible($('#lang'),en?'한국어':'English')
+ autoLabel();soundLabel();$('#cc').setAttribute('aria-pressed',cc);accessible($('#cc'),L('영상 자막','Film captions'))
+ const chapter=list[current][0]
+ $('#chapter').textContent=current===0?'BREWMENTARY　002':(chapter&&chapter!==6?number(chapter)+'　':'')+names[chapter][Number(en)]
+ $('#contents span').textContent=L('목차','Scenes')
+ accessible($('#contents'),L('목차','Scenes'));accessible($('#closeMenu'),L('닫기','Close'))
+ $('#menuitems').innerHTML=names.map((nm,ch)=>'<div class="menu-section"><button data-idx="'+chapterStarts[ch]+'"><b>'+(ch===6?'EP':number(ch))+'</b>'+nm[+en]+'</button><div>'+list.map((r,i)=>i&&r[0]===ch?'<button data-idx="'+i+'" '+(i===current?'aria-current="step"':'')+'><em>'+(film(i)?'▷':cut(i)?'≡':'◇')+'</em>'+label(i)+'</button>':'').join('')+'</div></div>').join('')+
+ '<div class="further"><a href="story.html'+(en?'?lang=en':'')+'">'+L('이야기 전문','Read the story')+'</a><a href="cast.html">'+L('인물 시트','Characters')+'</a><a href="methods.html">'+L('자료와 방법','Methods · KO')+'</a><a href="sources.html">'+L('지면 출처','Source list · KO')+'</a></div>'
+ $$('#progress button').forEach((e,i)=>{accessible(e,label(i+1));e.classList.toggle('past',i+1<current);e.setAttribute('aria-current',i+1===current?'step':'false')})
+ $('#back').innerHTML=arrow+'<span>'+L('이전','Back')+'</span>';accessible($('#back'),L('이전 장면','Previous scene'))
+ $('#next').innerHTML='<span>'+(cut(current)?cut(current).hint[+en]:current===list.length-1?L('처음으로','Restart'):(current>=codaAt&&current<list.length-2?L('다음 문장','Next line'):film(current+1)?L('다음 영상','Next film'):L('다음 장면','Next scene')))+'</span>'+arrow
+ $('#position').innerHTML='<small>'+number(current)+' / '+(list.length-1)+'</small><strong>'+label(current)+'</strong>'
+ $$('section.beat').forEach((e,i)=>{e.inert=i!==current;e.setAttribute('aria-label',label(i))})
+ accessible($('#expand'),L('전체 화면 전환','Toggle fullscreen'));accessible(seek,L('영상 시간','Time in clip'))
+}
+function cover(host){
+ host.innerHTML='<div class="frame-left"></div><div class="frame-right"></div><div class="shadow"></div><div class="cover-copy"><p>1998 <i></i> 2024</p><h1>'+L('끝나지 않은 <span>1998년</span>','The Year That<br>Never Ended')+'</h1><div>'+L('The Year That Never Ended','끝나지 않은 1998년')+'</div><button id="begin">'+triangle+(reduced.matches?L('이야기 시작','Begin'):L('자동 재생','Autoplay'))+'</button><button id="audible">'+L('소리와 함께 시작','Start with sound')+'</button></div><div class="cover-edge"><small>'+L('데이터 다큐멘터리','A data documentary')+'</small><button id="down">'+L('스크롤로 읽기','Scroll to read')+'　↓</button><small>'+L('한국노동패널 1–27차','KLIPS · Waves 1–27')+'</small></div>'
+ $('#begin').onclick=()=>{gesture=true;continuous=!reduced.matches;go(1,true)}
+ $('#audible').onclick=()=>{gesture=true;continuous=!reduced.matches;sound=true;soundLabel();go(1,true)}
+ $('#down').onclick=()=>{gesture=true;continuous=false;go(1)}
+}
+
+function playbackButtons(){
+ const stop=video.paused&&!video.ended&&(userPaused||reduced.matches||movie.classList.contains('blocked'))
+ $('#play').innerHTML=stop?triangle:pause
+ movie.classList.toggle('paused',stop)
+ for(const b of [$('#play'),$('#screenplay')])accessible(b,stop?L('영상 재생','Play film'):L('영상 일시정지','Pause film'))
+}
+function refresh(){
+ if(!film(current))return
+ const start=0,end=durations[list[current][4]],dt=video.currentTime||0
+ seek.max=end-start;seek.value=Math.min(dt,+seek.max)
+ seek.style.setProperty('--seen',100*dt/(end-start)+'%')
+ const clocks=$$('.transport time')
+ clocks[0].textContent=clock(dt);clocks[1].textContent=clock(end-start)
+ const line=cc&&window.beatCues[list[current][4]].find(r=>r[0]<=dt+start&&dt+start<r[1]&&r[0]<end)
+ const caption=line?line[en?3:2]:''
+ if($('#subtitle').textContent!==caption)$('#subtitle').textContent=caption
+}
+async function resume(){
+ movie.classList.remove('blocked')
+ const seq=token
+ try{await video.play()}
+ catch(e){
+  if(seq!==token||e.name==='AbortError')return
+  if(e.name==='NotAllowedError'&&sound){sound=false;soundLabel();try{await video.play()}catch{}}
+  if(video.paused){movie.classList.add('blocked');manual()}
+  playbackButtons()
+ }
+}
+function toggle(){
+ if(!film(current))return
+ userPaused=!video.paused
+ if(userPaused){manual();video.pause();movie.classList.add('paused')}
+ else{gesture=true;if(video.ended)video.currentTime=0;resume()}
+}
+function mountFilm(target,idx,revisiting){
+ if(movie.parentNode!==target)target.append(movie)
+ movie.hidden=false
+ movie.classList.remove('blocked')
+ setReel(idx)
+ if(revisiting&&video.currentTime>0)video.currentTime=0
+ video.muted=!sound;refresh();playbackButtons();wake()
+ if(!userPaused&&(gesture||!reduced.matches)&&!document.hidden)resume()
+}
+function activate(i,force=false){
+ if(i<0||i>=list.length||i===current&&!force)return
+ const prev=current
+ token++
+ stopClock(false)
+ if(release)release()
+ if(prev>=0&&!(prev===i&&film(i))){
+  const old=rail.children[prev].firstElementChild
+  retire(old,prev,!reduced.matches&&i!==prev&&prev<codaAt&&i<codaAt&&!(film(i)&&film(prev)))
+ }
+ current=i
+ if(i!==prev){userPaused=false;remaining=0}
+ if(!i||i===list.length-1)continuous=false
+ const [chapter,id]=list[i],host=rail.children[i].firstElementChild
+ host.dataset.scene=id;document.body.dataset.mode=!i?'cover':i>=codaAt?'coda':film(i)?'film':cut(i)?'passage':'graphic'
+ if(i<codaAt)coda.hide()
+ if(location.hash||i)try{history.replaceState(null,'','#'+id)}catch{}
+ updateUI()
+ if(i===0)cover(host)
+ else if(film(i))mountFilm(host,list[i][4],i!==prev)
+ else if(i>=codaAt)coda.show(i-codaAt,en,sound)
+ else if(id==='dateline')cleanup=window.buildPrint(host,id,en,cut(i))
+ else if(cut(i))window.storyCuts.render(host,id,en)
+ else if(id==='overlap')window.buildDistribution(host,en)
+ else if(id.startsWith('press'))cleanup=window.buildPrint(host,id,en)
+ else if(id==='space')cleanup=window.buildSpace03(host,en)
+ else if(id==='paths')cleanup=window.buildTrace05(host,en)
+ else cleanup=window.buildPlate(host,id,en,()=>go(i+1))
+ host.classList.add('ready')
+ pin();prepare(i);armClock()
+}
+function pin(){
+ const offset=rail.scrollTop
+ for(const scene of rail.querySelectorAll('.stage.ready,.stage.leaving')){
+  const dy=offset-scene.parentElement.offsetTop
+  scene.style.transform=dy?'translate3d(0,'+dy+'px,0)':''
+ }
+}
+let raf=0
+rail.addEventListener('scroll',()=>{
+ if(!raf)raf=requestAnimationFrame(()=>{
+  raf=0
+  let n=rail.scrollTop/rail.clientHeight
+  if(Math.abs(n-Math.round(n))<.39)activate(Math.round(n))
+  pin();coda.fade(n-codaAt)
+ })
+},{passive:true})
+window.addEventListener('hashchange',()=>{manual();go(list.findIndex(r=>r[1]===location.hash.slice(1)),true)})
+window.addEventListener('resize',()=>{if(current>=0)rail.scrollTop=current*rail.clientHeight})
+video.addEventListener('timeupdate',refresh)
+video.addEventListener('play',playbackButtons);video.addEventListener('pause',playbackButtons)
+video.addEventListener('ended',()=>{if(film(current)&&!menu.open&&!fromSeek)go(current+1)})
+video.addEventListener('loadedmetadata',refresh)
+seek.addEventListener('input',()=>{video.currentTime=+seek.value;refresh()})
+seek.addEventListener('pointerdown',()=>fromSeek=true);window.addEventListener('pointerup',()=>fromSeek=false)
+$('#play').onclick=toggle;$('#screenplay').onclick=toggle
+$('#expand').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen()
+ else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})
+ else video.webkitEnterFullscreen?.()}
+$('#cc').onclick=()=>{cc=!cc;$('#cc').setAttribute('aria-pressed',cc);refresh()}
+$('#sound').onclick=()=>{gesture=true;sound=!sound;soundLabel();coda.mute(sound);if(sound&&film(current)&&!userPaused)resume()}
+$('#lang').onclick=()=>{en=!en;cc=en;activate(current,true)}
+for(const type of ['pointerdown','wheel','keydown'])document.addEventListener(type,e=>{
+ if(current>=codaAt&&!e.target.closest('.ep-play,#sound,#lang,#cc'))coda.stop()
+},{passive:true})
+$('#back').onclick=()=>go(current-1)
+$('#next').onclick=()=>go(current===list.length-1?0:current+1)
+let stoppedAt=-1
+$('#contents').onclick=()=>{
+ stoppedAt=film(current)&&!video.paused?current:-1
+ stopClock(true);video.pause();coda.suspend();menu.showModal()
+}
+menu.addEventListener('close',()=>{armClock();if(current>=codaAt)coda.mute(sound);if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
+$('#closeMenu').onclick=()=>menu.close()
+menu.addEventListener('click',e=>{if(e.target===menu&&e.clientX<menu.getBoundingClientRect().left)menu.close()})
+let resumeOnReturn=-1
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  stopClock(true);resumeOnReturn=film(current)&&!video.paused?current:-1;video.pause()
+ }else if(!menu.open){
+  if(resumeOnReturn===current&&!userPaused)resume()
+  if(current>=codaAt)coda.mute(sound)
+  resumeOnReturn=-1;armClock()
+ }
+})
+window.addEventListener('keydown',e=>{
+ if(menu.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,[contenteditable]'))return
+ if(e.defaultPrevented)return
+ if(e.key==='Tab'&&film(current))wake()
+ if(e.key===' '&&!film(current)&&current>0&&!auto.hidden&&!e.target.closest('button,a')){e.preventDefault();auto.click();return}
+ if(e.key==='Escape'){
+  const close=rail.querySelector('.inkroom.zoomed .ink-zoom')
+  if(close){e.preventDefault();close.click();close.focus();return}
+ }
+ if(e.key===' '&&film(current)&&!e.target.closest('button,a')){e.preventDefault();toggle();return}
+ const n=['ArrowDown','PageDown','ArrowRight'].includes(e.key)?current+1:['ArrowUp','PageUp','ArrowLeft'].includes(e.key)?current-1:e.key==='Home'?0:e.key==='End'?list.length-1:null
+ if(n!==null&&!e.target.closest('[role=slider],.stage canvas')){e.preventDefault();manual();go(n)}
+})
+init()
+})()

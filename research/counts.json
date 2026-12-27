@@ -1,0 +1,23 @@
+{
+  "release": 27,
+  "files": 54,
+  "n_1998_age20_29": 2697,
+  "n_2024_matched": 1344,
+  "pct_seen_2024": 49.833,
+  "n_all27": 436,
+  "n_2024_with_gaps": 908,
+  "age_2024_range": [
+    46,
+    55
+  ],
+  "age_2024_50plus": 883,
+  "pay_positive_1998": 1030,
+  "pay_positive_1998_seen_2024": 559,
+  "pay_positive_1998_seen_2024_net_proxy": 510,
+  "earnings_band_1998": 490,
+  "band_responding_2024": 269,
+  "band_pay_2024": 162,
+  "band_net_2024": 247,
+  "band_both_2024": 154,
+  "net_1999_restriction": 68
+}

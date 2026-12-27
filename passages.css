@@ -1,0 +1,64 @@
+.passage{--side:clamp(34px,7.8vw,148px);height:100%;display:grid;grid-template-rows:1fr auto;position:relative;isolation:isolate;align-items:center;background:#081216;color:#fff6e7;overflow:auto}
+.passage figure,.passage p,.passage h2{margin:0}
+.passage figure{position:absolute;inset:0;z-index:-1}
+.passage figure img{display:block;width:100%;height:100%;object-fit:cover}
+.passage figure:after{position:absolute;inset:0;content:"";background:linear-gradient(85deg,#030d12fa,#041016c9 35%,#02101436 83%),linear-gradient(transparent 67%,#031117ce)}
+.passage-copy{padding:4vh 0 2vh;margin-left:var(--side);max-width:min(38em,49vw);font:450 clamp(16px,min(1.39vw,2.55vh),24px)/1.88 Serif,serif;letter-spacing:-.022em;word-break:keep-all;text-wrap:pretty}
+.passage-date{font:570 .71em/1.5 Pretendard,sans-serif;color:var(--light);letter-spacing:.095em;display:flex;gap:1em;align-items:center}
+.passage-date:before{content:"";width:2.6em;height:1px;background:currentColor}
+.passage h2{font:600 1.95em/1.44 Serif,serif;text-wrap:balance;letter-spacing:-.052em;margin:.75em 0}
+.passage p{color:#eae6dc}
+.passage p+p{margin-top:.9em}
+.passage footer{justify-self:stretch;display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0 var(--side);color:#c4c8c6;font-size:clamp(12px,.89vw,16px);min-height:7vh;padding:12px 0 17px;border-top:1px solid #e4ebdf38;word-break:keep-all}
+.passage footer a{flex:none;color:var(--light)}
+.passage.spread{--side:clamp(26px,5vw,106px);grid-template-columns:1fr 1fr;grid-template-rows:minmax(min-content,1fr) auto;background:#0b171c}
+.spread figure{position:absolute;inset:0 50% 0 0}
+.spread figure:after{background:linear-gradient(transparent 80%,#07171c55)}
+.spread .passage-copy,.spread footer{grid-column:2;margin-inline:var(--side)}
+.reverse figure{inset:0 0 0 50%}
+.reverse .passage-copy,.reverse footer{grid-column:1}
+.typeset{background:#efe6d6;color:#10272b;--side:max(8vw,50% - 370px)}
+.typeset .passage-copy{max-width:min(740px,84vw);margin-right:var(--side)}
+.typeset h2{font-size:clamp(49px,6.2vw,120px);margin:.28em 0;letter-spacing:-.065em}
+.typeset p,.typeset footer{color:#27393d;border-color:#2b343550}
+.typeset .passage-date,.typeset footer a{color:#874325}
+:lang(en) .passage-copy{line-height:1.68;word-break:normal;letter-spacing:0}
+:lang(en) .passage h2{letter-spacing:-.035em;line-height:1.24}
+@media (max-aspect-ratio:1/1){
+ .passage{--side:7vw;align-items:end}
+ .passage-copy{font-size:clamp(16px,min(4.25vw,2.18vh),22px);line-height:1.78;max-width:none;margin:0 var(--side);padding:2.6vh 0 3.3vh}
+ .passage h2{font-size:1.65em;line-height:1.4;margin:.62em 0}
+ .passage p+p{margin-top:.72em}
+ .passage figure:after{background:linear-gradient(#05121809,#0310179e 33%,#031018e8 60%,#041116)}
+ .passage.spread{--side:7vw;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(16%,1fr) auto auto}
+ .spread .passage-copy,.spread footer{grid-column:1}
+ .spread figure{position:relative;inset:auto;width:100%;height:100%;min-height:0;overflow:hidden}
+ .spread figure img{position:absolute;inset:0}
+ .spread figure:after{background:linear-gradient(transparent 68%,#0b171c99)}
+ .passage footer{font-size:11px;line-height:1.45;min-height:0;padding:12px 0 15px}
+ .typeset{align-items:center}
+ .typeset h2{font-size:3em}
+ .passage h2 br{display:none}
+}
+@media (max-height:735px) and (orientation:portrait), (max-width:365px) and (orientation:portrait){
+ .passage,.passage.spread{--side:6vw}
+ .passage-copy{font-size:clamp(14px,4vw,16px);line-height:1.62;padding:2vh 0}
+ .passage h2{font-size:1.5em;margin:.47em 0}
+ .passage footer{padding:9px 0}
+ .typeset h2{font-size:3em}
+ :lang(en) .passage-copy{line-height:1.45}
+}
+@media (max-height:600px) and (orientation:landscape){
+ .passage,.passage.spread{--side:4vw}
+ .passage-copy,:lang(en) .passage-copy{font-size:clamp(13px,3.15vh,17px);line-height:1.48;padding:1vh 0;max-width:65vw}
+ .passage h2{font-size:1.44em;margin:.34em 0}
+ .passage h2 br{display:none}
+ .passage p+p{margin-top:.4em}
+ .passage footer{padding:5px 0;font-size:10px}
+ .passage.spread{grid-template-columns:38% 62%}
+ .passage.reverse{grid-template-columns:62% 38%}
+ .spread figure{right:62%}
+ .reverse figure{left:62%;right:0}
+ .typeset h2{font-size:2.25em}
+}
+@media(max-width:480px){body[data-mode=passage] #position{max-width:37%}body[data-mode=passage] #next{font-size:12px}}

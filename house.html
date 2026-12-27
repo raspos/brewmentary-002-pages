@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>집이라는 변수 · 3D 단면 | databrew</title>
+<link rel="stylesheet" href="house.css">
+<script src="model.js" defer></script><script src="house-data.js" defer></script><script src="house.js" defer></script>
+</head><body>
+<header>
+ <a href="index.html?chapter=3" class="home"><b>databrew</b><span>BREWMENTARY　002</span></a>
+ <nav><a class="home" href="index.html?chapter=3" data-en="← Documentary">← 본편</a><button id="language" lang="en">EN</button></nav>
+</header>
+<main>
+ <div class="studio">
+  <div class="topline"><span data-en="SECTION　 /　 FICTIONAL HOME">공간 단면　 /　 가상 주택</span>
+   <div class="tools"><button id="light" aria-pressed="false" data-en="Dusk">저녁빛</button><button id="reset" data-en="Reset">초기화</button></div>
+  </div>
+  <div class="room">
+    <canvas id="gl" tabindex="0" aria-label="가상 아파트 3차원 단면도. 방향키로 회전하고 더하기와 빼기로 확대하거나 축소하세요." aria-describedby="guide"></canvas>
+    <img id="flat" src="media/ch3-room.webp" hidden alt="거실과 부엌, 침실과 베란다가 있는 가상의 아파트 단면">
+    <div class="rail" aria-label="화면 확대와 축소">
+     <button id="in" aria-label="확대">＋</button>
+     <button id="out" aria-label="축소">−</button>
+    </div>
+    <div class="measure" aria-hidden="true"><i></i><span>3D / m</span></div>
+  </div>
+  <div class="scenefoot">
+   <div class="views">
+    <button aria-pressed="true" data-en="Section">단면</button>
+    <button aria-pressed="false" data-en="Window">창가</button>
+    <button aria-pressed="false" data-en="Plan">평면</button>
+   </div>
+   <span id="guide" data-en="Drag or use the arrow keys to rotate.">드래그하거나 방향키로 돌려 보세요.</span>
+  </div>
+ </div>
+ <section class="story">
+  <div class="eyeline">CHAPTER　03　 /　 2008 – 2019</div>
+  <h1 data-en="A place to call home">집이라는 변수</h1>
+  <p class="dek" data-en="A floor plan cannot tell us who owns a home. Follow two groups back in time, defined by household net wealth in 2024.">같은 평면도라도 집주인은 다를 수 있다. 2024년 가구 주요 순자산을 기준으로 나눈 두 집단이 그전에 어떤 집에서 살았는지 살펴본다.</p>
+  <div class="scrub">
+   <button id="prev" aria-label="이전 해">←</button>
+   <strong id="date">2008</strong>
+   <button id="next" aria-label="다음 해">→</button>
+  </div>
+  <input id="year" type="range" min="2008" max="2019" step="1" value="2008" aria-label="조사 연도">
+  <div class="years"><button data-year="2008">2008</button><button data-year="2012">2012</button><button data-year="2016">2016</button><button data-year="2019">2019</button></div>
+  <div class="numbers" aria-live="polite" aria-atomic="true">
+   <table><thead><tr><th data-en="Household tenure">가구 입주 형태</th><th class="lower" data-en="Bottom 25%">하위 25%</th><th class="upper" data-en="Top 25%">상위 25%</th></tr></thead><tbody id="tenure"></tbody></table>
+   <h2 data-en="Median household net wealth">가구 주요 순자산 중앙값</h2>
+   <div id="wealth"></div>
+  </div>
+  <p class="fine" data-en="Weighted shares and medians in current won. Counts show respondents. A household can own its home without the respondent holding title.">가중 비율과 당시 명목액의 가중중앙값. 인원은 항목별 응답자 수다. 가구가 소유한 집에 살아도 응답자 본인 명의인지는 알 수 없다.</p>
+ </section>
+</main>
+<footer><p data-en="Source　KLIPS, waves 1, 11–22 and 27. The model illustrates a fictional dwelling. Its size and fittings are independent of the survey values.">출처　한국노동패널 1·11–22·27차. 주택은 설명용 가상 모형이며 크기와 가구 배치는 조사 수치와 무관하다.</p>
+ <div><a href="chapter03.html" data-en="Methods (KO) ↗">문항과 검산 ↗</a><a href="timeline.html" id="more" data-en="All 27 years →">27개 차수 보기 →</a></div>
+</footer>
+</body></html>
