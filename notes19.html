@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1316">
+<title>자료와 방법 · databrew BREWMENTARY 002</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="book.css">
+<style>
+header,main,footer{max-width:780px}
+body:lang(en){word-break:normal}
+p{max-width:68ch}
+nav,.links{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+nav{margin-top:28px}
+nav a,.links a,.back{display:inline-flex;align-items:center;padding:8px 0;min-height:44px}
+section{margin-top:64px;border-top:1px solid #455254;padding-top:30px;scroll-margin-top:12px}
+section h2{padding:0;border:0;margin:5px 0 20px}
+section:focus{outline:none}
+.links{margin-top:16px}
+.links a,.back{color:inherit;text-decoration-color:#9f8d7b}
+.note,.links,.back,caption{font-size:14px;color:#bdcbcc}
+.table{margin-block:22px}
+table{font-variant-numeric:tabular-nums}
+caption{text-align:left;padding-bottom:10px}
+th,td{padding:10px 8px;min-width:0;text-align:right;vertical-align:middle}
+th:first-child{text-align:left}
+tbody th{border-top:0;color:inherit;font-weight:440}
+tbody tr:hover{background:#172426}
+tbody tr.em,tbody tr.em th{color:#f2c4a0;font-weight:650;background:#252626}
+@media(max-width:650px){
+ header,main,footer{width:91%}
+ header span{letter-spacing:.07em}
+ section{margin-top:44px;padding-top:24px}
+ table{font-size:clamp(12px,3.55vw,15px)}
+ th,td{padding:9px 4px}
+ .matrix th,.matrix td{padding-inline:2px}
+ caption{padding:8px 4px}
+}
+@media print{nav,.back{display:none}.links,.links a,.note,caption,tbody tr.em,tbody tr.em th{color:black;background:white}.table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<noscript>자료 표를 읽으려면 자바스크립트를 켜 주세요. Please enable JavaScript to read the tables.</noscript>
+<header></header>
+<main id="top"></main>
+<footer></footer>
+<script src="context12-data.js"></script>
+<script>
+'use strict'
+const en=new URLSearchParams(location.search).get('lang')==='en'
+const t=(ko,eng)=>en?eng:ko
+const lang=t('ko','en'),other=t('en','ko')
+document.documentElement.lang=lang
+document.title=t('자료와 방법','Data and methods')+' · databrew BREWMENTARY 002'
+const {income,youth}=window.contextData12
+const chapters={
+ middle:t('중위소득과 가구원 수','Income and household size'),
+ wealth:t('가구의 소득과 순자산','Household income and wealth'),
+ stay:t('개인소득 순위 이동','Individual income mobility'),
+ youth:t('두 세대의 일자리','Two groups of young workers')
+}
+const link=(url,text)=>'<a href="'+url+'">'+text+'</a>'
+const story=id=>'index.html?lang='+lang+'#'+id
+const back=id=>'<a class="back" href="'+story(id)+'">← '+t('본편에서 보기','View scene')+' · '+chapters[id]+'</a>'
+const more=(id,text)=>link('context12.html?lang='+lang+'#'+id,text)
+const fmt=n=>n.toLocaleString('en-US')
+const pct=n=>n.toFixed(1)+'%'
+const section=(id,title,body,sources)=>
+ '<section id="'+id+'" tabindex="-1" aria-labelledby="'+id+'-title">'+
+ '<div class="label">0'+(Object.keys(chapters).indexOf(id)+1)+'　 /　 '+chapters[id]+'</div>'+
+ '<h2 id="'+id+'-title">'+title+'</h2>'+body+
+ '<div class="links">'+sources.join('')+'</div>'+back(id)+'</section>'
+function table(caption,headers,rows,focus=-1,cls=''){
+ return '<div class="table"><table class="'+cls+'"><caption>'+caption+'</caption><thead><tr>'+
+  headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(([label,...cells],i)=>'<tr'+(focus===i?' class="em"':'')+'><th scope="row">'+label+'</th>'+
+   cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+const report='https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&nttId=11067396'
+const survey=t('2026년 가계금융복지조사','2026 Survey of Household Finances and Living Conditions')
+const i11=income.years.indexOf(2011),i25=income.years.indexOf(2025)
+const median=income.median[i25]
+const bounds=[1,2,3,4].map(n=>{
+ const base=median*Math.sqrt(n)/12
+ return [t(n+'인',String(n)),fmt(Math.round(base*.5)),fmt(Math.round(base*1.5))]
+})
+const middle=section('middle',t('가구원 수에 따라 달라지는 소득 구간','How household size changes the income band'),
+ '<p>'+t('전국 인구 중 균등화 처분가능소득이 그해 중위값의 <strong>50% 초과, 150% 이하</strong>인 사람의 비중은 ',
+ 'The share of people in Korea with equivalised disposable income <strong>above 50% and up to 150%</strong> of that year’s median rose from ')+
+ t('2011년 '+pct(income.disposable50[i11])+'에서 2025년 '+pct(income.disposable50[i25])+'로 늘었다.',
+ pct(income.disposable50[i11])+' in 2011 to '+pct(income.disposable50[i25])+' in 2025.')+'</p>'+
+ '<p>'+t('가구의 시장소득에 공적이전소득을 더하고 세금·사회보험료 등 공적이전지출을 뺀다. 이 처분가능소득을 가구원 수의 제곱근으로 나눠 각 가구원에게 같은 값을 부여한다.',
+ 'Household disposable income equals market income plus public transfers received, less taxes, social contributions and other public transfers paid. Each person is assigned the household total divided by the square root of household size.')+'</p>'+
+ table(t('2025년 가구 전체의 월평균 처분가능소득 경계값 · 만 원, 반올림','2025 monthly disposable income for the entire household · units of KRW 10,000, rounded'),
+ [t('가구원 수','Persons'),t('하한','Lower bound'),t('상한','Upper bound')],bounds)+
+ '<p class="note">'+t('연간 중위값 '+fmt(median)+'만 원에 가구원 수의 제곱근을 곱하고 12로 나눈 뒤, 각각 0.5와 1.5를 곱했다. 만 원 단위로 반올림하기 전의 하한은 제외하고 상한은 포함한다. 개인의 세전 월급과는 기준이 다르다.',
+ 'Multiply the annual median of KRW '+fmt(median*10000)+' by the square root of household size, divide by 12, then multiply by 0.5 and 1.5. The lower bound is exclusive and the upper inclusive before rounding. These figures measure household resources and differ from an individual’s gross pay.')+'</p>',
+ [link('https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1HDALF05&conn_path=I2',t('KOSIS 소득분배지표','KOSIS income distribution indicators')),
+ link(report,survey+t(' 38쪽 표 6-2 · 부록 3',', p. 38, Table 6-2 and Appendix 3')),
+ more('income',t('연도별 수치와 다른 기준 보기','Annual data and alternative definitions'))])
+
+// Published Table 4-8, transposed. Rows are income quintiles, columns net worth.
+const q=n=>t(n+'분위','Q'+n)
+const matrix=[
+ [48.9,25.0,14.6,7.7,3.8],
+ [28.6,28.0,21.6,13.4,8.3],
+ [14.6,25.8,25.8,20.6,13.2],
+ [6.4,17.3,25.8,28.5,21.9],
+ [1.4,3.9,12.3,29.7,52.7]
+]
+const wealth=section('wealth',t('소득 3분위 가구의 순자산은 어디에 놓였나','Where the middle fifth of households ranked in wealth'),
+ '<p>'+t('전국 가구를 2025년 연간 경상소득과 2026년 3월 31일 순자산에 따라 각각 다섯 집단으로 나눴다. 순자산은 자산에서 부채를 뺀 금액이다. 두 순위 모두 1분위가 하위 20%, 5분위가 상위 20%다.',
+ 'Households nationwide were ranked separately by 2025 annual household income from recurring sources and by net worth on 31 March 2026. Net worth equals assets minus debts. Q1 is the bottom fifth and Q5 the top fifth in each ranking.')+'</p>'+
+ '<p>'+t('<strong>소득 3분위 가구</strong> 중 순자산이 1분위인 비율은 14.6%, 5분위인 비율은 13.2%였다. 이 표의 소득 3분위는 가구원 수를 조정하기 전 가구소득의 가운데 20%다. 앞의 중위소득 구간에 속한 사람들의 자산 분포는 이 표로 알 수 없다.',
+ 'Among <strong>households in income Q3</strong>, 14.6% were in the bottom fifth of net worth and 13.2% in the top fifth. Income Q3 covers the middle fifth of household incomes before adjusting for household size. This table cannot tell us the wealth distribution of people in the preceding income band.')+'</p>'+
+ table(t('행은 소득분위, 열은 순자산분위 · 각 소득분위 내 가구 비율(%)',
+ 'Rows show income quintiles, columns show net worth quintiles · % of households in each row'),
+ [t('소득','Income'),...[1,2,3,4,5].map(q)],matrix.map((r,i)=>[q(i+1),...r.map(n=>n.toFixed(1))]),2,'matrix')+
+ '<p class="note">'+t('각 칸은 두 분위에 함께 속한 가구가 해당 소득분위 전체에서 차지하는 비율이다. 원표의 행과 열을 바꿔 실었다. 반올림으로 행의 합이 100%와 다를 수 있다.',
+ 'Each cell gives the share of households in that income row that fall into the indicated net worth column. We transposed the published table. Rounding may cause rows to sum to less than 100%.')+'</p>'+
+ table(t('2026년 3월 31일 거주주택을 보유한 가구의 비율 · 소득분위별 (%)',
+ 'Households that owned their residence on 31 March 2026 · % within each income quintile'),
+ [t('소득','Income'),...[1,2,3,4,5].map(q)],[[t('보유율','Owners'),'40.3','47.8','55.4','66.8','77.3']],-1,'matrix')+
+ '<p class="note">'+t('각 소득분위에서 살고 있는 집을 보유한 가구를 해당 분위 전체 가구로 나눴다. 다른 곳에 집을 소유한 경우까지 포함한 주택 보유율과는 다르다.',
+ 'For each income group, the numerator counts households that owned the dwelling they occupied. Ownership of a home elsewhere alone does not qualify.')+'</p>',
+ [link(report,survey+t(' 31쪽 표 4-8',', p. 31, Table 4-8')),
+ link('https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1HDAAA10',t('KOSIS 소득분위별 거주주택 보유율','KOSIS residence ownership by income quintile'))])
+
+const stay=section('stay',t('이듬해 같은 소득분위에 남은 사람들','Who stayed in the middle fifth a year later?'),
+ '<p>'+t('2023년과 2024년 모두 근로소득이나 사업소득을 신고한 국내 거주 만 15세 이상 내국인을 비교했다. 해마다 개인별 세전 근로소득과 사업소득의 합계로 순위를 매겨 다섯 집단으로 나눴다.',
+ 'The comparison covers Korean nationals aged 15 or older living in Korea with employment or business income reported in both 2023 and 2024. Each year individuals were ranked by combined nominal employment and business income before tax and divided into fifths.')+'</p>'+
+ table(t('2023년 개인소득 3분위였던 사람의 2024년 소득 순위','2024 income rank among people in the middle fifth in 2023'),
+ [t('2024년 순위','2024 rank'),t('비율','Share')],[
+  [t('1·2분위로 하락','Down to Q1–2'),'24.9%'],
+  [t('3분위 유지','Stayed in Q3'),'57.6%'],
+  [t('4·5분위로 상승','Up to Q4–5'),'17.5%']
+ ],1)+
+ '<p class="note">'+t('국세청 과세자료 표본으로 추정한 공표 비율이다. 분모는 두 해 모두 소득이 신고된 2023년 3분위 인원이다. 순위가 내려가도 소득액은 늘 수 있다. 가구의 중산층 이탈률은 이 통계로 판단할 수 없다.',
+ 'Published estimates use a sample of tax records. Each share uses everyone in Q3 in 2023 with income reported in both years as its denominator. Earnings can rise even when rank falls. These shares cannot measure how many households left the middle class.')+'</p>',
+ [link('https://www.mods.go.kr/board.es?act=view&bid=0067&list_no=447696&mid=a10301061000',t('국가데이터처 2024년 소득이동통계 12쪽','2024 Income Mobility Statistics, p. 12')),
+ more('mobility',t('3분위로 들어온 사람들','Who entered Q3'))])
+
+const groups=[youth['1998-1999'],youth['2023-2024']]
+const byYear=(name,get)=>[name,...groups.map(get)]
+const youthNote=section('youth',t('두 조사에서 주된 일자리가 같았던 비율','The same main job at two interviews'),
+ '<p>'+t('1998년과 2023년 각각 서울과 6개 광역시에 살던 만 20~29세 임금근로자를 별도로 뽑았다. 미취업 청년은 첫해 표본에 들어가지 않는다. 이듬해 일하지 않은 사람은 분모에 남겼다.',
+ 'For each starting year, 1998 and 2023, we selected wage earners aged 20–29 in Seoul and six other metropolitan cities. Young people without a job at the outset were excluded. Those out of work at follow-up stayed in the denominator.')+'</p>'+
+ table(t('한국노동패널 1·2차와 26·27차 · 인원은 비가중','KLIPS waves 1–2 and 26–27 · unweighted counts'),
+ [t('항목','Measure'),'1998–99','2023–24'],[
+  byYear(t('첫해 임금근로자','Initial employees'),d=>d.baseline_employees_n),
+  byYear(t('이듬해 재응답','Reinterviewed'),d=>d.reinterviewed_n),
+  byYear(t('분석 대상','Included'),d=>d.all_valid.n),
+  byYear(t('같은 주된 일자리','Same main job'),d=>d.all_valid.same_main_job_n),
+  byYear(t('가중 비율','Weighted share'),d=>pct(d.all_valid.same_main_job_weighted_pct))
+ ],4)+
+ '<p>'+t('이듬해 미응답자, 일자리 연결이 불가능한 사람, 유효한 가중치가 없는 사람을 제외했다. 두 조사에서 직업력의 주된 일자리 번호가 같은 사람의 종단가중치 합을 분석 대상 전체의 종단가중치 합으로 나눴다. 가중치는 이듬해 기준이다.',
+ 'We excluded missing follow-up interviews, unlinked job records and invalid weights. We summed the follow-up longitudinal weights of people with the same main job identifier at both interviews and divided by the sum of these weights for all included people.')+'</p>'+
+ '<p class="note">'+t('두 시기의 표본 구성과 재응답률, 면접 간격이 다르다. 같은 일자리가 확인돼도 조사 사이에 공백이 없었다고 단정할 수 없다. 이 차이로 외환위기의 영향이나 세대 전반의 고용 안정성을 판단하기 어렵다.',
+ 'Sample composition, response rates and interview intervals differ. Matching jobs at both dates cannot rule out interruptions. This comparison alone cannot establish the effects of the financial crisis or overall job security across generations.')+'</p>',
+ [link('https://www.kli.re.kr/board.es?act=view&bid=0016&list_no=147529&mid=a40104000000',t('한국노동연구원 한국노동패널 1~27차 · databrew 분석','Korea Labor Institute, KLIPS waves 1–27 · databrew analysis')),
+ more('youth',t('표본 구성과 면접 간격별 비교','Samples and interview intervals'))])
+
+document.querySelector('header').innerHTML='<a id="return"></a><span>BREWMENTARY　002</span><a id="language" lang="'+other+'">'+t('English','한국어')+'</a>'
+document.querySelector('main').innerHTML=
+ '<div class="label">databrew　 /　 DATA NOTES</div><h1>'+t('자료와 방법','Data and methods')+'</h1>'+
+ '<p>'+t('본편의 247명 중 108명이 2024년 가구 주요 순자산 기준 가운데 50%에 속했다. 전국 통계에서 중간 소득층을 살필 때는 기준과 분석 대상이 달라진다.',
+ 'The film groups 247 people by their households’ net worth in 2024. Its middle 50% includes 108 people. The national income statistics below use different populations and definitions.')+'</p>'+
+ '<p class="note">'+t('소득과 순자산에 관한 세 장면은 각 기관의 공표치를 썼다. 두 세대의 일자리 비교에는 한국노동패널의 종단가중치를 적용했다.',
+ 'The first three scenes use published income and wealth estimates. The comparison of young workers uses longitudinal weights from the Korean Labor and Income Panel Study (KLIPS).')+'</p>'+
+ '<nav aria-label="'+t('자료 목차','Sections')+'">'+Object.entries(chapters).map(([id,name])=>link('#'+id,name)).join('')+'</nav>'+
+ middle+wealth+stay+youthNote
+document.querySelector('footer').innerHTML=link('methods.html',t('247명의 표본과 분석 방법','Methods for the 247 participants (in Korean)'))+link('#top',t('맨 위로','Back to top')+' ↑')
+function syncLinks(){
+ const key=location.hash.slice(1)
+ const id=Object.hasOwn(chapters,key)?key:''
+ const backLink=document.getElementById('return')
+ backLink.href=story(id||'middle')
+ backLink.textContent='← '+t('본편으로','Back to the film')
+ document.getElementById('language').href='?lang='+other+(id?'#'+id:'')
+}
+syncLinks()
+window.addEventListener('hashchange',syncLinks)
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Typefaces used in The Year That Never Ended  ·  BREWMENTARY 002
+
+The copyright fields embedded in the distributed font files are reproduced below.
+The original SIL Open Font License 1.1 notices are included alongside the fonts.
+
+Noto Serif KR ExtraLight  ·  media/serif.woff2
+(c) 2017-2024 Adobe (http://www.adobe.com/).
+media/Serif-LICENSE.txt
+https://github.com/google/fonts/blob/main/ofl/notoserifkr/OFL.txt
+
+Pretendard Variable  ·  media/pretendard.woff2
+Copyright © 2023 Kil Hyung-jin
+Copyright © 2023 길형진
+media/Pretendard-LICENSE.txt
+https://github.com/orioncactus/pretendard/blob/main/LICENSE
