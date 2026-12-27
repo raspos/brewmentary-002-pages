@@ -1,0 +1,37 @@
+/* The words stay inside the active picture, even on letterboxed phones. */
+#filmlines{--frame-w:min(100cqw,177.778cqh);--frame-h:min(100cqh,56.25cqw);position:absolute;inset:0;margin:auto;width:var(--frame-w);height:var(--frame-h);pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+[data-framing=tall] #filmlines{--frame-w:min(100cqw,80cqh);--frame-h:min(100cqh,125cqw)}
+#filmlines p{width:100%;margin:0;text-align:center;word-break:keep-all;text-wrap:balance;letter-spacing:-.02em;font:500 clamp(18px,min(2.09cqw,3.9cqh),46px)/1.62 Serif,serif;text-shadow:0 1px 4px #000,0 2px 18px #000c;background:linear-gradient(transparent,#00060a9c 52%,#00080ab0);padding:3em 12% 0;transition:opacity .16s linear}
+#filmlines p{padding-bottom:max(calc(.11 * var(--frame-h)),calc(var(--bottom) + 1rem - (100cqh - var(--frame-h))/2))}
+#filmlines p:empty{display:none}
+#recreation{position:absolute;left:5%;top:max(6%,calc(var(--top) + 4px - (100cqh - var(--frame-h))/2));font-size:clamp(12px,1cqw,21px);font-weight:460;letter-spacing:.025em;color:#fffdf4c9;text-shadow:0 1px 5px #000}
+[data-framing=tall] #filmlines p{font-size:clamp(17px,4.85cqw,32px);padding-inline:6%;line-height:1.65}
+#theatre:is(.awake,.paused,.blocked) #filmlines p{padding-bottom:max(calc(.11 * var(--frame-h)),calc(var(--bottom) + 58px - (100cqh - var(--frame-h))/2))}
+.job16{display:flex;justify-content:space-between;gap:.6em;border-top:1px solid #eee5d659;padding:.77em 0 0;margin:1.15em 0 0;font:480 1em/1.35 Pretendard,sans-serif}
+.job16 dt{font-size:.83em;color:#d7d6d0}
+.job16 dd{font-size:1.8em;margin:0;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.passage .job-timing{font:400 .82em/1.55 Pretendard,sans-serif;color:#c2c6c5;margin:1.35em 0 0}
+.last-light video{display:block;width:100%;height:100%;object-fit:cover}
+#afterword[data-line="5"] .last-light{opacity:0;transition:opacity 7s 3s ease-in-out}
+#afterword[data-line="6"]{background:#020609}
+.ep-still p{max-width:23em}
+.ep-question span{display:block}
+.ep-production nav a+a:before{content:"";height:.92em;width:1px;background:#fff6;margin-right:2vw}
+.ep-production nav a:hover{color:var(--light)}
+@media(max-width:720px){
+ .ep-production nav a+a:before{margin-right:3vw}
+ .job16 dd{font-size:1.48em}
+ .passage .job-timing{font-size:13px}
+ .passage:has(.job16) .passage-copy{margin-block:auto;padding-block:3vh;line-height:1.63}
+ .passage:has(.job16) h2{font-size:1.65em;margin:.25em 0 .7em}
+}
+@media(max-height:480px){
+ #filmlines p{font-size:16px;padding-inline:6%}
+}
+@media(prefers-reduced-motion:reduce){
+ #filmlines p,#afterword[data-line="5"] .last-light{transition:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* Keep the archival frame clear until the commuters appear. */
+ .news-first .ep-opening{animation-delay:4.6s}
+}

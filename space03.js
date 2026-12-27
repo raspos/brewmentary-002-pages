@@ -29,11 +29,11 @@ window.buildSpace03=function buildSpace03(host,en=false){
  const series=[group('lower'),group('upper')],years=series[0].map(r=>r.year),last=years.length-1
  const colors=['#a6cbdc','#f2c4a0']
  const metrics=[
-  ['owner_pct',L('자가','Owned'),L('가구가 소유한 집에 산 비율','Living in an owned home')],
+  ['owner_pct',L('자가','Owned'),L('자가 가구에 속한 비율','Share living in owner-occupied homes')],
   ['jeonse_pct',L('전세','Jeonse'),L('전셋집에 산 비율','Living on a lump-sum lease')],
   ['monthly_pct',L('월세','Rent'),L('월셋집에 산 비율','Paying monthly rent')],
   ['other_pct',L('기타','Other'),L('그 밖의 주거 형태','Other housing arrangements')],
-  ['net_median',L('순자산','Wealth'),L('가구 주요 순자산','Household net wealth')]
+  ['net_median',L('순자산','Wealth'),L('가구 주요 순자산 중앙값','Median household net wealth')]
  ]
  const spots=[
   [L('집값·보증금','Home'),L('사는 집','Home'),[-2.95,-3.05,.67],[.35,.335,5.8,-2.04,-1.58,.78,.045],
@@ -48,7 +48,7 @@ window.buildSpace03=function buildSpace03(host,en=false){
  const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
  const nav=(field,items)=>items.map((t,i)=>'<button type="button" data-'+field+'="'+i+'">'+t+'</button>').join('')
  const icon=(key,title,path)=>'<button type="button" data-'+key+' aria-label="'+title+'" title="'+title+'">'+svg(path)+'</button>'
- const guide=L('가상 모형을 돌려 보세요. 집 안의 점을 누르면 가구의 순자산 계산법을 볼 수 있습니다.','Drag to turn this model. Tap a point to see how we calculated household net wealth.')
+ const guide=year=>L(year+'년의 주거와 자산','Housing and wealth in '+year)
  const roomLabel=L('아파트 단면 모형. 드래그하거나 방향키로 회전합니다.','Apartment cutaway. Drag or use the arrow keys to rotate.')
  ui.innerHTML=`<div class="s03-sheet">
  <div class="s03-space">
@@ -67,7 +67,7 @@ window.buildSpace03=function buildSpace03(host,en=false){
    <div class="s03-terms" role="group" aria-label="${L('가구 주요 순자산의 구성','Components of household net wealth')}">
     ${spots.map(([label],i)=>(i?'<b aria-hidden="true">'+(i===3?'−':'+')+'</b>':'')+'<button type="button" data-term="'+i+'">'+label+'</button>').join('')}
    </div>
-   <p class="s03-legend" aria-live="polite">${guide}</p>
+   <p class="s03-legend" aria-live="polite">${guide(years[last])}</p>
   </div>
  </div>
  <div class="s03-numbers">
@@ -153,6 +153,7 @@ window.buildSpace03=function buildSpace03(host,en=false){
  function dataChange(animate=false){
   cancelAnimationFrame(graphFrame)
   const year=years[index],net=metric===4
+  if(spot<0)$('.s03-legend').textContent=guide(year)
   range.value=year;$('output').textContent=year
   $('[data-prev]').disabled=index===0;$('[data-next]').disabled=index===last
   tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',i===metric))
@@ -166,7 +167,7 @@ window.buildSpace03=function buildSpace03(host,en=false){
   })
   range.setAttribute('aria-valuetext',desc.join(', '))
   range.title=L('그래프를 끌어 연도 이동','Drag across the graph to change the year')
-  $('.s03-note span').textContent=L('한국노동패널 · 연도별 응답자의 ','KLIPS · Annual samples · ')+(net?L('가중중앙값, 명목액','Weighted medians, nominal KRW'):L('가중 비율','Weighted shares'))
+  $('.s03-note span').textContent=L('한국노동패널 · 자동차 등 일부 자산은 분석에 포함하지 않음 · ','KLIPS · Excludes cars and some other assets · ')+(net?L('가중중앙값, 명목액','Weighted medians, nominal KRW'):L('가중 비율','Weighted shares'))
   const t0=performance.now()
   function enter(t){
    const phase=clamp((t-t0)/730)
@@ -276,7 +277,7 @@ window.buildSpace03=function buildSpace03(host,en=false){
   stage.toggleAttribute('data-close',spot>=0)
   const time=$('.s03-light')
   time.innerHTML=night?svg('M5 12a7 7 0 1 1 14 0a7 7 0 1 1-14 0M12 1v1M12 22v1M1 12h1M22 12h1M4 4l1 1M19 19l1 1M4 20l1-1M19 5l1-1')+L('낮으로','Day'):svg('M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z')+L('밤으로','Night')
-  $('.s03-legend').textContent=spot>=0?spots[spot][4]:failed?L('가상 모형의 단면 이미지다. 항목을 눌러 순자산 계산법을 살펴보세요.','Still section of a fictional home. Select a term to see the calculation.'):view===0?L('불이 켜진 집 중 어느 집이 자가일까. 단면을 열고 가구의 장부를 살펴보자.','Which of these homes are owner-occupied? Open the cutaway to explore household accounts.'):guide
+  $('.s03-legend').textContent=spot>=0?spots[spot][4]:guide(years[index])
  }
  function change(mode,id=-1,duration){
   clearTimeout(tick);drag=null

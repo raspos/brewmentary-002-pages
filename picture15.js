@@ -12,16 +12,12 @@ window.presentation15=(v,patch)=>{
    // The broadcast and newspaper credits are part of the archive. Only the
    // second line about the living-room set is moved into the source notes.
    if(t<10)return m?[30,92,310,132]:[66,78,304,111]
-   if(t<15||t>=26&&t<31)return null
+   if(t<15)return null
    if(t<26)return m?[29,31,181,78]:[68,41,190,83]
    if(t<39)return m?[28,31,317,78]:[68,41,296,83]
    return m?[28,31,139,78]:[68,41,155,83]
   }
-  if(reel===1&&t<6)return m?[218,44,353,94]:[222,34,334,78]
-  if(reel===11)return m?[152,44,449,94]:[168,34,413,78]
-  const short=reel===2||reel===3&&t>=9&&t<26||reel===5&&t<27||reel===5&&t>=33||
-              reel===6&&t<5||reel===7&&t<6||reel===8||reel===9&&t<6
-  return m?[32,44,short?168:296,91]:[70,34,short?183:290,77]
+  return null
  }
  function paint(t,img=v){
   if(reel<0)return
@@ -78,7 +74,7 @@ window.presentation15=(v,patch)=>{
  })
  return index=>{
   cancel()
-  reel=index
+  reel=index===0?0:-1
   patch.hidden=true
   if(reel<0)return
   if(v.readyState>=2)paint(v.currentTime)

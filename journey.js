@@ -5,49 +5,49 @@ const rail=$('#rail'),video=$('video'),movie=$('#theatre'),seek=$('#seek'),menu=
 const q=new URLSearchParams(location.search),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let en=q.get('lang')==='en',sound=false,cc=en,current=-1,cleanup=null,gesture=false,fromSeek=false,userPaused=false,token=0
 const L=(k,e)=>en?e:k,clock=s=>Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)
-const names=[['프롤로그','Prologue'],['1998년의 두 청년','Two young people'],['같은 시대의 다른 경로','Different paths'],['집이라는 변수','A place to live'],['다시 찾아온 위기','A crisis returns'],['26년 후','Twenty-six years later'],['에필로그','Epilogue']]
-const durations=[49,29,7,38,8.5,38,19,16,5,30,7,6]
+const names=[['프롤로그','Prologue'],['1998년의 두 청년','Two young people'],['일자리의 변화','Changing jobs'],['집이라는 변수','A place to live'],['코로나19와 자산시장','COVID-19 and asset markets'],['26년 후','Twenty-six years later'],['에필로그','Epilogue']]
+const durations=[49,29,7,22,13,38,19,16,7,30,7,6]
 // Chapter, stable hash, Korean, English, optional independent film reel.
 const list=[
  [0,'cover','끝나지 않은 1998년','The Year That Never Ended'],
- [0,'news','1997년, 그날의 뉴스','The news that night',0],
- [0,'people','2,697명에서 247명까지','From 2,697 to 247'],
- [1,'payday','첫 월급날','The first payday',1],
- [1,'wages','봉투 안의 월급','What was in the envelope?'],
- [1,'keys','현관 열쇠','The key to the door',2],
- [1,'windows','누구의 집이었을까','Whose home was it?'],
- [2,'card','2003년 카드대란','The credit card crisis',3],
- [2,'press03','카드사에 쏠린 눈','The credit card rescue'],
- [2,'jobs','같은 일자리였을까','Still in the same job?'],
- [2,'shock','2008년 금융위기','The global financial crisis',4],
- [2,'press08','월가의 충격','The Wall Street shock'],
- [2,'earn','10년 사이의 월급','Ten years of pay'],
- [3,'home','창문을 지나서','Through the window',5],
- [3,'space','집 안의 장부','Inside the apartment'],
- [3,'curtain','두 집의 창가','Two windows',6],
- [3,'owners','11년 뒤의 집','Eleven years later'],
- [4,'empty','2020년의 빈자리','The empty seat',7],
- [4,'press20','2020년 2월의 1면','February 2020'],
- [4,'pandemic','두 번의 조사, 한 일자리','Two surveys, one job'],
- [4,'market','2021년, 차창 밖','Outside the window',8],
- [4,'press21','서울의 전셋값','Seoul deposits'],
- [4,'books','두 집의 저녁','Two households at dusk',11],
- [4,'change','109명의 두 장부','Two ledgers, 109 people'],
- [5,'morning','두 사람의 아침','Two mornings',9],
- [5,'portraits','스물여섯 해의 얼굴','Faces across 26 years'],
- [5,'paths','26년의 궤적','Follow 26 years'],
- [5,'faces','우리가 따라온 얼굴','The faces we followed',10],
- [6,'overlap','월급과 살림','Pay and wealth'],
- [6,'return','첫날의 사람들','Who answered again?'],
- [6,'middle','가운데는 줄었을까','Has the middle shrunk?'],
- [6,'youth','다시, 20대의 일터','Two cohorts in their twenties'],
- [6,'epilogue','1998년은 끝났는가','Did 1998 ever end?'],
- [6,'call','첫 월급 소식','Payday news'],
- [6,'month','한 달치','One month'],
- [6,'nextmonth','다음 달','Next month'],
- [6,'unwritten','적혀 있지 않은 것들','What went unwritten'],
- [6,'tomorrow','오늘의 첫 월급','A first paycheck today'],
- [6,'credits','만든 이들','Credits']
+ [0,'news',"1997년, 그날의 뉴스","The news that night",0],
+ [0,'people',"2,697명에서 247명까지","From 2,697 to 247"],
+ [1,'payday',"첫 월급날","First payday",1],
+ [1,'wages',"비슷한 월급","Similar pay"],
+ [1,'keys',"서로 다른 주거 환경","Different homes",2],
+ [1,'windows',"1998년의 주거와 자산","Housing and wealth in 1998"],
+ [2,'card',"2003년 카드대란","The 2003 credit card crisis",3],
+ [2,'press03',"카드사의 위기","A lender in trouble"],
+ [2,'jobs',"2002~2003년 일자리 변화","Jobs in 2002–03"],
+ [2,'shock',"2008년 글로벌 금융위기","The 2008 global financial crisis",4],
+ [2,'press08',"월가의 충격","The shock on Wall Street"],
+ [2,'earn',"10년간 월급의 변화","Ten years of pay"],
+ [3,'home',"주거와 자산","Housing and wealth",5],
+ [3,'space',"2019년의 주거와 자산","Housing and wealth in 2019"],
+ [3,'curtain',"2016년, 두 사람의 집","Two homes in 2016",6],
+ [3,'owners',"11년 뒤의 주거 형태","Housing eleven years later"],
+ [4,'empty',"2020년, 코로나19","2020 and COVID-19",7],
+ [4,'press20',"2020년 2월의 뉴스","News from February 2020"],
+ [4,'pandemic',"2019~2021년 일자리 유지율","Job retention, 2019–21"],
+ [4,'market',"2021년, 부동산시장","The property market in 2021",8],
+ [4,'press21',"서울의 전셋값","Jeonse deposits in Seoul"],
+ [4,'books',"2022년, 두 사람의 일상","Two lives in 2022",11],
+ [4,'change',"3년간 임금과 자산의 변화","Three years of change"],
+ [5,'morning',"2024년","2024",9],
+ [5,'portraits',"두 사람의 26년","Twenty-six years together"],
+ [5,'paths',"247명의 26년","Twenty-six years, 247 people"],
+ [5,'faces',"두 사람의 현재","At the window today",10],
+ [6,'overlap',"월급과 경제적 위치","Pay and economic position"],
+ [6,'return',"1998년의 조사 참여자","Who answered in 1998?"],
+ [6,'middle',"중산층은 줄었을까","Has the middle class shrunk?"],
+ [6,'youth',"1998년과 2024년의 청년","Young workers in 1998 and 2024"],
+ [6,'epilogue',"1998년은 끝났는가","Did 1998 ever end?"],
+ [6,'call',"1998년","1998"],
+ [6,'month',"2024년","2024"],
+ [6,'nextmonth',"서로 다른 경제적 삶","Different economic lives"],
+ [6,'unwritten',"새로운 세대","Another generation"],
+ [6,'tomorrow',"26년 뒤","Twenty-six years from now"],
+ [6,'credits',"크레딧","Credits"]
 ]
 window.storyCuts.insert(list)
 const cut=i=>window.storyCuts.find(list[i]?.[1])
@@ -70,12 +70,12 @@ function syncScore(){
  score.sync(list[current]?.[1],list[current]?.[4]??-1,sound,held,menu.open)
  if(current>=codaAt)coda.mute(sound&&!held&&!menu.open&&current<list.length-1)
 }
-const version=idx=>location.protocol!=='file:'&&[0,5,7,9,11].includes(idx)?'?v=14':''
+const version=()=>location.protocol==='file:'?'':'?v=16'
 const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
 // Leave a full reading beat at every change of measure. Never show a
 // post-crisis comparison before the corresponding news in the next reel.
-const linger={people:22,windows:12,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:26,overlap:26,return:22,wages:14,middle:28,youth:19}
-const measures={people:[1,2,3],wages:[1],jobs:['different'],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],overlap:[1,2],return:[1,2,3],middle:[2016,2020,2024,2025,1],youth:[1]}
+const linger={people:22,windows:18,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:36,overlap:26,return:22,wages:14,middle:28,youth:19}
+const measures={people:[1,2,3],wages:[1],jobs:['different'],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024,'own','net'],overlap:[1,2],return:[1,2,3],middle:[2016,2020,2024,2025,1],youth:[1]}
 const starts={earn:0,change:0,owners:0,portraits:0,paths:1998,overlap:0,middle:2011}
 function guide(host,id,step){
  if(id==='jobs'&&step==='different'){host.querySelector('[data-branch="1"]')?.dispatchEvent(new Event('click'));return}
@@ -91,6 +91,7 @@ function guide(host,id,step){
  }
  if(id==='overlap'){host.querySelectorAll('.ep-modes button')[step]?.click();return}
  if(id==='paths'){
+  if(typeof step==='string'){host.querySelector('.tr05-tabs [data-metric="'+step+'"]')?.click();return}
   const time=host.querySelector('.tr05-graph input')
   if(time){time.value=step;time.dispatchEvent(new Event('input',{bubbles:true}))}
   return
@@ -118,10 +119,10 @@ function stopClock(save){
  document.body.classList.remove('timed')
 }
 function setAuto(on){
- if(!on)stopClock(true)
+ if(!on){stopClock(true);coda.pause()}
  continuous=on
  autoLabel()
- if(on){prime();armClock()}
+ if(on){prime();coda.resume();armClock()}
 }
 function armClock(){
  stopClock(false)
@@ -129,7 +130,7 @@ function armClock(){
  if(current>=list.length-1){setAuto(false);return}
  const i=current,id=list[i][1],host=rail.children[i].firstElementChild
  const reading=window.reading13.lengthFor(host,en)
- const duration=current>=codaAt?[3450,6950,6950,7350,6650,15500][i-codaAt]:1000*(reading||linger[id]||15)
+ const duration=current>=codaAt?window.endingDurations[i-codaAt]:1000*(reading||linger[id]||15)
  // Re-enter a chart from the expanded timeline at its selected survey year.
  const picked=id==='paths'&&host.querySelector('.tr05-graph input[data-picked="1"]')
  const elapsedSteps=picked?measures.paths.filter(y=>y<=+picked.value).length:0
@@ -281,7 +282,10 @@ function prepare(i){
  }
  warm(window.editionSrc(key)||cut(next)?.art?.[0])
  if(key==='portraits')for(const name of ['sun','jun'])for(const y of [98,24])warm('media/match-'+name+y+'.webp')
- if(key==='epilogue')warm('media/afterward.png')
+ if(key==='epilogue')coda.prime()
+ if(key==='epilogue'||key==='call')warm('media/cross.webp')
+ if(key==='month')warm('media/afterward.png')
+ if(key==='unwritten')warm('media/seoul16.webp')
  if(film(next))warm(reel(list[next][4])+'.webp'+version(list[next][4]))
  prime()
 }
@@ -351,13 +355,13 @@ function soundLabel(){
 function updateUI(){
  document.documentElement.lang=en?'en':'ko'
  $('#lang').textContent=en?'한국어':'EN';accessible($('#lang'),en?'한국어':'English')
- autoLabel();soundLabel();$('#cc').setAttribute('aria-pressed',cc);accessible($('#cc'),L('영상 자막','Film captions'))
+ autoLabel();soundLabel();$('#cc').setAttribute('aria-pressed',cc);accessible($('#cc'),L('뉴스·현장음 자막','News and sound captions'))
  const chapter=list[current][0]
  $('#chapter').textContent=current===0?'BREWMENTARY　002':(chapter&&chapter!==6?number(chapter)+'　':'')+names[chapter][Number(en)]
  $('#contents span').textContent=L('목차','Scenes')
  accessible($('#contents'),L('목차','Scenes'));accessible($('#closeMenu'),L('닫기','Close'))
  $('#menuitems').innerHTML=names.map((nm,ch)=>'<div class="menu-section"><button data-idx="'+chapterStarts[ch]+'"><b>'+(ch===6?'EP':number(ch))+'</b>'+nm[+en]+'</button><div>'+list.map((r,i)=>i&&r[0]===ch?'<button data-idx="'+i+'" '+(i===current?'aria-current="step"':'')+'><em>'+(film(i)?'▷':cut(i)?'≡':'◇')+'</em>'+label(i)+'</button>':'').join('')+'</div></div>').join('')+
- '<div class="further"><a href="story.html'+(en?'?lang=en':'')+'">'+L('이야기 전문','Read the story')+'</a><a href="context12.html'+(en?'?lang=en':'')+'">'+L('소득과 다음 세대','Income and youth')+'</a><a href="cast.html">'+L('인물 시트','Characters')+'</a></div>'
+ '<div class="further"><a href="story.html'+(en?'?lang=en':'')+'">'+L('이야기 전문','Read the story')+'</a><a href="context12.html'+(en?'?lang=en':'')+'">'+L('소득과 다음 세대','Income and youth')+'</a><a href="cast.html">'+L('제작 노트','Production notes')+'</a></div>'
  $$('#progress button').forEach((e,i)=>{accessible(e,label(i+1));e.classList.toggle('past',i+1<current);e.setAttribute('aria-current',i+1===current?'step':'false')})
  $('#back').innerHTML=arrow+'<span>'+L('이전','Back')+'</span>';accessible($('#back'),L('이전 장면','Previous scene'))
  $('#next').innerHTML='<span>'+(cut(current)?cut(current).hint[+en]:current===list.length-1?L('처음으로','Restart'):(current>=codaAt&&current<list.length-2?L('다음 문장','Next line'):film(current+1)?L('다음 영상','Next film'):L('다음 장면','Next scene')))+'</span>'+arrow
@@ -386,10 +390,15 @@ function refresh(){
  underlay(list[current][1],end-dt)
  const clocks=$$('.transport time')
  clocks[0].textContent=clock(dt);clocks[1].textContent=clock(end-start)
- const line=cc&&window.beatCues[list[current][4]].find(r=>r[0]<=dt+start&&dt+start<r[1]&&r[0]<end)
- let caption=line?line[en?3:2]:''
- // Match the English accessibility caption to the five-second notice.
- if(en&&list[current][4]===0&&dt>=31)caption=caption.replace('\nBoth characters are fictional AI portrayals.','')
+ const idx=list[current][4],line=window.beatCues[idx].find(r=>r[0]<=dt&&dt<r[1])
+ const notice=$('#recreation'),prose=$('#filmlines p')
+ const words=line?line[en?3:2]:''
+ const copy=idx===0?'':words
+ if(prose.textContent!==copy)prose.textContent=copy
+ if(copy)prose.style.opacity=reduced.matches?1:Math.min(1,(dt-line[0])*2.8,(line[1]-dt)*3.6)
+ notice.hidden=idx!==1||dt>=5
+ if(!notice.hidden)notice.textContent=L('가상인물 · AI 재현','Fictional characters · AI recreation')
+ const caption=!cc?'':idx===0?words:idx===1&&dt>=3&&dt<5.8?L('[문이 열린다]','[A door opens]'):''
  if($('#subtitle').textContent!==caption)$('#subtitle').textContent=caption
 }
 async function resume(){
@@ -502,18 +511,13 @@ $('#back').onclick=()=>go(current-1)
 $('#next').onclick=()=>go(current===list.length-1?0:current+1)
 let stoppedAt=-1
 $('#contents').onclick=()=>{
+ // Keep the sources folded until a reader opens them.
  window.sceneSources15(rail.children[current].firstElementChild,list[current],en)
  cancelWait()
  stoppedAt=film(current)&&!video.paused?current:-1
  stopClock(true);video.pause();coda.suspend();menu.showModal();menu.scrollTop=0;syncScore()
 }
-menu.addEventListener('close',()=>{armClock();syncScore();if(film(current)&&video.ended)finishReel();else if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
-document.addEventListener('click',e=>{
- if(!e.target.closest('.ep-source'))return
- $('#contents').click()
- $('#sources').open=true
- $('#sources summary').focus()
-})
+menu.addEventListener('close',()=>{coda.resume();armClock();syncScore();if(film(current)&&video.ended)finishReel();else if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
 $('#closeMenu').onclick=()=>menu.close()
 menu.addEventListener('click',e=>{if(e.target===menu&&e.clientX<menu.getBoundingClientRect().left)menu.close()})
 let resumeOnReturn=-1
@@ -524,7 +528,7 @@ document.addEventListener('visibilitychange',()=>{
  }else if(!menu.open){
   if(film(current)&&video.ended){finishReel();resumeOnReturn=-1;return}
    if(resumeOnReturn===current&&!userPaused)resume()
-  resumeOnReturn=-1;armClock()
+  resumeOnReturn=-1;coda.resume();armClock()
  }
 })
 window.addEventListener('keydown',e=>{

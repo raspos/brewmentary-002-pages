@@ -27,7 +27,8 @@ window.sceneSources15=function(host,[chapter,id,ko,eng,reel],en){
   text.querySelectorAll('a').forEach(a=>a.remove())
   note=[...text.childNodes].map(el=>el.textContent.trim()).filter(Boolean).join(' · ').replace(/\s*·\s*$/,'')
  }
- if(!note&&id==='news')note=L('1997년 11월 21일 MBC 뉴스데스크의 화면과 원음, 11월 22일 중앙일보 1면. 거실과 출근길은 AI로 재현했다.','MBC Newsdesk, November 21, 1997, with original audio. JoongAng Ilbo front page, November 22. The living room and commute are AI recreations.')
+ if(['unwritten','tomorrow'].includes(id))note=L('오늘날 서울의 출근길은 AI로 재현한 장면이다.','The contemporary Seoul commute is an AI recreation.')
+ if(['news','epilogue'].includes(id))note=L('1997년 11월 21일 MBC 뉴스데스크의 화면과 원음(원음은 1번 장면에서만 사용), 11월 22일 중앙일보 1면. 거실과 출근길은 AI로 재현했다.','MBC Newsdesk, November 21, 1997, with original audio in the opening only. JoongAng Ilbo front page, November 22. The living room and commute are AI recreations.')
  if(host.querySelector('.ink-info'))note=host.querySelector('.ink-info').innerText.replace(/\s+/g,' ')
  if(!note&&Number.isInteger(reel))note=L('선영과 준호는 가상인물이다. 두 사람의 생활 장면은 AI로 재현했다.','Sun-young and Jun-ho are fictional. Their scenes were recreated with AI.')
  if(!note)note=L('한국노동패널 1~27차. 임금과 자산은 집단 통계이며 두 인물의 개인 기록이 아니다.','KLIPS, waves 1–27. Pay and wealth are group statistics. The two characters are fictional.')

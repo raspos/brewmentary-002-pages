@@ -11,7 +11,7 @@
     const measures = {
       pay: [t('월임금', 'Pay'), t('주된 일자리 월임금', 'Monthly pay at main job'), 400],
       own: [t('자가 거주', 'Housing'), t('자가 거주 가구에 속한 비율', 'Living in an owner-occupied home'), 100],
-      net: [t('가구 순자산', 'Net assets'), t('가구 주요 순자산', 'Household net assets¹'), 80000]
+      net: [t('가구 주요 순자산', 'Net assets'), t('가구 주요 순자산', 'Household net assets'), 80000]
     }
     const first = 1998, last = 2024
     const all = Array.from({ length: last - first + 1 }, (_, i) => first + i)
@@ -31,11 +31,11 @@
     const section = document.createElement('section')
     section.className = 'tr05'
     section.lang = t('ko','en')
-    section.setAttribute('aria-label', t('세 집단의 26년', 'Three groups over 26 years'))
+    section.setAttribute('aria-label', t('247명의 26년', '247 people over 26 years'))
     const arrow = (dir, name) => '<button type="button" data-delta="'+dir+'" aria-label="'+name+'"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="'+ (dir < 0 ? 'M13 3L6 10L13 17' : 'M7 3L14 10L7 17') +'" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>'
     section.innerHTML =
-      '<div class="tr05-top"><div><h2>'+t('비슷한 월급으로 출발한 247명','247 people, similar starting pay')+'</h2>'+
-      '<p>'+t('2024년 가구 주요 순자산을 기준으로 세 집단을 나눴다.','Grouped by household net assets in 2024.')+'</p></div>'+
+      '<div class="tr05-top"><div><h2>'+t('247명의 26년','247 people over 26 years')+'</h2>'+
+      '<p></p></div>'+
       '<div class="tr05-tabs" role="group" aria-label="'+t('지표','Measure')+'">'+
         Object.entries(measures).map(([k,m]) => '<button type="button" data-metric="'+k+'">'+m[0]+'</button>').join('')+'</div></div>'+
       '<div class="tr05-body">'+
@@ -110,11 +110,12 @@
         : mode==='net' && year===first ? t('1998년은 순자산 산출 불가','No net asset measure in 1998.')
         : own ? t('가구의 소유 여부 기준','Ownership by the household.')
         : real ? t('2024년 가격으로 환산','Adjusted to 2024 prices.') : t('조사 당시 명목 금액','At each year’s prices.')
-      const detail = mode === 'pay' ?
-        t('임금 응답자의 개인 월임금 가중중앙값.', 'Weighted median among respondents reporting wages.') :
-        own ? t('응답자가 속한 가구가 사는 집을 소유한 가중 비율. 본인 명의 여부는 알 수 없다.', 'Weighted share living in a home owned by their household. Individual title is unknown.') :
-        t('소속 가구의 주요 자산에서 부채를 뺀 금액의 가중중앙값. 2024년 격차는 분류 기준을 반영한다.', '¹ Weighted median of main household assets less debt. Grouping accounts for the 2024 gap.')
-      $('.tr05-notes p').textContent = detail+t(' 인원은 실제 응답 수이며 해마다 달라진다.', ' Counts are unweighted and vary by wave.')
+      $('.tr05-top p').textContent = mode === 'pay' ?
+        t('1998년 비슷한 월급을 받았던 사람들의 연도별 월급 변화다.', 'How monthly pay changed for people earning similar wages in 1998.') :
+        own ? t('1998년 비슷한 월급을 받았던 사람 중 자가 가구에 속한 비율이다.', 'The share living in an owner-occupied home among people earning similar wages in 1998.') :
+        t('1998년 비슷한 월급을 받았던 사람들의 가구 주요 순자산 변화다.', 'How household net assets changed for people earning similar wages in 1998.')
+      $('.tr05-notes p').textContent = t('2024년 가구 주요 순자산 기준 집단 구분 · 연도별 유효 응답자의 ', 'Grouped by household net assets in 2024 · Valid responses each year · ')+
+        (own ? t('가중 비율','Weighted shares') : t('가중중앙값','Weighted medians'))
       input.setAttribute('aria-valuetext', desc.filter(Boolean).join(' · '))
       if (document.activeElement !== input) $('.tr05-assist').textContent = desc.filter(Boolean).join(' · ')
     }

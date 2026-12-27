@@ -6,22 +6,45 @@ const headlines={
  press03:[32,127,338,55,674,665,'LG카드 자금 위기 넘겨','Creditors step in to support LG Card'],
  press08:[15,100,476,56,707,688,'월가 쇼크에 한국이 가장 큰 타격 왜?','Why did the Wall Street shock hit Korea so hard?'],
  press20:[20,101,635,51,677,669,'청도 폐쇄병동 코로나 첫 사망…간호사 5명 집단 감염','First COVID-19 death in a locked ward in Cheongdo. Five nurses infected.'],
- press21:[18,102,259,90,677,667,'서울 전세 갈데가 없다 강북 절반이 5억 이상','Half of apartment deposits north of the Han reach ₩500 million']
+ press21:[18,102,259,90,677,667,'서울 전세 갈 데가 없다 강북 절반이 5억 이상','Half of apartment deposits north of the Han reach ₩500 million']
 }
 const editions={
- dateline:['1997-11-22',null],
- press03:['2003-11-24',261119,
- '현금서비스가 멈춘 주말이 지나고, 채권단은 LG카드에 2조 원을 지원하기로 했다.','After a weekend without cash advances, creditors agreed to provide LG Card with ₩2 trillion.',
- '2024년 가구 순자산 상·하위 두 집단의 2003년 면접은 이미 9월에 끝났다. 신문이 나오기 전, 그들이 답한 일자리 기록을 펼쳤다.','The 2003 interviews with the two outer groups by 2024 household wealth were over by September. We return to what people had already told the survey about their jobs.'],
- press08:['2008-09-17',3299984,
- '월가에서 시작된 충격이 서울의 전광판에 찍혔다.','The shock on Wall Street registered on the trading floor in Seoul.',
- '9월 16일, 코스피는 하루에 90.17포인트 떨어졌다. 신문에 실린 하루의 낙폭에서 눈을 돌려, 선영과 준호가 처음 월급 봉투를 열었던 해부터 십 년간의 임금을 펼쳐 본다.','On September 16, the KOSPI fell 90.17 points. The paper measured a single day. To see how pay changed, we go back ten years to the first two pay envelopes.'],
- press20:['2020-02-21',23711755,
- '국내에서 코로나19 첫 사망 소식이 전해졌다.','South Korea reported its first death from COVID-19.',
- '그날 신문이 나온 뒤에야 그해의 조사가 시작됐다. 선영과 준호가 오랫동안 다니던 길에도 낯선 풍경이 생겼다.','That year’s interviews came after the news. Even the route Sun-young and Jun-ho knew by heart was starting to look unfamiliar.'],
- press21:['2021-09-03',25003980,
- '서울 강북 아파트의 전세 보증금 중위값이 5억 원을 넘었다.','The median apartment deposit north of the Han in Seoul passed ₩500 million.',
- '1년 전 3억 7,858만 원에서 그해 8월 5억 433만 원으로 올랐다. 계약 만기가 다가오는 세입자에게는 얼마를 더 마련해야 하는지가 급했다.','It rose from ₩378.58 million to ₩504.33 million in the year to August. For a tenant nearing renewal, the question was how much more cash to find.']
+ "dateline": [
+  "1997-11-22",
+  null
+ ],
+ "press03": [
+  "2003-11-24",
+  261119,
+  "LG카드 자금 위기 넘겨",
+  "LG Card weathers a funding crisis",
+  "현금서비스가 중단된 주말이 지나고 채권단은 LG카드에 2조 원을 지원하기로 했다.",
+  "After a weekend without cash advances, creditors agreed to provide LG Card with ₩2 trillion."
+ ],
+ "press08": [
+  "2008-09-17",
+  3299984,
+  "월가 쇼크에 한국이 가장 큰 타격 왜?",
+  "Why did the Wall Street shock hit Korea so hard?",
+  "9월 16일 코스피는 하루에 90.17포인트 떨어졌다.",
+  "On September 16, the KOSPI fell 90.17 points in a single day."
+ ],
+ "press20": [
+  "2020-02-21",
+  23711755,
+  "청도 폐쇄병동 코로나 첫 사망…간호사 5명 집단 감염",
+  "First COVID-19 death in a locked ward in Cheongdo, five nurses infected",
+  "국내에서 코로나19 첫 사망 소식이 전해졌다.",
+  "South Korea reported its first death from COVID-19."
+ ],
+ "press21": [
+  "2021-09-03",
+  25003980,
+  "서울 전세 갈 데가 없다 강북 절반이 5억 이상",
+  "Nowhere to rent in Seoul. Half of deposits north of the Han reach ₩500 million",
+  "서울 강북 아파트의 전세 보증금 중위값은 1년 사이 3억 7,858만 원에서 5억 433만 원으로 올랐다.",
+  "In a year, the median jeonse deposit for an apartment north of the Han in Seoul rose from ₩378.58 million to ₩504.33 million."
+ ]
 }
 window.editionSrc=key=>editions[key]?'media/front-'+editions[key][0]+'.png':null
 window.buildPrint=(host,key,en,passage)=>{

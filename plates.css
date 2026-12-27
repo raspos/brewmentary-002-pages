@@ -121,3 +121,13 @@ body.continuous .faces i{transition:left 1.6s cubic-bezier(.45,0,.25,1)}
  .tower-key b,.tower-key small,.tally-title b,.tally-title small,.flow b,.flow small{font-size:12px}
  .faces{width:min(95%,46vh)}.faces figcaption{font-size:10px;padding:0}.faces i:after{width:22px;height:22px;font-size:10px}
 }
+/* Keep the 1999 wealth comparison and the three housing labels in view on short screens. */
+@media (max-aspect-ratio:1/1) and (max-height:790px){
+ .stage[data-scene=windows] .lead br+br{display:none}
+ .stage[data-scene=windows] .picture{container-type:size}
+ .stage[data-scene=windows] .art-title{margin-bottom:6px}
+ .stage[data-scene=windows] .facade{aspect-ratio:auto;height:clamp(46px,calc(100cqh - 112px),34cqw);margin:11px 0}
+}
+@media (max-width:350px){
+ .stage[data-scene=paths] .tr05-tabs button{letter-spacing:-.04em;font-size:13px}
+}

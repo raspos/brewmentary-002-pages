@@ -73,6 +73,7 @@ window.makeSoundtrack13=video=>{
    if(!fx.paused)fx.pause()
    return
   }
+  if(fx.duration&&video.currentTime>=fx.duration){if(!fx.paused)fx.pause();return}
   if(fx.readyState&&Math.abs(fx.currentTime-video.currentTime)>.16)fx.currentTime=video.currentTime
   fx.playbackRate=video.playbackRate
   if(fx.paused&&!fx.ended)fx.play().catch(()=>{})

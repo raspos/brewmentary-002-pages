@@ -4,8 +4,8 @@
 'use strict'
 const beats={
  people:[.32,.53,.73],return:[.30,.50,.70],jobs:[.57],earn:[.31,.60],
- owners:[.38],overlap:[.29,.64],middle:[.19,.27,.36,.45,.70],
- youth:[.54],space:[.18,.36,.54,.72],paths:[.17,.33,.48,.63,.78]
+ owners:[.38],overlap:[.24,.74],middle:[.19,.27,.36,.45,.70],
+ youth:[.54],space:[.18,.36,.54,.72],paths:[.12,.23,.34,.45,.56,.72,.86]
 }
 const copy=host=>host.querySelector('.passage-copy,.edition-copy')
 const time=(node,en)=>{
@@ -16,7 +16,7 @@ function lengthFor(host,en){
  const block=copy(host)
  if(!block)return 0
  const picture=!!host.querySelector('.inkroom')
- const words=[...block.querySelectorAll('h2,p')].reduce((n,row)=>n+time(row,en),0)
+ const words=[...block.querySelectorAll('h2,p,dl')].reduce((n,row)=>n+time(row,en),0)
  return Math.max(picture?12:10,Math.min(28,words+(picture?3.8:2.35)))
 }
 function stage(host,ms,en){
@@ -30,6 +30,9 @@ function stage(host,ms,en){
   first+1000*(time(block.querySelector('h2'),en)*.60+time(lead,en)*.76)))
  const show=(el,delay)=>el.animate([{opacity:0},{opacity:1}],{duration:720,delay,easing:'ease-in-out',fill:'backwards'})
  const anims=[show(lead,first),show(tail,delay)]
+ if(block.querySelector('.job16')){
+  anims.push(show(block.querySelector('.job16'),delay+1150),show(block.querySelector('.job-timing'),ms*.65))
+ }
  // A reader who stops the cut or follows a link should see the full passage.
  return ()=>anims.forEach(a=>a.cancel())
 }

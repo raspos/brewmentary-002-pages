@@ -8,7 +8,7 @@ window.buildDistribution=(host,en)=>{
  const modes=[
   {year:1998,tab:L('1998 월급','1998 pay'),bands:L(['70만~80만 원 미만','80만~90만 원 미만','90만~100만 원'],['₩700k to <800k','₩800k to <900k','₩900k to 1m']),matrix:data.years[1998].counts},
   {year:2024,tab:L('2024 월급','2024 pay'),bands:L(['300만 원 미만','300만~400만 원 미만','400만 원 이상'],['Under ₩3m','₩3m to <4m','₩4m or more']),matrix:data.years[2024].counts},
-  {year:2024,tab:L('2024 일자리','2024 work'),bands:L(['임금근로','비임금근로','미취업'],['Wage earner','Non-wage work','Not working']),matrix:data.status}
+  {year:2024,tab:L('2024 일자리','2024 work'),bands:L(['임금근로자','비임금근로자','미취업자'],['Wage earner','Non-wage work','Not working']),matrix:data.status}
  ]
  const unit=n=>n+L('명','')
  const shapes=[
@@ -27,11 +27,11 @@ window.buildDistribution=(host,en)=>{
  function draw(i){
    const {year,matrix,bands}=modes[i],totals=bands.map((_,j)=>sum(matrix.map(row=>row[j])))
    const n=sum(totals),jobs=i===2
-   $('h2').innerHTML=jobs?L('월급을 세면 <br>누가 빠질까.','Who is missing <br>from the pay figures?'):L('월급이 비슷하면 <br>살림도 비슷할까.','Similar pay, <br>similar means?')
+   $('h2').textContent=L('월급과 경제적 위치','Pay and economic position')
    $('.ep-lead').textContent=[
-    L('1998년, 월급이 70만~100만 원이던 247명이다. 도형의 모양과 색은 26년 뒤 가구 순자산으로 나눈 세 집단을 뜻한다.','In 1998, 247 people earned ₩700,000 to ₩1 million a month. The colors show their household wealth 26 years later.'),
-    L('2024년 월급이 400만 원 이상인 53명 중 가구 주요 순자산 하위 집단은 13명, 가운데는 25명, 상위는 15명이었다.','Of the 53 earning at least ₩4 million a month in 2024, 13 were in the lower household wealth group, 25 in the middle and 15 in the upper group.'),
-    L('247명 중 47명은 월급을 받지 않고 일했고, 46명은 조사 당시 일자리가 없었다. 이 93명의 소득이 0원이라는 뜻은 아니다.','Of 247 people, 47 were in non-wage work and 46 were not working at the interview. They could still have other income.')
+    L('1998년 월급 분포','Monthly pay in 1998'),
+    L('월 400만 원 이상을 받은 53명 가운데 가구 주요 순자산 하위 집단은 13명, 가운데 집단은 25명, 상위 집단은 15명이었다.','Of the 53 earning at least ₩4 million a month, 13 were in the lower household wealth group, 25 in the middle and 15 in the upper group.'),
+    L('2024년 취업 상태','Employment in 2024')
    ][i]
    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
    const scale=$('.ep-scale'),bars=$('.ep-bars'),split=$('.ep-split')
@@ -60,26 +60,77 @@ window.buildDistribution=(host,en)=>{
  draw(1)
 }
 
-// Keep the photograph in place through the seven positions, including reverse scroll.
+// One clock for the regular autoplay and the replay limited to the closing lines.
+window.endingDurations=[8200,5900,5600,9400,7400,12000]
 window.makeCoda=(rail,next)=>{
  const panel=document.createElement('div')
  panel.id='afterword';panel.hidden=true
  rail.append(panel)
  const lines=[
-  ['1998년은 끝났는가','Did 1998 ever end?'],
-  ['선영은 밥상에서, 준호는 수화기 너머로<br>부모님께 첫 월급 소식을 전했다.','Sun-young told her parents over dinner.<br>Jun-ho called his. They had been paid for the first time.'],
-  ['월급 봉투에는<br>한 달 일한 값이 적혀 있었다.','The envelope told them<br>what a month of work was worth.'],
-  ['다음 달에도 같은 일터에 나갈 수 있을지,<br>다음 계약 때도 이 집에 살 수 있을지.','Would the job still be there next month?<br>Could they stay when the lease ran out?'],
-  ['봉투에 적혀 있지 않은 일들이<br>두 사람의 스물여섯 해를 채웠다.','What the envelope left out<br>filled the next twenty-six years.'],
-  ['<span>한 세대 전, 월급을 받으면 내일을 계획할 수 있었을까.</span><span>오늘 첫 월급을 받은 청년은 어떤 미래를 그릴 수 있을까.</span>','<span>A generation ago, could you plan a future on a paycheck?</span><span>What plans can you make with your first paycheck today?</span>']
+ [
+  "1998년은 끝났는가",
+  "Did 1998 ever end?"
+ ],
+ [
+  "외환위기 당시 사회생활을 시작했던 청년들.",
+  "They began their working lives during the currency crisis."
+ ],
+ [
+  "26년이 지나 이들은 중년이 됐다.",
+  "Twenty-six years on, they reached middle age."
+ ],
+ [
+  "비슷한 수준의 월급으로 출발했지만, 일자리와 주거 환경, 가구 자산에는 차이가 있었다.",
+  "They started on similar pay, but their jobs, housing and household wealth differed."
+ ],
+ [
+  "이제 새로운 세대가 사회생활을 시작하고 있다.",
+  "Now another generation is starting work."
+ ],
+ [
+  "<span>오늘의 청년들은 </span><span>26년 뒤 어떤 삶을 살고 있을까.</span>",
+  "<span>What will life be like for today’s young people </span><span>twenty-six years from now?</span>"
  ]
- const timing=[3450,6950,6950,7350,6650,15500]
+]
+ const timing=window.endingDurations
  const audio=new Audio()
  audio.preload='none'
  let i=-1,en=false,sound=false,auto=false,timer=0,wasSound=false
  const L=(ko,eng)=>en?eng:ko
  panel.innerHTML='<div class="last-light" aria-hidden="true"></div><div class="ep-still" aria-live="polite" aria-atomic="true"></div><div class="ep-actions"><button type="button" class="ep-play"></button><a class="ep-text" target="_blank" rel="noopener" href="story.html"></a></div>'
  const one=s=>panel.querySelector(s),still=one('.ep-still'),play=one('.ep-play')
+ const light=one('.last-light')
+ let memory=null,prepared=null
+ function prime(){
+  if(prepared||memory)return
+  prepared=document.createElement('video')
+  prepared.playsInline=true;prepared.muted=true;prepared.defaultMuted=true
+  prepared.preload='auto'
+  prepared.src='media/memory16.mp4'
+ }
+ const pause=()=>memory?.pause()
+ const resume=()=>{if(i===0&&memory&&!memory.ended&&!document.hidden)memory.play().catch(()=>{})}
+ function backdrop(k){
+  if(k!==0&&memory){pause();memory.remove();memory=null}
+  const shot=k<=1?'cross.webp':k<=3?'afterward.png':k<=5?'seoul16.webp':''
+  const src=shot?'url(media/'+shot+')':'none'
+  if(panel.dataset.frame!==shot){
+   panel.dataset.frame=shot
+   light.style.backgroundImage=src
+   if(k<5&&!matchMedia('(prefers-reduced-motion: reduce)').matches)light.animate([{opacity:.28},{opacity:1}],{duration:750})
+  }
+  panel.dataset.line=k
+  if(k===0&&!memory){
+   prime()
+   memory=prepared;prepared=null
+   memory.addEventListener('timeupdate',()=>{
+    if(memory?.currentTime>=3.75)panel.classList.remove('news-first')
+   })
+   memory.addEventListener('error',()=>panel.classList.remove('news-first'))
+   panel.classList.add('news-first')
+   light.append(memory);resume()
+  }
+ }
  function label(){
   play.hidden=i===lines.length
   play.textContent=auto?L('Ⅱ　잠시 멈춤','Ⅱ　Pause'):L('▷　자동으로 넘기기','▷　Play ending')
@@ -92,7 +143,7 @@ window.makeCoda=(rail,next)=>{
   label()
   if(auto)timer=setTimeout(()=>{if(!document.hidden&&auto)next()},timing[i])
  }
- play.onclick=()=>{if(auto)stop();else{auto=true;arm()}}
+ play.onclick=()=>{if(auto){stop();pause()}else{auto=true;resume();arm()}}
  function mute(on){
   sound=on
   if(!on||i<0||document.hidden){audio.pause();wasSound=false;return}
@@ -100,12 +151,11 @@ window.makeCoda=(rail,next)=>{
   if(!wasSound){wasSound=true;audio.play().catch(()=>{wasSound=false})}
  }
  function show(k,english,enabled){
-  const entering=i<0
   i=k;en=english;panel.hidden=false
-  if(entering)one('.last-light').style.backgroundImage='url(media/afterward.png)'
+  backdrop(k)
   mute(enabled)
   const credit='<div class="ep-production"><div>A <a href="'+L('https://databrew.co.kr/','https://databrew.co.kr/en/')+'" target="_blank" rel="noopener">databrew</a> BREWMENTARY</div><small>AI-native Interactive Documentary</small>'+
-   '<nav><button type="button" class="ep-source" aria-haspopup="dialog">'+L('자료와 출처','Sources & methods')+'</button></nav>'+
+   '<nav><a href="methods.html" target="_blank" rel="noopener">'+L('자료와 방법','Methods')+'</a><a href="sources.html" target="_blank" rel="noopener">'+L('보도 출처','News sources')+'</a><a href="cast.html" target="_blank" rel="noopener">'+L('제작 노트','Production notes')+'</a></nav>'+
    '<button class="ep-replay">'+L('마지막 문장들 다시 보기','Replay the ending')+' ↺</button></div>'
   still.style.opacity=1
   still.innerHTML=!i?'<div class="ep-opening"><small>EPILOGUE</small><h2>'+lines[i][+en]+'</h2></div>':i===lines.length?credit:'<p class="'+(i===lines.length-1?'ep-question':'ep-line')+'">'+lines[i][+en]+'</p>'
@@ -120,10 +170,10 @@ window.makeCoda=(rail,next)=>{
  }
  function hide(){
   if(i<0)return
-  i=-1;panel.hidden=true;stop();mute(false);audio.currentTime=0
+  backdrop(-1);i=-1;panel.hidden=true;stop();mute(false);audio.currentTime=0
  }
- const suspend=()=>{stop();mute(false)}
+ const suspend=()=>{stop();pause();mute(false)}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
- return {show,hide,fade,mute,stop,suspend}
+ return {show,hide,fade,mute,stop,suspend,resume,pause,prime}
 }
 })()
