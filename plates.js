@@ -35,7 +35,7 @@ window.buildPlate=function(host,id,en,advance){
   plate.classList.add('q-people')
   const d=db.counts
   const counts=end?[d.n_2024_matched,d.n_all27,d.n_2024_with_gaps,d.n_1998_age20_29-d.n_2024_matched]:[d.n_1998_age20_29,d.earnings_band_1998,d.band_responding_2024,d.band_net_2024]
-  const cues=end?[L('첫 조사에 참여한 20대 2,697명 가운데 2024년에 다시 답한 사람들이다. 이때 나이는 46~55세였다.','Of the original 2,697 people in their twenties, these answered again in 2024, aged 46–55.'),L('중간에 한 차례도 빠지지 않고 27번 모두 응답했다.','Answered in every one of the 27 waves.'),L('중간에 빠진 해가 있었지만 2024년에 다시 응답했다.','Returned in 2024 after missing at least one wave.'),L('2024년에는 응답 기록이 없다. 그 이유는 짐작하지 않는다.','No 2024 interview. The survey alone cannot tell us why.')]:
+  const cues=end?[L('첫 조사에 참여한 20대 2,697명 가운데 2024년에 다시 답한 사람들이다. 이때 나이는 46~55세였다.','Of the original 2,697 people in their twenties, these answered again in 2024, aged 46–55.'),L('중간에 한 차례도 빠지지 않고 27번 모두 응답했다.','Answered in every one of the 27 waves.'),L('중간에 빠진 해가 있었지만 2024년에 다시 응답했다.','Returned in 2024 after missing at least one wave.'),L('이들은 2024년에 다시 만나지 못했다. 응답이 남은 사람들만으로 우리 사회의 가운데를 말할 수 있을까.','We could not follow them to 2024. Can those who returned tell us where the middle lies for a whole country?')]:
   [L('한국노동패널이 처음 만난 20대는 2,697명. 한 점이 한 사람이다.','In the first Korean Labor and Income Panel Study, 2,697 people were in their twenties. One dot per person.'),L('이 가운데 주된 일자리에서 월 70만~100만 원을 받았던 사람.','Their main jobs paid ₩700,000 to ₩1 million a month in 1998.'),L('그 월급 범위에 있었고 26년 뒤 조사에도 답한 사람.','Of those earners, these people answered again in 2024.'),L('2024년 가구 주요 순자산까지 확인된 사람. 이 장면부터 이들의 기록을 따라간다.','We can also measure household net wealth in 2024 for this group. We will follow their records.')]
   copy(end?'1998   /   2024':'1998   /   KLIPS',end?L('마지막에 만난 사람들만으로<br>첫날을 다 말할 수 있을까.','Can the people we met at the end tell the whole story?'):L('두 얼굴 뒤에<br>몇 사람이 있을까.','How many lives behind two faces?'),'')
   picture.innerHTML='<canvas aria-hidden="true"></canvas><div class="count" aria-live="polite"></div>'
@@ -89,7 +89,7 @@ window.buildPlate=function(host,id,en,advance){
    if(pts.length)animate()
   })
   if(end){
-   aside('<a href="#epilogue">'+L('월급 봉투를 다시 펼치다','Back to the envelope')+' ↓</a>　<a href="methods.html">'+L('자료와 방법','Methods')+' ↗</a>')
+   aside('<a href="#middle">'+L('전국 소득분포로','Income across Korea')+' ↓</a>　<a href="methods.html">'+L('자료와 방법','Methods')+' ↗</a>')
   }
   else aside(L('버튼을 눌러 표본이 좁혀지는 과정을 보세요.','Choose a step to narrow the sample.'))
   source(L('점 하나는 한 명. 점의 위치는 임의로 정했다.','One dot per person. Positions are illustrative.'),5,false)
@@ -120,7 +120,8 @@ window.buildPlate=function(host,id,en,advance){
   source(L('금액은 가중중앙값, 굵은 선은 각 집단의 25~75분위.','Weighted medians and the middle 50% in each group.'))
  }
  function lamps(paired){
-  copy(paired?'2008 – 2019   /   03':'1998   /   01',paired?L('열한 해 뒤,<br>자가로 바뀐 집들.','Eleven years later, living in an owned home.'):L('부모님 집에 살아도<br>‘자가’일 수 있다.','The home could belong to a parent.'),paired?L('2008년 비자가 가구에 살던 108명. 2019년에 자가 가구에 속한 비율은 하위 20.9%, 가운데 53.1%, 상위 80.7%였다.','Of these 108 people, 20.9% in the lower group, 53.1% in the middle and 80.7% in the upper group lived in a home their household owned in 2019.'):L('첫 조사에 참여한 20대 2,697명 중 1,789명은 가구주의 자녀였다. 조사표에는 그 가구가 살던 집의 소유 여부가 남았다.','In the first wave, 1,789 of 2,697 young people were children of the household head. The survey recorded ownership at the household level.'))
+  if(paired)copy('2008 – 2019   /   03','','')
+  else copy('1998   /   01',L('부모님 집에 살아도 <br>‘자가’일 수 있다.','The home could belong to a parent.'),L('첫 조사에 참여한 20대 2,697명 중 1,789명은 가구주의 자녀였다. 조사표에는 그 가구가 살던 집의 소유 여부가 남았다.','In the first wave, 1,789 of 2,697 young people were children of the household head. The survey recorded ownership at the household level.'))
   const years=paired?[2008,2019]:[1998,2008,2019,2024]
   function tower(value,n,j){
    let s=''
@@ -132,6 +133,10 @@ window.buildPlate=function(host,id,en,advance){
   }
   controls(years.map(y=>String(y)),i=>{
    const year=years[i]
+   if(paired){
+    $('h2').innerHTML=i?L('열한 해 뒤, <br>어디에 살았을까.','Where did they live <br>eleven years later?'):L('2008년, <br>불이 꺼진 이유.','Why every window <br>starts dark.')
+    $('.lead').textContent=i?L('2019년에 자가 가구에 속한 비율은 하위 20.9%, 가운데 53.1%, 상위 80.7%였다.','In 2019, 20.9% of the lower group, 53.1% of the middle and 80.7% of the upper group lived in a home their household owned.'):L('지금 보는 108명은 모두 2008년에 가구가 소유하지 않은 집에 살았다. 이들이 사는 집을 11년 뒤 다시 찾아봤다.','We chose 108 people whose households did not own the home they lived in in 2008. We checked again eleven years later.')
+   }
    $('.slug').textContent=year+(paired?'   /   03':'   /   01')
    if($('.blocks')){
     $('.art-title').textContent=year+'　/　'+L('자가 가구에 속한 비율','In owner-occupying households')
@@ -151,11 +156,17 @@ window.buildPlate=function(host,id,en,advance){
  }
 function ribbons(pandemic){
   const data=pandemic?db.ch4.pairs:db.ch2.pairs,period=Object.keys(data)
-  copy(pandemic?'2020   /   04':'2003   /   02',pandemic?L('다시 찾은 일터,<br>한 해 전과 같았을까.','A year later, was it the same job?'):L('일하던 사람들의<br>이듬해.','One year on.'),L('두 해 중 첫해에 일했고 이듬해에도 응답한 사람들이다. 띠를 눌러 같은 일을 이어 간 사람과 일자리가 바뀐 사람을 구분해 보자.','These people were working in the first year and also answered the following year. Pick a stream to follow their jobs.'))
+  copy(pandemic?'2020   /   04':'2003   /   02',pandemic?L('다시 찾은 일터,<br>한 해 전과 같았을까.','A year later, was it the same job?'):L('일하던 사람들의<br>이듬해.','One year on.'),'')
   const names=[L('같은 일자리','Same job'),L('다른 일자리','Different job'),L('미취업','Not working')],inks=['#f2c4a0','#a6cbdc','#afb2b7']
   let focus=0
   function draw(i){
    const cells=data[period[i]]
+   const focusLines=[
+    L('첫해에 일했던 사람 가운데 이듬해에도 주된 일자리가 같았던 비율이다.','Among those working in the first year, these shares had the same main job at the next interview.'),
+    L('이듬해에도 일했지만 주된 일자리가 달라진 사람들이다. 옮긴 이유까지는 알 수 없다.','They were working again, this time in a different main job. The figures cannot tell us why they moved.'),
+    L('첫해에는 일했고 이듬해 조사 때는 일하지 않은 사람들이다.','They worked in the first year but were out of work at the next interview.')
+   ]
+   $('.lead').textContent=focusLines[focus]
    $('.slug').textContent=period[i].replace('-',' – ')+(pandemic?'   /   04':'   /   02')
    const chart=$('.ribbon-chart')
    const html='<div class="ribbon-chart"><div class="legend">'+names.map((n,j)=>'<button aria-pressed="'+(j===focus)+'" style="--hue:'+inks[j]+'">'+n+'</button>').join('')+'</div>'+map((k,j)=>{
@@ -186,14 +197,22 @@ function ribbons(pandemic){
    aside(!pandemic?i===0?L('전년 취업 여부와 관계없이 상·하위 집단 전체 108명은 11월 24일 발행 전에 답했다.','Across both outer groups, including nonworkers, all 108 interviews preceded Nov 24.'):i===1?L('전년 취업 여부와 관계없이 상·하위 집단 전체 117명 중 106명은 9월 17일 발행 전에 답했다.','Across both outer groups, including nonworkers, 106 of 117 interviews preceded Sep 17.'):L('위기 전후에 답한 사람이 해마다 달라진다.','Respondents differ between years.'):L('직장을 옮긴 이유나 조사 사이의 공백은 알 수 없다.','The data do not tell us why a job changed or whether someone had a break.'))
   }
   controls(period.map(d=>d.replace('-',' → ')),draw,0)
-  source(L('가중 비율. 각 띠는 첫해 취업자 100%를 뜻한다. 주된 일자리 기준.','Weighted shares. Each stream starts at 100%. Jobs refer to the main job.'),pandemic?4:2)
+  source(L('두 해 응답자 중 첫해 취업자 기준. 띠를 눌러 비율을 비교할 수 있다. 가중 비율.','Weighted shares. Each stream starts at 100%. Jobs refer to the main job.'),pandemic?4:2)
  }
  function balances(changes){
-  copy(changes?'2019 – 2022   /   04':'1998 – 2008   /   02',changes?L('한 달치 월급과<br>한 집의 살림.','What changed in two ledgers?'):L('십 년이 지난 뒤의<br>월급 봉투.','Ten years of pay.'),changes?L('두 해 모두 월급과 가구 주요 순자산을 확인한 109명. 한 사람씩 3년 사이의 변화액을 구했다.','For 109 people with pay and household net wealth in both years, we calculated each person’s change first.'):L('1998년 하위와 상위 집단의 월임금 중앙값은 각각 80만 원과 85만 원이었다. 2008년에는 150만 원과 250만 원이었다.','Median monthly pay in the lower and upper groups was ₩800,000 and ₩850,000 in 1998. In 2008 it was ₩1.5 million and ₩2.5 million.'))
+  copy(changes?'2019 – 2022   /   04':'1998 – 2008   /   02',changes?L('한 달치 월급과<br>한 집의 살림.','What changed in two ledgers?'):L('십 년이 지난 뒤의<br>월급 봉투.','Ten years of pay.'),changes?L('두 해 모두 월급과 가구 주요 순자산을 확인한 109명. 한 사람씩 3년 사이의 변화액을 구했다.','For 109 people with pay and household net wealth in both years, we calculated each person’s change first.'):'')
   let isReal=false
   const render=i=>{
+   if(!changes){
+    $('.lead').textContent=[
+     L('1998년, 하위 집단의 월임금 중앙값은 80만 원, 상위 집단은 85만 원이었다.','In 1998, median monthly pay was ₩800,000 in the lower group and ₩850,000 in the upper one.'),
+     L('선영이 장부를 맞추고 준호가 상자를 세던 2003년. 그해 월급을 받던 사람들의 봉투를 펼쳤다.','In 2003, Sun-young was checking the books and Jun-ho was counting boxes. Here is what wage earners reported that year.'),
+     L('2008년에는 하위 150만 원, 상위 250만 원이었다. 퇴근길 끝에 이들을 기다리던 집은 어땠을까.','By 2008 the medians were ₩1.5 million and ₩2.5 million. What kind of home awaited them after work?')
+    ][i]
+   }
    const data=keys.map(k=>changes?db.ch4.changes['2019-2022'][k].joint:yr[[1998,2003,2008][i]][k])
    const values=data.map(x=>changes?x[(i?'net':'pay')+'_delta_'+(isReal?'real2024_':'')+'median']:x[isReal?'realPay':'pay'])
+   if(!changes&&isReal)$('.lead').textContent=L('각 해의 월임금을 2024년 물가로 환산했다. 그해 조사에서 임금을 확인한 사람들의 중앙값이다.','Monthly pay is expressed in 2024 prices. Each median uses wage earners with pay data that year.')
    // Fix the scale across the three pay years so the length, not just the
    // printed amount, shows the change. Never mix pay and household totals.
    const scale=changes?values:[1998,2003,2008].flatMap(y=>keys.map(k=>yr[y][k][isReal?'realPay':'pay']))

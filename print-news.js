@@ -31,21 +31,39 @@ window.buildPrint=(host,key,en,passage)=>{
  const title=L('중앙일보 '+date+' 1면 발췌 · '+ko,'JoongAng Ilbo · '+date+' · Front page excerpt · '+eng)
  const copyText=opening?'<h2>'+passage.title[+en]+'</h2><p>'+passage.body[+en]+'</p><p>'+passage.tail[+en]+'</p>':'<h2>'+L(intro,enIntro)+'</h2><p>'+L(end,enEnd)+'</p>'
  const citation='<svg viewBox="'+[x,y,w,h].join(' ')+'" role="img" aria-label="'+title+'"><image width="'+iw+'" height="'+ih+'" href="'+path+'"></image></svg>'
- host.innerHTML='<article class="inkroom"><div class="front-page"><figure>'+citation+'</figure></div>'+
+ host.innerHTML='<article class="inkroom" data-edition="'+key+'"><div class="front-page"><figure>'+citation+'</figure></div>'+
  '<div class="ink-story"><div class="ink-info"><b>'+date.replaceAll('-',' . ')+'</b>'+L('중앙일보　1면 발췌','JoongAng Ilbo　A1 excerpt')+'</div>'+
  '<div class="edition-copy">'+copyText+'</div><div class="edition-check" hidden></div>'+
  '<div class="ink-tools"><button class="ink-zoom" aria-pressed="false">'+L('지면 확대 ＋','Enlarge ＋')+'</button>'+
- (opening?'':'<button class="ink-dates" aria-pressed="false">'+L('면접일 비교','Interviews')+'</button>')+
+ (opening?'':'<button class="ink-tone" type="button" aria-pressed="true">'+L('대비 보정 켬','Contrast on')+'</button><button class="ink-dates" aria-pressed="false">'+L('면접일 비교','Interviews')+'</button>')+
  '</div></div></article>'
  const room=host.querySelector('.inkroom'),zoom=host.querySelector('.ink-zoom'),paper=host.querySelector('.front-page')
  zoom.onclick=()=>{
   const on=room.classList.toggle('zoomed')
   zoom.setAttribute('aria-pressed',on)
   zoom.textContent=on?L('본문으로 −','Return −'):L('지면 확대 ＋','Enlarge ＋')
-  if(!on)paper.scrollLeft=0
+  paper.scrollLeft=0
+  if(on){
+   paper.tabIndex=0
+   paper.focus({preventScroll:true})
+  }else{
+   paper.removeAttribute('tabindex')
+   zoom.focus({preventScroll:true})
+  }
+ }
+ paper.onkeydown=e=>{
+  if(!room.classList.contains('zoomed')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  paper.scrollBy({left:paper.clientWidth*(e.key==='ArrowRight' ? .65 : -.65)})
  }
  paper.onclick=()=>zoom.click()
  if(opening)return
+ const tone=host.querySelector('.ink-tone')
+ tone.onclick=()=>{
+  const raw=room.classList.toggle('unadjusted')
+  tone.setAttribute('aria-pressed',!raw)
+  tone.textContent=raw?L('대비 보정 끔','Contrast off'):L('대비 보정 켬','Contrast on')
+ }
  const year=date.slice(0,4),outer=+year<2010
  const d=(outer?window.journey.ch2.interviews_two_tails:window.journey.ch4.interviews)[year]
  const graph=host.querySelector('.edition-check'),copy=host.querySelector('.edition-copy'),dates=host.querySelector('.ink-dates')

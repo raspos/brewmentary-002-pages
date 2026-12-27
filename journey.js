@@ -6,7 +6,7 @@ const q=new URLSearchParams(location.search),reduced=matchMedia('(prefers-reduce
 let en=q.get('lang')==='en',sound=false,cc=en,current=-1,cleanup=null,gesture=false,fromSeek=false,userPaused=false,token=0
 const L=(k,e)=>en?e:k,clock=s=>Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)
 const names=[['프롤로그','Prologue'],['1998년의 두 청년','Two young people'],['같은 시대의 다른 경로','Different paths'],['집이라는 변수','A place to live'],['다시 찾아온 위기','A crisis returns'],['26년 후','Twenty-six years later'],['에필로그','Epilogue']]
-const durations=[49,29,7,38,8.5,43,19,22,5,42,7]
+const durations=[49,29,7,38,8.5,38,19,16,5,30,7,6]
 // Chapter, stable hash, Korean, English, optional independent film reel.
 const list=[
  [0,'cover','끝나지 않은 1998년','The Year That Never Ended'],
@@ -31,6 +31,7 @@ const list=[
  [4,'pandemic','두 번의 조사, 한 일자리','Two surveys, one job'],
  [4,'market','2021년, 차창 밖','Outside the window',8],
  [4,'press21','서울의 전셋값','Seoul deposits'],
+ [4,'books','두 집의 저녁','Two households at dusk',11],
  [4,'change','109명의 두 장부','Two ledgers, 109 people'],
  [5,'morning','두 사람의 아침','Two mornings',9],
  [5,'portraits','스물여섯 해의 얼굴','Faces across 26 years'],
@@ -61,14 +62,27 @@ const accessible=(elem,str)=>{elem.setAttribute('aria-label',str);elem.title=str
 // The same rail drives manual reading and the timed cut. Only the current beat
 // owns a clock. A single paused video prepares the next reel between scenes.
 let continuous=false,ticker=0,controlsTimer=0,remaining=0,deadline=0,release=null
-const auto=$('#auto')
+const auto=$('#auto'),score=window.makeSoundtrack13(video)
+let audioHeld=false
+function syncScore(){
+ const held=audioHeld||userPaused||document.hidden||menu.open
+ score.sync(list[current]?.[1],list[current]?.[4]??-1,sound,held)
+ if(current>=codaAt)coda.mute(sound&&!held&&current<list.length-1)
+}
+const version=idx=>location.protocol!=='file:'&&[5,7,9,11].includes(idx)?'?v=13':''
 const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
 // Leave a full reading beat at every change of measure. Never show a
 // post-crisis comparison before the corresponding news in the next reel.
-const linger={people:22,windows:12,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:26,overlap:24,return:21,wages:14,middle:30,youth:23}
-const measures={people:[1,2,3],wages:[1],jobs:[1],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],overlap:[1,2],return:[1,2,3],middle:[1,2],youth:[1]}
-const starts={earn:0,change:0,owners:0,portraits:0,paths:1998,overlap:0}
+const linger={people:22,windows:12,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:26,overlap:26,return:22,wages:14,middle:28,youth:19}
+const measures={people:[1,2,3],wages:[1],jobs:['different'],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],overlap:[1,2],return:[1,2,3],middle:[2016,2020,2024,2025,1],youth:[1]}
+const starts={earn:0,change:0,owners:0,portraits:0,paths:1998,overlap:0,middle:2011}
 function guide(host,id,step){
+ if(id==='jobs'&&step==='different'){host.querySelector('[data-branch="1"]')?.dispatchEvent(new Event('click'));return}
+ if(id==='middle'&&step>2000){
+  const slider=host.querySelector('.ctx-field input')
+  if(slider){slider.value=step;slider.dispatchEvent(new Event('input',{bubbles:true}))}
+  return
+ }
  if(id==='space'){
   const term=host.querySelector('.s03-terms [data-term="'+step+'"]')
   if(term?.getAttribute('aria-pressed')==='false')term.click()
@@ -93,9 +107,10 @@ function autoLabel(){
  auto.hidden=current<=0||current===list.length-1
  document.body.classList.toggle('continuous',continuous)
 }
-let pan=0,fadeLine=null
+let pan=0,fadeLine=null,clearReading=null
 function stopClock(save){
  cancelAnimationFrame(pan)
+ clearReading?.();clearReading=null
  fadeLine?.cancel();fadeLine=null
  if(save&&ticker)remaining=Math.max(1600,deadline-performance.now())
  clearTimeout(ticker);ticker=0
@@ -112,9 +127,7 @@ function armClock(){
  if(!continuous||film(current)||!current||document.hidden||menu.open)return
  if(current>=list.length-1){setAuto(false);return}
  const i=current,id=list[i][1],host=rail.children[i].firstElementChild
- const words=host.querySelector('.passage-copy,.edition-copy')?.textContent.trim()
- const paper=host.querySelector('.inkroom')
- const reading=words?Math.min(29,Math.max(paper?12:11,(paper?4.2:2.8)+(en?words.split(/\s+/).length/3:words.length/9))):0
+ const reading=window.reading13.lengthFor(host,en)
  const duration=current>=codaAt?[3450,6950,6950,7350,6650,15500][i-codaAt]:1000*(reading||linger[id]||15)
  // Re-enter a chart from the expanded timeline at its selected survey year.
  const picked=id==='paths'&&host.querySelector('.tr05-graph input[data-picked="1"]')
@@ -126,6 +139,7 @@ function armClock(){
  void auto.offsetWidth
  document.body.classList.add('timed')
  if(!reduced.matches){
+  if(reading&&ms===duration)clearReading=window.reading13.stage(host,ms,en)
   if(i>=codaAt){
    const line=document.querySelector('.ep-still')
    fadeLine=line.animate([{opacity:1},{opacity:0}],{delay:Math.max(0,ms-490),duration:480,fill:'forwards',easing:'ease-in'})
@@ -144,18 +158,19 @@ function armClock(){
   }
  }
  const steps=measures[id]||[]
+ const when=k=>window.reading13.at(id,k,duration,steps.length)
  if(!picked&&ms===duration&&id in starts)guide(host,id,starts[id])
  function advance(){
   if(!continuous||current!==i||document.hidden||menu.open)return
   const elapsed=duration-(deadline-performance.now())
-  const next=steps.findIndex((_,k)=>duration*(k+1)/(steps.length+1)>elapsed+40)
+  const next=steps.findIndex((_,k)=>when(k)>elapsed+40)
   if(next<0){ticker=setTimeout(()=>{if(current===i&&continuous&&!menu.open&&!document.hidden)go(i+1,true)},Math.max(10,deadline-performance.now()));return}
   ticker=setTimeout(()=>{
    if(continuous&&current===i&&!document.hidden&&!menu.open){
-    guide(host,id,steps[next])
+    window.reading13.switch(host,id,()=>guide(host,id,steps[next]),reduced.matches)
     advance()
    }
-  },Math.max(1,duration*(next+1)/(steps.length+1)-elapsed))
+  },Math.max(1,when(next)-elapsed))
  }
  advance()
 }
@@ -212,15 +227,16 @@ movie.addEventListener('pointerdown',wake,{passive:true})
 auto.onclick=()=>{
  gesture=true
  if(waiting){cancelWait();return}
+ audioHeld=continuous
  if(continuous){
   manual()
   if(film(current)){userPaused=true;video.pause();wake()}
-  if(current>=codaAt)coda.mute(false)
  }else{
-  if(current>=codaAt){coda.stop();coda.mute(sound)}
+  if(current>=codaAt)coda.stop()
   setAuto(true)
   if(film(current)){userPaused=false;if(video.ended)go(current+1);else resume()}
  }
+ syncScore()
 }
 for(const type of ['wheel','touchmove'])document.addEventListener(type,()=>{if(!menu.open)manual()},{passive:true,capture:true})
 document.addEventListener('click',e=>{
@@ -236,11 +252,11 @@ rail.addEventListener('click',e=>{
 // Keep pointer control of a value until release, including a drag outside the chart.
 function setReel(idx){
  const path=reel(idx)
- if(video.getAttribute('src')===path+'.mp4')return
+ if(video.getAttribute('src')===path+'.mp4'+version(idx))return
  movie.dataset.framing=path.endsWith('-m')?'tall':'wide'
- video.poster=path+'.webp'
+ video.poster=path+'.webp'+version(idx)
  video.preload=navigator.connection?.saveData?'metadata':'auto'
- video.src=path+'.mp4'
+ video.src=path+'.mp4'+version(idx)
  video.load()
 }
 // Hold strong references to the next decoded images only. Prepare the next
@@ -265,7 +281,7 @@ function prepare(i){
  warm(window.editionSrc(key)||cut(next)?.art?.[0])
  if(key==='portraits')for(const name of ['sun','jun'])for(const y of [98,24])warm('media/match-'+name+y+'.webp')
  if(key==='epilogue')warm('media/afterward.png')
- if(film(next))warm(reel(list[next][4])+'.webp')
+ if(film(next))warm(reel(list[next][4])+'.webp'+version(list[next][4]))
  prime()
 }
 // Only the opening and the last reel have a baked-in dip to black.
@@ -329,7 +345,7 @@ function init(){
 function soundLabel(){
  const word=sound?L('소리 켬','Sound on'):L('소리 끔','Sound off')
  $('#sound').innerHTML='<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9H7L13 4V20L7 15H3Z"/><path d="'+(sound?'M17 8Q21 12 17 16M20 5Q27 12 20 19':'M17 9L23 15M17 15L23 9')+'"/></svg><span>'+word+'</span>'
- accessible($('#sound'),word);$('#sound').setAttribute('aria-pressed',sound);video.muted=!sound
+ accessible($('#sound'),word);$('#sound').setAttribute('aria-pressed',sound)
 }
 function updateUI(){
  document.documentElement.lang=en?'en':'ko'
@@ -349,8 +365,8 @@ function updateUI(){
  accessible($('#expand'),L('전체 화면 전환','Toggle fullscreen'));accessible(seek,L('영상 시간','Time in clip'))
 }
 function cover(host){
- host.innerHTML='<div class="frame-left"></div><div class="frame-right"></div><div class="shadow"></div><div class="cover-copy"><p>1998 <i></i> 2024</p><h1>'+L('끝나지 않은 <span>1998년</span>','The Year That<br>Never Ended')+'</h1><div>'+L('The Year That Never Ended','끝나지 않은 1998년')+'</div><button id="begin">'+triangle+(reduced.matches?L('이야기 시작','Begin'):L('자동 재생','Autoplay'))+'</button><button id="audible">'+L('소리와 함께 시작','Start with sound')+'</button></div><div class="cover-edge"><small>'+L('데이터 다큐멘터리','A data documentary')+'</small><button id="down">'+L('스크롤로 읽기','Scroll to read')+'　↓</button><small>'+L('한국노동패널 1–27차','KLIPS · Waves 1–27')+'</small></div>'
- $('#begin').onclick=()=>{gesture=true;continuous=!reduced.matches;go(1,true)}
+ host.innerHTML='<div class="frame-left"></div><div class="frame-right"></div><div class="shadow"></div><div class="cover-copy"><p>1998 <i></i> 2024</p><h1>'+L('끝나지 않은 <span>1998년</span>','The Year That<br>Never Ended')+'</h1><div>'+L('The Year That Never Ended','끝나지 않은 1998년')+'</div><button id="audible">'+triangle+L('소리와 함께 시작','Start with sound')+'</button><button id="begin">'+(reduced.matches?L('소리 없이 시작','Start muted'):L('소리 없이 자동 재생','Autoplay muted'))+'</button></div><div class="cover-edge"><small>'+L('데이터 다큐멘터리','A data documentary')+'</small><button id="down">'+L('스크롤로 읽기','Scroll to read')+'　↓</button><small>'+L('한국노동패널 1–27차','KLIPS · Waves 1–27')+'</small></div>'
+ $('#begin').onclick=()=>{gesture=true;continuous=!reduced.matches;sound=false;soundLabel();go(1,true)}
  $('#audible').onclick=()=>{gesture=true;continuous=!reduced.matches;sound=true;soundLabel();go(1,true)}
  $('#down').onclick=()=>{gesture=true;continuous=false;go(1)}
 }
@@ -384,14 +400,14 @@ async function resume(){
  try{await video.play()}
  catch(e){
   if(seq!==token||e.name==='AbortError')return
-  if(e.name==='NotAllowedError'&&sound){sound=false;soundLabel();try{await video.play()}catch{}}
+  if(e.name==='NotAllowedError'&&sound){sound=false;soundLabel();syncScore();try{await video.play()}catch{}}
   if(video.paused){movie.classList.add('blocked');manual()}
   playbackButtons()
  }
 }
 function toggle(){
  if(!film(current))return
- userPaused=!video.paused
+ userPaused=!video.paused;audioHeld=false;syncScore()
  if(userPaused){manual();video.pause();movie.classList.add('paused')}
  else{gesture=true;if(video.ended)video.currentTime=0;resume()}
 }
@@ -402,7 +418,7 @@ function mountFilm(target,idx,revisiting){
  movie.classList.remove('blocked','awake')
  setReel(idx)
  if(revisiting&&video.currentTime>0)video.currentTime=0
- video.muted=!sound;refresh();playbackButtons()
+ syncScore();refresh();playbackButtons()
  if(!continuous||userPaused)wake()
  if(!userPaused&&(gesture||!reduced.matches)&&!document.hidden)resume()
 }
@@ -419,7 +435,7 @@ function activate(i,force=false){
   retire(old,prev,!reduced.matches&&i!==prev&&prev<codaAt&&i<=codaAt&&!(film(i)&&film(prev)))
  }
  current=i
- if(i!==prev){userPaused=false;remaining=0}
+ if(i!==prev){userPaused=false;audioHeld=false;remaining=0}
  if(!i||i===list.length-1)continuous=false
  const [chapter,id]=list[i],host=rail.children[i].firstElementChild
  host.dataset.scene=id;document.body.dataset.mode=!i?'cover':i>=codaAt?'coda':film(i)?'film':cut(i)?'passage':'graphic'
@@ -428,7 +444,7 @@ function activate(i,force=false){
  updateUI()
  if(i===0)cover(host)
  else if(film(i))mountFilm(host,list[i][4],i!==prev)
- else if(i>=codaAt)coda.show(i-codaAt,en,sound)
+ else if(i>=codaAt)coda.show(i-codaAt,en,sound&&!audioHeld&&i<list.length-1)
  else if(id==='dateline')cleanup=window.buildPrint(host,id,en,cut(i))
  else if(cut(i))window.storyCuts.render(host,id,en)
  else if(id==='middle'||id==='youth')window.buildContext12(host,id,en)
@@ -438,6 +454,7 @@ function activate(i,force=false){
  else if(id==='paths')cleanup=window.buildTrace05(host,en)
  else cleanup=window.buildPlate(host,id,en,()=>go(i+1))
  host.classList.add('ready')
+ if(!film(i))syncScore()
  pin();prepare(i);armClock()
 }
 // Native wheel and touch scrolling need a stage inside the scrollport.
@@ -478,7 +495,7 @@ $('#expand').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen(
  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})
  else video.webkitEnterFullscreen?.()}
 $('#cc').onclick=()=>{cc=!cc;$('#cc').setAttribute('aria-pressed',cc);refresh()}
-$('#sound').onclick=()=>{gesture=true;sound=!sound;soundLabel();coda.mute(sound);if(sound&&film(current)&&!userPaused)resume()}
+$('#sound').onclick=()=>{gesture=true;sound=!sound;soundLabel();syncScore();if(sound&&film(current)&&!userPaused)resume()}
 $('#lang').onclick=()=>{en=!en;cc=en;activate(current,true)}
 for(const type of ['pointerdown','wheel','keydown'])document.addEventListener(type,e=>{
  if(current>=codaAt&&!e.target.closest('.ep-play,#sound,#lang,#cc'))coda.stop()
@@ -489,19 +506,19 @@ let stoppedAt=-1
 $('#contents').onclick=()=>{
  cancelWait()
  stoppedAt=film(current)&&!video.paused?current:-1
- stopClock(true);video.pause();coda.suspend();menu.showModal()
+ stopClock(true);video.pause();coda.suspend();menu.showModal();syncScore()
 }
-menu.addEventListener('close',()=>{armClock();if(current>=codaAt)coda.mute(sound);if(film(current)&&video.ended)finishReel();else if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
+menu.addEventListener('close',()=>{armClock();syncScore();if(film(current)&&video.ended)finishReel();else if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
 $('#closeMenu').onclick=()=>menu.close()
 menu.addEventListener('click',e=>{if(e.target===menu&&e.clientX<menu.getBoundingClientRect().left)menu.close()})
 let resumeOnReturn=-1
 document.addEventListener('visibilitychange',()=>{
+ syncScore()
  if(document.hidden){
   cancelWait();stopClock(true);resumeOnReturn=film(current)&&!video.paused?current:-1;video.pause()
  }else if(!menu.open){
   if(film(current)&&video.ended){finishReel();resumeOnReturn=-1;return}
    if(resumeOnReturn===current&&!userPaused)resume()
-  if(current>=codaAt)coda.mute(sound)
   resumeOnReturn=-1;armClock()
  }
 })

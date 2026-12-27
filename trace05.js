@@ -21,7 +21,7 @@
     const linked = Number.isInteger(given) && given >= first && given <= last
     const metric = query.get('metric')
     let {year, mode, real, solo, picked} = sessions.get(host) || {
-      year: linked ? given : last,
+      year: linked ? given : document.body.classList.contains('continuous') ? first : last,
       mode: Object.hasOwn(measures,metric) ? metric : 'pay',
       real: query.get('real') === '1', solo: -1, picked: linked
     }
@@ -163,7 +163,7 @@
       ctx.lineWidth=w
       ctx.stroke()
     }
-    let head = last, reveal = 1, opacity = 1
+    let head = year, reveal = 1, opacity = 1
     function draw() {
       if (!geometry || !width || !height) return
       const {l,r,top,bot,small}=geometry

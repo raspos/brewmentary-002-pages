@@ -83,8 +83,8 @@ window.beatCues=[
   [
    0,
    5.96,
-   "[빗길에 차 소리와 발걸음] 1장, 1998년의 두 청년.",
-   "[Traffic and steps on wet pavement]\n1 · Two young people in 1998"
+   "1장, 1998년의 두 청년.",
+   "1 · Two young people in 1998"
   ],
   [
    6,
@@ -95,8 +95,8 @@ window.beatCues=[
   [
    11,
    13.82,
-   "[종이 소리] 이선영, 스물여섯.",
-   "[Paper rustles] Sun-young, 26,"
+   "이선영, 스물여섯.",
+   "Sun-young, 26,"
   ],
   [
    13.82,
@@ -119,16 +119,16 @@ window.beatCues=[
   [
    25.48,
    28.93,
-   "[피아노] 첫 월급 소식을 전한다.",
-   "[Piano] He tells them about his first pay."
+   "첫 월급 소식을 전한다.",
+   "He tells them about his first pay."
   ]
  ],
  [
   [
    0,
    6.96,
-   "[열쇠 소리] 집 열쇠를 가진 사람이 그 집의 주인일까.",
-   "[A lock clicks] Who holds the key?\nWho owns the home?"
+   "집 열쇠를 가진 사람이 그 집의 주인일까.",
+   "Who holds the key?\nWho owns the home?"
   ]
  ],
  [
@@ -153,8 +153,8 @@ window.beatCues=[
   [
    14,
    19.9,
-   "[출근 카드가 찍히는 소리] 2장, 같은 시대의 다른 경로.",
-   "[A time clock punches a card]\n2 · Different paths through the same years"
+   "2장, 같은 시대의 다른 경로.",
+   "2 · Different paths through the same years"
   ],
   [
    20,
@@ -192,49 +192,43 @@ window.beatCues=[
  [
   [
    0,
-   4.8,
-   "퇴근길 끝에, 어떤 집이 기다리고 있을까. 3장, 집이라는 변수.",
-   "What kind of home awaits them?\n3 · The role of housing"
-  ],
-  [
-   5,
-   10.94,
+   5.94,
    "[열쇠가 돌아간다] 불 켜진 창 하나를 따라가 본다.",
    "[A key turns] We follow the light in one window."
   ],
   [
-   11,
-   17.94,
-   "[낮은 현악기 소리] 3장, 집이라는 변수.",
-   "[Low strings] Chapter 3 · A place to call home"
+   6,
+   12.94,
+   "3장, 집이라는 변수.",
+   "Chapter 3 · A place to call home"
   ],
   [
-   18,
-   24.91,
+   13,
+   19.91,
    "[창틀 너머] 두 사람이 쓸 식탁이 보인다.",
    "Beyond the window frame, a table set for two."
   ],
   [
-   25,
-   31.94,
+   20,
+   26.94,
    "[집의 단면이 보인다] 집 안을 다 보고도 알 수 없는 게 하나 있다.",
    "[The camera rises over the rooms]\nOne thing a floor plan can’t tell us."
   ],
   [
-   32,
-   34.99,
+   27,
+   29.99,
    "1998년, 선영은 부모님 집에.",
    "In 1998, Sun-young lived with her parents."
   ],
   [
-   35,
-   37.98,
+   30,
+   32.98,
    "준호는 혼자 얻은 전셋방에.",
    "Jun-ho rented a room on a lump-sum deposit."
   ],
   [
-   38,
-   42.94,
+   33,
+   37.94,
    "이 집에 사는 사람이 집주인이었을까.",
    "Did the people who lived here own their home?"
   ]
@@ -262,27 +256,21 @@ window.beatCues=[
  [
   [
    0,
-   5.8,
-   "그렇게, 각자의 집에서 2020년을 맞았다. 4장, 다시 찾아온 위기.",
-   "That was where they were when 2020 began.\nChapter 4 · A crisis returns."
-  ],
-  [
-   6,
-   11.93,
+   5.93,
    "[버스 손잡이가 흔들린다] 2020년, 4장 다시 찾아온 위기.",
    "[A hand strap sways on a bus]\n2020 · Chapter 4 · A crisis returns"
   ],
   [
-   12,
-   16.95,
+   6,
+   10.95,
    "마흔여덟 선영의 옆자리가 오늘도 비어 있다.",
    "On the way to work, the seat\nbeside Sun-young, 48, is empty again."
   ],
   [
-   17,
-   21.96,
-   "[사물함 소리] 마흔아홉 준호는 오늘 쓸 장갑을 꺼낸다.",
-   "[A locker clicks] Jun-ho, 49, takes out\nhis work gloves for the day."
+   11,
+   15.96,
+   "마흔아홉 준호는 오늘 쓸 장갑을 꺼낸다.",
+   "Jun-ho, 49, takes out\nhis work gloves for the day."
   ]
  ],
  [
@@ -296,43 +284,31 @@ window.beatCues=[
  [
   [
    0,
-   5.94,
-   "[2022년, 두 집의 저녁] 선영은 가계부를 쓰고, 준호는 급여명세서를 펼친다.",
-   "[Two homes in 2022] Sun-young balances her books.\nJun-ho unfolds his pay slip."
-  ],
-  [
-   6,
-   11.84,
-   "2024년, 두 사람은 어떤 아침을 맞았을까. 5장, 26년 후.",
-   "What kind of morning awaited them in 2024?\nChapter 5 · Twenty-six years later."
-  ],
-  [
-   12,
-   17.9,
+   5.9,
    "[아침 창가, 식탁 위 봉투와 열쇠] 5장, 26년 후.",
    "[Morning light on an envelope and keys]\nChapter 5 · Twenty-six years later"
   ],
   [
-   18,
-   22.94,
+   6,
+   10.94,
    "1998년, 버스 창밖을 보는 스물여섯 살 이선영.",
    "In 1998, Lee Sun-young, 26,\nlooks out of a bus window."
   ],
   [
-   23,
-   29.88,
-   "[피아노] 2024년, 집 창가에 선 쉰두 살 선영. 같은 귀걸이가 반짝인다.",
-   "[Piano] In 2024, Sun-young is 52.\nThe same earring catches the light at home."
+   11,
+   17.88,
+   "2024년, 집 창가에 선 쉰두 살 선영. 같은 귀걸이가 반짝인다.",
+   "In 2024, Sun-young is 52.\nThe same earring catches the light at home."
   ],
   [
-   30,
-   34.95,
+   18,
+   22.95,
    "[버스 소리] 1998년, 스물일곱 살 박준호의 어깨에 가방 끈이 걸려 있다.",
    "[Bus engine] In 1998, Park Jun-ho, 27,\nwears a canvas strap over his shoulder."
   ],
   [
-   35,
-   41.95,
+   23,
+   29.95,
    "2024년, 쉰세 살 준호는 가방을 멘 채 집 창밖을 본다.",
    "In 2024, Jun-ho is 53. His bag is on his shoulder\nas he looks out of his window."
   ]
@@ -343,6 +319,14 @@ window.beatCues=[
    6.89,
    "[두 사람의 창가] 우리가 따라온 얼굴은 둘이었다.",
    "[Two windows] We have followed two faces."
+  ]
+ ],
+ [
+  [
+   0,
+   5.94,
+   "[2022년, 두 집의 저녁] 선영은 가계부를 쓰고, 준호는 급여명세서를 펼친다.",
+   "[Two homes in 2022] Sun-young balances her books.\nJun-ho unfolds his pay slip."
   ]
  ]
 ]

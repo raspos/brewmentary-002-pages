@@ -7,7 +7,7 @@ window.buildContext12=(host,id,en)=>{
  const L=(a,b)=>en?b:a,$=s=>host.querySelector(s)
  const series=id==='middle'
  const title=series?L('소득으로 보면 <br>가운데는 줄었을까.','Has the income middle <br>grown smaller?'):L('이듬해에도 <br>그 일터에 있었을까.','The same job <br>a year later?')
- const lead=series?L('247명 중 ‘가운데 50%’는 2024년 가구 순자산 순위로 정했다. 시선을 전국으로 넓혀, 소득이 중간에 있는 사람이 얼마나 되는지 살펴봤다.','We ranked 247 people by household wealth in 2024. How big is the middle by income across Korea?'):L('선영과 준호가 스물여섯, 스물일곱이던 1998년과 두 사람이 쉰을 넘긴 2023년. 서울과 6개 광역시에 살던 20대 임금근로자를 두 시기로 나눠 살펴봤다.','We compared wage earners in their twenties in Seoul and six other cities in 1998 and 2023.')
+ const lead=series?L('우리가 따라온 247명의 ‘가운데’는 가구 순자산 순위로 정했다. 전국의 소득에 기준선을 그으면 그 안에 몇 사람이 들어올까.','We ranked 247 people by household wealth in 2024. How big is the middle by income across Korea?'):L('선영과 준호가 스물여섯, 스물일곱이던 1998년과 두 사람이 쉰을 넘긴 2023년. 서울과 6개 광역시에 살던 20대 임금근로자를 두 시기로 나눠 살펴봤다.','We compared wage earners in their twenties in Seoul and six other cities in 1998 and 2023.')
  const options=series?L(['처분가능 50~150%','처분가능 75~200%','시장 50~150%'],['Disposable 50–150%','Disposable 75–200%','Market 50–150%']):L(['두 조사 모두 응답','면접 간격 11~13개월'],['All valid pairs','11–13 months apart'])
  const note=series?L('가계금융복지조사 · 소득 귀속연도 기준. 가구원 수를 고려한 소득을 각 연도 중위값과 비교했다.','Survey of Household Finances and Living Conditions · Income year. Household income adjusted for size, relative to each year’s median.'):L('한국노동패널 별도 표본 · 두 조사 시점의 주된 일자리 비교. 이듬해 종단가중치 적용.','Separate KLIPS samples · Main jobs at two interviews. Weighted with second-year longitudinal weights.')
  const caption=series?L('소득 구간 선택 · 해당 소득 중위값 대비','Select an income band relative to its median'):L('면접 간격 선택','Select interview interval')
@@ -27,9 +27,12 @@ window.buildContext12=(host,id,en)=>{
    '<div class="ctx-dots" aria-hidden="true"></div><input type="range" min="2011" max="2025" value="2025" aria-label="'+L('소득 연도','Income year')+'"></div>'+
    '<div class="ctx-axis">'+[2011,2015,2020,2025].map(v=>'<span style="left:'+x(v-2011)+'%">'+v+'</span>').join('')+'</div><div class="ctx-change"></div>'
   const slider=$('input'),dots=$('.ctx-dots')
-  let values
+  let values,commentary,change
   function read(){
    const i=+slider.value-years[0]
+   const tracing=values===income.disposable50&&i<last
+   aside.textContent=tracing?L('가구원 수에 맞춰 계산한 처분가능소득이 그해 중위값의 50%를 넘고 150% 이하인 사람을 셌다.','We counted people above 50% and up to 150% of that year’s median disposable income, adjusted for household size.'):commentary
+   $('.ctx-change').innerHTML=tracing?'<span>'+L('2011년 첫 관측','Starting share in 2011')+'</span><b>'+pct(values[0])+'</b>':change
    for(const [k,node] of [...dots.children].entries())node.classList.toggle('picked',k===i)
    slider.setAttribute('aria-valuetext',years[i]+L('년 ',', ')+pct(values[i]))
    $('.ctx-reading').innerHTML='<span>'+years[i]+L('년','')+'</span><b>'+pct(values[i])+'</b><small>'+L('선을 따라 연도를 골라 보세요.','Move along the line to pick a year.')+'</small>'
@@ -43,8 +46,8 @@ window.buildContext12=(host,id,en)=>{
    path.setAttribute('d',values.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' '))
    dots.innerHTML=values.map((v,i)=>'<i style="left:'+x(i)+'%;top:'+y(v)+'%"></i>').join('')
    const diff=values[last]-values[last-1]
-   $('.ctx-change').innerHTML='<span>2024　'+pct(values[last-1])+'　→　2025　'+pct(values[last])+'</span><b>'+(diff>0?'+':'')+diff.toFixed(1)+L('%p',' pp')+'</b>'
-   aside.textContent=[
+   change='<span>2024　'+pct(values[last-1])+'　→　2025　'+pct(values[last])+'</span><b>'+(diff>0?'+':'')+diff.toFixed(1)+L('%p',' pp')+'</b>'
+   commentary=[
     L('2011년 55.1%에서 2025년 63.3%로 늘었다. 이 기간에 같은 사람이 줄곧 이 구간에 있었는지는 알 수 없다.','The share rose from 55.1% in 2011 to 63.3% in 2025. These totals cannot tell us who stayed in the band.'),
     L('경계를 옮기면 마지막 한 해의 방향이 바뀐다. 이 구간의 인구 비중은 0.3%포인트 줄었다.','Move the boundaries and the last year changes direction. This share fell 0.3 percentage points.'),
     L('공적이전소득과 공적이전지출을 반영하기 전의 시장소득으로 보면, 마지막 두 해의 비중은 같았다.','Before public transfers and taxes, the share was the same in the last two years.')

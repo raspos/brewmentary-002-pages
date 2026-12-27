@@ -26,12 +26,16 @@
 .edition-check svg{width:100%;max-height:18vh;fill:var(--cool)}
 .edition-check svg rect{fill:var(--light)}
 .edition-check p{font-size:.88em;line-height:1.55}
-.inkroom.zoomed{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:3px var(--g) 6px;background:var(--ink)}
+.inkroom.zoomed{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:3px var(--g) 6px;background:var(--ink)}
 .zoomed .front-page{cursor:default;overflow:auto;overscroll-behavior:contain;touch-action:auto}
 .inkroom.zoomed .front-page{display:flex;align-items:center;cursor:zoom-out}
 .zoomed .front-page figure{margin:auto;flex:none;width:min(100%,1350px)}
 .zoomed .ink-story{max-width:100%;width:100%}
-.zoomed .ink-story>:not(.ink-tools),.zoomed .ink-dates{display:none}
+.zoomed .ink-story>:not(.ink-tools,.ink-info),.zoomed .ink-dates,.inkroom:not(.zoomed) .ink-tone{display:none}
+.zoomed .ink-info{justify-content:center;margin-bottom:6px}
+.inkroom:not(.unadjusted):is([data-edition=press03],[data-edition=press08]) .front-page svg{filter:saturate(.4) brightness(.60) contrast(5.7)}
+.inkroom:not(.unadjusted):is([data-edition=press20],[data-edition=press21]) .front-page svg{filter:saturate(.4) brightness(.58) contrast(6.9)}
+@media(min-aspect-ratio:1/1){.inkroom.zoomed:not([data-edition=dateline]) .front-page figure{width:min(100%,1020px)}}
 .zoomed .ink-tools{margin:0;padding:0;justify-content:center;border:0}
 
 @media(max-aspect-ratio:1/1){

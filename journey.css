@@ -23,7 +23,7 @@ svg{display:block}
 #mast nav,#mast button,#dock>button,.transport button{display:flex;align-items:center;min-height:42px;justify-content:center;gap:8px}
 #mast nav{margin-left:auto;gap:clamp(9px,1.5vw,30px);font-size:14px}
 #mast button{min-width:32px}
-#mast svg,#dock svg,.transport svg,#begin svg{width:21px;height:21px}
+#mast svg,#dock svg,.transport svg,#audible svg{width:21px;height:21px}
 #mast #cc{font-weight:670;letter-spacing:.05em}
 #mast [aria-pressed=true]{color:var(--light)}
 #mast #cc[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
@@ -50,9 +50,9 @@ body[data-mode=cover] #dock{display:none}
 .cover-copy i{display:block;width:95px;height:1px;background:#f2c4a0aa}
 .cover-copy h1{font:590 clamp(47px,6vw,128px)/1.12 Serif,serif;letter-spacing:-.06em;margin:0 auto;text-wrap:balance}
 .cover-copy>div{font:440 clamp(15px,1.45vw,27px) Serif,serif;letter-spacing:.11em;margin:17px auto 0;color:#efe1d3}
-#begin{display:flex;align-items:center;justify-content:center;margin:clamp(25px,4.8vh,64px) auto 0;padding:0 26px;font-size:16px;height:51px;gap:13px;border-radius:1px;background:#f8ebd7;color:#0b161c;font-weight:650}
-#begin:hover{background:#f4c99f}
-#audible{display:block;margin:5px auto 0;color:#f4dbc1;font-size:14px;min-height:42px}
+#audible{display:flex;align-items:center;justify-content:center;margin:clamp(25px,4.8vh,64px) auto 0;padding:0 26px;font-size:16px;height:51px;gap:13px;border-radius:1px;background:#f8ebd7;color:#0b161c;font-weight:650}
+#audible:hover{background:#f4c99f}
+#begin{display:block;margin:5px auto 0;color:#f4dbc1;font-size:14px;min-height:42px}
 .cover-edge{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:var(--g);right:var(--g);display:flex;align-items:center;justify-content:space-between;color:#c5cdcf;font-size:14px}
 .cover-edge button{font-size:13px;letter-spacing:.07em;min-height:42px}
 #theatre{position:absolute;inset:0;background:#010406;overflow:hidden}
@@ -94,13 +94,13 @@ body[data-mode=cover] #dock{display:none}
  .cover-copy{top:62%}.cover-copy h1{font-size:min(11.5vw,7.5vh);line-height:1.25}
  .cover-copy h1 span{display:block;font-size:1.35em}
  .cover-edge small{display:none}.cover-edge{justify-content:center;bottom:env(safe-area-inset-bottom)}
- #begin{height:46px;margin-top:24px}.cover-copy>div{margin-top:9px;letter-spacing:.04em}
+ #audible{height:46px;margin-top:24px}.cover-copy>div{margin-top:9px;letter-spacing:.04em}
  .transport{gap:9px}.transport time{font-size:12px}
  #subtitle{font-size:15px;bottom:49px}
 }
 @media(max-height:600px) and (orientation:landscape){
  :root{--top:40px;--bottom:44px}
- .cover-copy{top:56%}.cover-copy h1{font-size:43px}.cover-copy>div,.cover-edge,.cover-copy p{display:none}#begin{margin-top:18px;height:41px}
+ .cover-copy{top:56%}.cover-copy h1{font-size:43px}.cover-copy>div,.cover-edge,.cover-copy p{display:none}#audible{margin-top:18px;height:41px}
  #mast #chapter{display:none}#mast .brand{font-size:19px}
  #mast button{font-size:13px}#position small{display:none}
 }
