@@ -132,6 +132,7 @@ window.buildPlate=function(host,id,en,advance){
   }
   controls(years.map(y=>String(y)),i=>{
    const year=years[i]
+   $('.slug').textContent=year+(paired?'   /   03':'   /   01')
    if($('.blocks')){
     $('.art-title').textContent=year+'　/　'+L('자가 가구에 속한 비율','In owner-occupying households')
     picture.querySelectorAll('.tower').forEach((tower,j)=>{
@@ -155,6 +156,7 @@ function ribbons(pandemic){
   let focus=0
   function draw(i){
    const cells=data[period[i]]
+   $('.slug').textContent=period[i].replace('-',' – ')+(pandemic?'   /   04':'   /   02')
    const chart=$('.ribbon-chart')
    const html='<div class="ribbon-chart"><div class="legend">'+names.map((n,j)=>'<button aria-pressed="'+(j===focus)+'" style="--hue:'+inks[j]+'">'+n+'</button>').join('')+'</div>'+map((k,j)=>{
     const row=cells[k],same=row.same_main_job_weighted_pct,vals=[same,row.working_weighted_pct-same,100-row.working_weighted_pct]
