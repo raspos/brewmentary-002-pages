@@ -1,0 +1,13 @@
+/* The last look at the two characters uses the same native framing as their film. */
+#afterword .last-light video{object-fit:contain;transform:none;background:#03080c}
+#afterword[data-line="0"] .last-light{background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#03080c}
+#afterword[data-line="0"]:before{opacity:.12}
+body.continuous #afterword .ep-actions{visibility:hidden}
+body.continuous #afterword .ep-actions:focus-within{visibility:visible}
+#menu .further a{line-height:1.6;padding:5px 0}
+@media(prefers-reduced-motion:no-preference){
+ #afterword[data-line="0"]{animation:arrival .82s ease-in-out both}
+}
+@media(max-width:680px){
+ [data-scene=jobs] .lead,[data-scene=jobs] .aside{line-height:1.52}
+}

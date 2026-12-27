@@ -1,0 +1,391 @@
+The Year That Never Ended
+
+Prologue
+
+01　The news that night
+
+November 21, 1997. MBC Newsdesk.
+
+“Good evening. The government has decided to ask the International Monetary Fund, the IMF, for a bailout.”
+
+The front page of the JoongAng Ilbo, November 22. “Korea asks IMF for bailout”
+
+Lee Sun-young, 26.
+
+Park Jun-ho, 27.
+
+02　The crisis begins
+
+Unemployment rose from 2.6% in 1997 to 7.0% the next year.
+The Korean Labor and Income Panel Study began in 1998.
+We followed people then in their twenties for 26 years.
+
+03　From 2,697 to 247
+
+In 1998, 2,697 people in their twenties took part in the first survey.
+
+Wage earners paid ₩700,000 to ₩1 million a month at the time: 490
+
+Of those, people who also took part in 2024: 269
+
+People whose household net wealth we could also estimate in 2024: 247
+
+We grouped the 247 by household net wealth in 2024.
+
+CHAPTER 01　Two young people in 1998
+
+04　First payday
+
+Over dinner with her parents, Lee Sun-young, 26, takes out her first pay envelope.
+From the room he rents on his own, Park Jun-ho, 27, calls his parents to tell them he’s been paid for the first time.
+Fictional characters · AI recreation
+
+05　Similar pay
+
+In 1998, median monthly pay across the three groups ranged from ₩800,000 to ₩850,000.
+
+In 1998 won
+Group	People	Median monthly pay	Middle 50% range
+
+Bottom 25%	71	₩800,000	₩750,000–₩900,000
+
+Middle 50%	108	₩800,000	₩750,000–₩900,000
+
+Top 25%	68	₩850,000	₩800,000–₩1,000,000
+
+In 2024 won
+Group	Median monthly pay	Middle 50% range
+
+Bottom 25%	₩1,491,000	₩1,398,000–₩1,678,000
+
+Middle 50%	₩1,491,000	₩1,398,000–₩1,678,000
+
+Top 25%	₩1,584,000	₩1,491,000–₩1,864,000
+
+Pay at the interview. The survey cannot identify a first paycheck.
+
+06　Housing and wealth in 1998
+
+Housing already differed. A home owned by a parent in the household counts as owner-occupied.
+Share living in a home their household owned in 1998
+Group	People	Share
+
+Bottom 25%	71	43.5%
+
+Middle 50%	108	63.0%
+
+Top 25%	68	65.4%
+
+We also saw differences in 1999, the first year we could estimate household net wealth.
+
+Median household net wealth in 1999
+
+Bottom: ₩22 million
+
+Middle: ₩41.6 million
+
+Top: ₩72 million
+
+CHAPTER 02　Changes at work
+
+07　The 2003 credit card crisis
+
+2003.
+At 31, Sun-young is keeping the office accounts.
+Jun-ho, 32, works in a warehouse.
+After the currency crisis, Korea faced a wave of credit card defaults.
+
+08　A lender in trouble
+
+The front page of the JoongAng Ilbo, November 24, 2003.
+
+LG Card weathers a funding crisis
+After a weekend without cash advances, creditors agreed to provide LG Card with ₩2 trillion.
+
+09　The 2008 global financial crisis
+
+The front page of the JoongAng Ilbo, September 17, 2008.
+
+Why did the Wall Street shock hit Korea so hard?
+On September 16, the KOSPI fell 90.17 points amid the global financial crisis.
+
+10　Jobs in two crisis years
+
+2002 — 2003
+Share of first-year workers in the same job a year later, among those interviewed twice
+Share with the same main job
+Group	Sample size	Share
+
+Bottom 25%	39	65.7%
+
+Middle 50%	59	79.7%
+
+Top 25%	35	72.9%
+
+Share working in a different job
+Group	Share
+
+Bottom 25%	19.9%
+
+Middle 50%	13.9%
+
+Top 25%	14.5%
+
+The 2003 interviews preceded the November 24 report.
+2007 — 2008
+Of those who worked in 2007 and answered the survey in 2008, at least 94% in each of the three groups were employed in 2008.
+
+The share who kept the same job varied by group.
+
+Bottom: 65.1%
+
+Middle: 86.4%
+
+Top: 86.0%
+
+In the two outer groups, 106 of 117 interviews came before the September 17 report.
+
+11　Ten years of pay
+
+In 1998, the difference between the highest and lowest median monthly pay across the three groups was just ₩50,000.
+
+Ten years later, that gap had widened to ₩1 million.
+
+A decade of change in monthly pay
+Year	Bottom 25%	Middle 50%	Top 25%
+
+1998	₩800,000	₩800,000	₩850,000
+
+2003	₩1,100,000	₩1,600,000	₩1,500,000
+
+2008	₩1,500,000	₩2,200,000	₩2,500,000
+
+CHAPTER 03　The role of housing
+
+12　Two homes in 2016
+
+Sun-young has moved out of her parents’ home. She now rents on a jeonse deposit.
+Jun-ho, who rented a room when he started work, now lives in a home his family owns.
+
+13　Housing eleven years later
+
+These 108 people lived in non-owner households in 2008 and reported their housing again in 2019.
+Share living in a home their household owned in 2008
+Group	People	Share
+
+Bottom 25%	33	0%
+
+Middle 50%	46	0%
+
+Top 25%	29	0%
+
+Share living in a home their household owned in 2019
+Group	People	Share
+
+Bottom 25%	33	20.9%
+
+Middle 50%	46	53.1%
+
+Top 25%	29	80.7%
+
+The home may belong to another household member, including a parent or spouse.
+
+14　Housing and wealth in 2019
+
+The figures cover valid responses in the year shown.
+Share living in a home their household owned
+
+Bottom 25%: 26.5%
+
+Top 25%: 86.7%
+
+Median household net wealth
+
+Bottom 25%: ₩47 million
+
+Top 25%: ₩427 million
+
+For owners, we count the market value of the home. For renters, we count the deposit the household paid to the landlord.
+
+We add other real estate and financial assets, then subtract debt.
+
+CHAPTER 04　COVID-19 and asset markets
+
+15　2020 and COVID-19
+
+In 2020, COVID-19 spread.
+Sun-young turned 48 and Jun-ho turned 49.
+
+16　News from February 2020
+
+The front page of the JoongAng Ilbo, February 21, 2020.
+
+First COVID-19 death in a locked ward in Cheongdo, five nurses infected
+The panel returned to ask about work in 2020.
+
+17　Job retention, 2019–21
+
+The first comparison covers 174 people who worked in 2019 and responded again in 2020.
+Keeping the same job, 2019–2021
+Group	2019→2020	2020→2021
+
+Bottom 25%	85.4%	75.3%
+
+Middle 50%	82.8%	85.0%
+
+Top 25%	90.8%	97.1%
+
+18　Jeonse deposits in Seoul
+
+The front page of the JoongAng Ilbo, September 3, 2021.
+
+Nowhere to rent in Seoul. Half of deposits north of the Han reach ₩500 million
+In a year, the median jeonse deposit for an apartment north of the Han in Seoul rose from ₩378.58 million to ₩504.33 million.
+
+19　Three years of change
+
+We measured the changes for 109 people whose pay and household net wealth we could verify in both 2019 and 2022.
+
+Three years of change in pay and wealth
+Group	Change in monthly pay	Change in household net wealth
+
+Bottom 25%	+₩170,000	+₩14 million
+
+Middle 50%	+₩200,000	+₩87.3 million
+
+Top 25%	+₩300,000	+₩285 million
+
+CHAPTER 05　Twenty-six years later
+
+20　2024
+
+Sun-young was 26 in 1998. She is now 52.
+Jun-ho was 27. He is now 53.
+
+21　Twenty-six years together
+
+Sun-young　26 → 52
+
+Jun-ho　27 → 53
+
+1998 — 2024
+
+22　Same pay, different wealth
+
+₩3.5 million.
+In 2024, the middle and upper groups had the same median monthly pay.
+Their median household net wealth was ₩300 million and ₩700 million, respectively.
+Among wage earners alone, those figures were ₩300 million and ₩619 million.
+
+23　Twenty-six years, 247 people
+
+Here is how monthly pay changed for people who earned similar amounts in 1998.
+
+Twenty-six years for 247 people
+Year	Bottom 25%	Middle 50%	Top 25%
+
+1998	₩800,000	₩800,000	₩850,000
+
+2003	₩1,100,000	₩1,600,000	₩1,500,000
+
+2008	₩1,500,000	₩2,200,000	₩2,500,000
+
+2016	₩2,250,000	₩2,700,000	₩2,950,000
+
+2020	₩2,500,000	₩2,900,000	₩3,400,000
+
+2024	₩3,000,000	₩3,500,000	₩3,500,000
+
+CHAPTER 06　Middle income and youth
+
+24　Pay and economic position
+
+Monthly pay distribution in 1998
+Monthly pay	People
+
+₩700,000 to under ₩800,000	66
+
+₩800,000 to under ₩900,000	79
+
+₩900,000 to ₩1 million	102
+
+Monthly pay distribution in 2024
+Monthly pay	People
+
+Under ₩3 million	58
+
+₩3 million to under ₩4 million	43
+
+₩4 million or more	53
+
+Of the 53 people who earned at least ₩4 million a month, 13 were in the bottom household wealth group, 25 in the middle and 15 in the top group.
+
+Employment status in 2024
+
+Wage earners: 154
+
+People working outside wage employment: 47
+
+People without a job: 46
+
+This sample does not represent a generation.
+
+25　Has the middle class shrunk?
+
+The middle half by wealth among the 247 is distinct from the national middle-income group.
+
+Share of people with incomes at 50–150% of the median
+
+2011: 55.1%
+
+2024: 62.6%
+
+2025: 63.3%
+
+Share of people with incomes at 75–200% of the median
+
+2024: 59.0%
+
+2025: 58.7%
+
+The size of the middle class depends on the income thresholds used.
+
+26　Moving through the middle
+
+We ranked people who reported wage or business income in both 2023 and 2024 into five groups each year by pretax earnings.
+Of those in the middle fifth in 2023, 57.6% stayed there in 2024.
+
+27　Young workers in 1998 and 2024
+
+We compared wage earners in their twenties in Seoul and six other large cities. Those out of work in the first year are excluded.
+Share with the same main job the following year
+Period	Same main job
+
+1998→1999	65.2%
+
+2023→2024	77.7%
+
+With 11 to 13 months between interviews
+Period	Same main job
+
+1998→1999	69.0%
+
+2023→2024	78.5%
+
+Even with similar intervals between interviews, a larger share of the more recent group kept the same job.
+
+Epilogue
+
+28　At the window today
+
+[Sun-young and Jun-ho at the window]
+
+29　Twenty-six years from now
+
+What will life be like for today’s young people twenty-six years from now?
+
+30　Credits
+
+A databrew BREWMENTARY
+
+AI-native Interactive Documentary
