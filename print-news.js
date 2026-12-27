@@ -1,13 +1,12 @@
 (()=>{
 'use strict'
-// Rectangles are on-screen citations from the original masthead through the headline.
-// Keep their typesetting, aspect ratio and line breaks. No remote viewer or login.
-const crops={
- dateline:[0,0,1159,270,1159,621,'IMF구제금융 요청','Request for an IMF bailout'],
- press03:[440,23,474,146,935,176,'LG카드 자금 위기 넘겨','Creditors step in to support LG Card'],
- press08:[418,0,514,177,935,183,'월가 쇼크에 한국이 가장 큰 타격 왜?','Why did the Wall Street shock hit Korea so hard?'],
- press20:[430,0,494,118,935,118,'청도 폐쇄병동 코로나 첫 사망…간호사 5명 집단 감염','First COVID-19 death in a locked ward in Cheongdo. Five nurses infected.'],
- press21:[431,0,492,162,935,166,'서울 전세 갈데가 없다, 강북 절반이 5억 이상','Half of apartment deposits north of the Han reach ₩500 million']
+// Coordinates mark a headline in the supplied page. The image itself stays intact.
+const headlines={
+ dateline:[133,84,376,51,737,627,'IMF구제금융 요청','Request for an IMF bailout'],
+ press03:[32,127,338,55,674,665,'LG카드 자금 위기 넘겨','Creditors step in to support LG Card'],
+ press08:[15,100,476,56,707,688,'월가 쇼크에 한국이 가장 큰 타격 왜?','Why did the Wall Street shock hit Korea so hard?'],
+ press20:[20,101,635,51,677,669,'청도 폐쇄병동 코로나 첫 사망…간호사 5명 집단 감염','First COVID-19 death in a locked ward in Cheongdo. Five nurses infected.'],
+ press21:[18,102,259,90,677,667,'서울 전세 갈데가 없다 강북 절반이 5억 이상','Half of apartment deposits north of the Han reach ₩500 million']
 }
 const editions={
  dateline:['1997-11-22',null],
@@ -24,25 +23,34 @@ const editions={
  '서울 강북 아파트의 전세 보증금 중위값이 5억 원을 넘었다.','The median apartment deposit north of the Han in Seoul passed ₩500 million.',
  '1년 전 3억 7,858만 원에서 그해 8월 5억 433만 원으로 올랐다. 계약 만기가 다가오는 세입자에게는 얼마를 더 마련해야 하는지가 급했다.','It rose from ₩378.58 million to ₩504.33 million in the year to August. For a tenant nearing renewal, the question was how much more cash to find.']
 }
-window.editionSrc=key=>editions[key]?'media/front-'+editions[key][0]+'.jpg':null
+window.editionSrc=key=>editions[key]?'media/front-'+editions[key][0]+'.png':null
 window.buildPrint=(host,key,en,passage)=>{
  const [date,,intro,enIntro,end,enEnd]=editions[key],L=(k,e)=>en?e:k
- const [x,y,w,h,iw,ih,ko,eng]=crops[key],path=window.editionSrc(key),opening=key==='dateline'
- const title=L('중앙일보 '+date+' 1면 발췌 · '+ko,'JoongAng Ilbo · '+date+' · Front page excerpt · '+eng)
+ const [x,y,w,h,iw,ih,ko,eng]=headlines[key],path=window.editionSrc(key),opening=key==='dateline'
+ const title=L('중앙일보 '+date+' 1면 · '+ko,'JoongAng Ilbo · '+date+' · Front page · '+eng)
  const copyText=opening?'<h2>'+passage.title[+en]+'</h2><p>'+passage.body[+en]+'</p><p>'+passage.tail[+en]+'</p>':'<h2>'+L(intro,enIntro)+'</h2><p>'+L(end,enEnd)+'</p>'
- const citation='<svg viewBox="'+[x,y,w,h].join(' ')+'" role="img" aria-label="'+title+'"><image width="'+iw+'" height="'+ih+'" href="'+path+'"></image></svg>'
- host.innerHTML='<article class="inkroom" data-edition="'+key+'"><div class="front-page"><figure>'+citation+'</figure></div>'+
- '<div class="ink-story"><div class="ink-info"><b>'+date.replaceAll('-',' . ')+'</b>'+L('중앙일보　1면 발췌','JoongAng Ilbo　A1 excerpt')+'</div>'+
+ // Push in from the full page. Keep the heading within the frame, including
+ // the two-line story at the left edge of the September 2021 issue.
+ const cx=(x+w/2)/iw,scale=Math.max(1.08,Math.min(1.86,iw/w*.94))
+ const pan=Math.min((scale-1)*.48,(.5-cx)*scale)
+ const framing='--ratio:'+(iw/ih)+';--push:'+scale+';--shift:'+(100*pan)+'%'
+ const citation='<svg viewBox="0 0 '+iw+' '+ih+'" role="img" aria-label="'+title+'">'+
+  '<image width="'+iw+'" height="'+ih+'" href="'+path+'"></image>'+
+  '<path class="press-shade" fill-rule="evenodd" d="M0 0H'+iw+'V'+ih+'H0Z M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z"/>'+
+  '<path class="press-line" pathLength="1" d="M'+(x+5)+' '+(y+h-2)+'h'+(w-10)+'"/></svg>'
+ host.innerHTML='<article class="inkroom" data-edition="'+key+'"><div class="front-page"><figure style="'+framing+'">'+citation+'</figure></div>'+
+ '<div class="ink-story"><div class="ink-info"><b>'+date.replaceAll('-',' . ')+'</b>'+L('중앙일보　1면','JoongAng Ilbo　A1')+'</div>'+
  '<div class="edition-copy">'+copyText+'</div><div class="edition-check" hidden></div>'+
  '<div class="ink-tools"><button class="ink-zoom" aria-pressed="false">'+L('지면 확대 ＋','Enlarge ＋')+'</button>'+
- (opening?'':'<button class="ink-tone" type="button" aria-pressed="true">'+L('대비 보정 켬','Contrast on')+'</button><button class="ink-dates" aria-pressed="false">'+L('면접일 비교','Interviews')+'</button>')+
+ (opening?'':'<button class="ink-dates" aria-pressed="false">'+L('면접일 비교','Interviews')+'</button>')+
  '</div></div></article>'
  const room=host.querySelector('.inkroom'),zoom=host.querySelector('.ink-zoom'),paper=host.querySelector('.front-page')
  zoom.onclick=()=>{
   const on=room.classList.toggle('zoomed')
   zoom.setAttribute('aria-pressed',on)
   zoom.textContent=on?L('본문으로 −','Return −'):L('지면 확대 ＋','Enlarge ＋')
-  paper.scrollLeft=0
+  paper.scrollTop=0
+  paper.scrollLeft=on?Math.max(0,paper.scrollWidth*cx-paper.clientWidth/2):0
   if(on){
    paper.tabIndex=0
    paper.focus({preventScroll:true})
@@ -52,18 +60,15 @@ window.buildPrint=(host,key,en,passage)=>{
   }
  }
  paper.onkeydown=e=>{
-  if(!room.classList.contains('zoomed')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  if(!room.classList.contains('zoomed'))return
+  const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}
+  const d=moves[e.key]
+  if(!d)return
   e.preventDefault()
-  paper.scrollBy({left:paper.clientWidth*(e.key==='ArrowRight' ? .65 : -.65)})
+  paper.scrollBy({left:paper.clientWidth*d[0]*.65,top:paper.clientHeight*d[1]*.65})
  }
  paper.onclick=()=>zoom.click()
  if(opening)return
- const tone=host.querySelector('.ink-tone')
- tone.onclick=()=>{
-  const raw=room.classList.toggle('unadjusted')
-  tone.setAttribute('aria-pressed',!raw)
-  tone.textContent=raw?L('대비 보정 끔','Contrast off'):L('대비 보정 켬','Contrast on')
- }
  const year=date.slice(0,4),outer=+year<2010
  const d=(outer?window.journey.ch2.interviews_two_tails:window.journey.ch4.interviews)[year]
  const graph=host.querySelector('.edition-check'),copy=host.querySelector('.edition-copy'),dates=host.querySelector('.ink-dates')

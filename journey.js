@@ -69,7 +69,7 @@ function syncScore(){
  score.sync(list[current]?.[1],list[current]?.[4]??-1,sound,held)
  if(current>=codaAt)coda.mute(sound&&!held&&current<list.length-1)
 }
-const version=idx=>location.protocol!=='file:'&&[5,7,9,11].includes(idx)?'?v=13':''
+const version=idx=>location.protocol!=='file:'&&[0,5,7,9,11].includes(idx)?'?v=14':''
 const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
 // Leave a full reading beat at every change of measure. Never show a
 // post-crisis comparison before the corresponding news in the next reel.
