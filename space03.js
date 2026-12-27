@@ -1,4 +1,25 @@
 /* Opening a single floor. All values are KLIPS respondent aggregates, in nominal 10,000 KRW or %. */
+// Compile the dwelling once while the reader is still at the dinner table.
+// The next scene takes ownership of the canvas, or a jump releases it.
+(()=>{
+let pending=null,warmup=0
+window.primeSpace03=on=>{
+ clearTimeout(warmup)
+ if(!on){
+  pending?.canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
+  pending=null
+ }else if(!pending){
+  warmup=setTimeout(()=>{
+   if(document.hidden||!document.querySelector('.stage.ready[data-scene=contract]'))return
+   const canvas=document.createElement('canvas')
+   try{
+    const draw=window.Dwelling.create(canvas)
+    draw({front:true,block:true,night:1})
+    pending={canvas,draw}
+   }catch{ /* The actual scene retries, with a still image if WebGL is unavailable. */ }
+  },1800)
+ }
+}
 window.buildSpace03=function buildSpace03(host,en=false){
  const L=(ko,english)=>en?english:ko
  const ui=document.createElement('div')
@@ -65,6 +86,13 @@ window.buildSpace03=function buildSpace03(host,en=false){
   </div>
   <p class="s03-note"><span></span>${L('2024년 가구 주요 순자산으로 집단 구분','Groups by 2024 household net wealth')} · <a href="chapter03.html" target="_blank" rel="noopener" hreflang="ko">${L('검산 ↗','Notes (KO) ↗')}</a></p>
  </div></div>`
+ clearTimeout(warmup)
+ const prepared=pending;pending=null
+ if(prepared){
+  const slot=$('[data-paint]')
+  for(const {name,value} of slot.attributes)prepared.canvas.setAttribute(name,value)
+  slot.replaceWith(prepared.canvas)
+ }
  host.append(ui)
  const stage=$('.s03-stage'),layer=$('[data-grid]'),cv=$('[data-paint]'),wash=$('[data-wash]'),plot=$('.s03-plot canvas'),range=$('.s03-plot input')
  const pins=all('[data-spot]'),terms=all('[data-term]'),views=all('[data-view]'),tabs=all('[data-metric]'),labels=all('.s03-values div')
@@ -267,7 +295,7 @@ window.buildSpace03=function buildSpace03(host,en=false){
  function focus(i){
   const next=spot===i?-1:i
   if(next>=0&&metric!==4){playback();metric=4;dataChange(true)}
-  change(1,next)
+  change(1,next,document.body.classList.contains('continuous')?1350:720)
  }
  for(const controls of [pins,terms])controls.forEach((btn,i)=>btn.onclick=()=>focus(i))
  views.forEach((btn,i)=>btn.onclick=()=>change(i))
@@ -321,7 +349,10 @@ window.buildSpace03=function buildSpace03(host,en=false){
   fit(plot,1440);chart()
  }
  cv.addEventListener('webglcontextlost',fallback)
- try{draw=window.Dwelling.create(cv)}catch{fallback()}
+ try{
+  draw=prepared?.draw||window.Dwelling.create(cv)
+  if(cv.getContext('webgl2').isContextLost())fallback()
+ }catch{fallback()}
  if(!failed){
   if(!reduce.matches){view=0;night=1}
   else camera=presets[1].concat(night)
@@ -329,7 +360,7 @@ window.buildSpace03=function buildSpace03(host,en=false){
  caption();dataChange();size()
  const observer=new ResizeObserver(size)
  observer.observe(stage);observer.observe(plot)
- if(view===0)tick=setTimeout(()=>change(1,-1,1480),720)
+ if(view===0)tick=setTimeout(()=>change(1,-1,1600),1250)
  dataChange(true)
  return ()=>{
   stopped=true;clearTimeout(tick);clearInterval(clock)
@@ -339,3 +370,4 @@ window.buildSpace03=function buildSpace03(host,en=false){
   ui.remove()
  }
 }
+})()

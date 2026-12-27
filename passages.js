@@ -12,8 +12,8 @@ const pages=[
   after:'payday',id:'paybook',name:['조사표에 남은 월급','Pay on the record'],date:['1998년　첫 조사','1998　First interviews'],
   art:['media/page-endtable.webp'],style:'spread',hint:['월급 비교','Compare pay'],
   alt:['나무 책상 위에 놓인 누런 월급 봉투와 열쇠.','A pay envelope and a key on a wooden desk.'],
-  title:['첫 월급날 저녁은 상상으로 그렸다.','We imagined that first payday.'],
-  body:['실제 조사표에는 그해 주된 일자리에서 한 달에 평균 얼마를 받았는지가 남았다.','The survey recorded what people earned each month, on average, at their main job.'],
+  title:['밥상에서, 수화기 너머로.','Over dinner and down the phone.'],
+  body:['두 사람의 첫 월급날은 상상으로 그렸다. 조사표에는 그해 주된 일자리에서 받은 월평균 임금이 남아 있다.','We imagined that first payday. The survey recorded average monthly pay at each person’s main job.'],
   tail:['월 70만~100만 원을 받던 20대 중 26년 뒤 가구 주요 순자산을 확인할 수 있는 사람은 247명. 마지막 해의 순자산으로 세 집단을 나누고, 첫해의 월급을 다시 펼쳤다.','For 247 people earning ₩700,000 to ₩1 million a month, we could measure household net wealth 26 years later. We grouped them by that final measure and looked back at their pay in 1998.'],
   source:'chapter01.html'
  },
@@ -48,8 +48,8 @@ const pages=[
   art:['media/page-block.webp'],style:'nocturne',hint:['11년 뒤','11 years on'],
   alt:['저녁 아파트 외벽에 불을 밝힌 창과 어두운 창이 나란히 보인다.','Lit and dark windows side by side in the evening.'],
   title:['화분을 놓은 창도,\n커튼을 달 창도 밖에선 비슷해 보인다.','From outside, the window with a plant\nlooks much like the one awaiting curtains.'],
-  body:['선영이 사는 집은 전세다. 준호가 사는 집은 가족이 소유하고 있다.','Sun-young rents with a jeonse deposit. Jun-ho’s family owns the home he lives in.'],
-  tail:['두 사람의 창가를 떠나 2008년 조사로 돌아간다. 두 해의 주거 형태가 모두 확인된 사람 중 108명은 그때 자기 집에 살지 않았다. 열한 해 뒤에는 어땠을까.','Back in the 2008 survey, 108 people lived in homes their households did not own. Where would they be living eleven years later?'],source:'chapter03.html'
+  body:['부모님 집에서 월급 봉투를 꺼내던 선영은 이제 전세로 산다. 전셋방에서 전화를 걸던 준호는 가족이 소유한 집에 산다.','Sun-young once opened her pay envelope at her parents’ table. Now she rents on a jeonse deposit. Jun-ho, who called home from a rented room, lives in a home his family owns.'],
+  tail:['다른 집들은 어땠을까. 2008년과 2019년 모두 주거 형태를 확인한 사람 중 108명은 2008년에 자기 집에 살지 않았다.','What about the other homes? Among those we could follow in both 2008 and 2019, 108 lived in homes their households did not own in 2008.'],source:'chapter03.html'
  },
  {
   after:'press20',id:'commute',name:['빈자리','An empty seat'],date:['2020년　출근길','2020　On the way to work'],
@@ -71,8 +71,8 @@ const pages=[
   after:'portraits',id:'samepay',name:['같은 350만 원','The same ₩3.5 million'],date:['2024년　다시 월급날','2024　Payday again'],
   style:'typeset',hint:['26년의 기록','Trace 26 years'],
   title:['350만 원.','₩3.5 million.'],
-  body:['2024년 가구 주요 순자산을 기준으로 나눈 세 집단 중 가운데와 상위 집단에서 월급을 받는 사람들의 임금 중앙값은 같았다.','In the middle and upper groups by household net wealth in 2024, wage earners had exactly the same median monthly pay.'],
-  tail:['가구 주요 순자산 중앙값은 각각 3억 원과 7억 원이었다. 마지막 해의 순자산으로 집단을 나눴으니, 시간을 거슬러 올라가자. 그전에도 두 집단의 월급은 비슷했을까.','Median household net wealth was ₩300 million and ₩700 million. We used that final measure to form the groups. Looking back, had their pay always been so close?'],
+  body:['2024년, 가구 주요 순자산이 가운데인 집단과 상위 집단의 월임금 중앙값이 같았다.','In the middle and upper groups by household net wealth in 2024, wage earners had exactly the same median monthly pay.'],
+  tail:['가구 주요 순자산 중앙값은 각각 3억 원과 7억 원이었다. 이 두 집단을 나눈 기준은 마지막 해의 순자산이다. 월급은 그전에도 비슷했을까.','Median household net wealth was ₩300 million and ₩700 million. We used that final measure to form the groups. Looking back, had their pay always been so close?'],
   note:['가중중앙값 · 임금 응답 75명과 39명 · 가구 자산 응답 108명과 68명','Weighted medians · Pay responses 75 and 39 · Wealth responses 108 and 68'],source:'chapter05.html'
  },
  {

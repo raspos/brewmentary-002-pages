@@ -45,19 +45,23 @@ window.buildPlate=function(host,id,en,advance){
    cancelAnimationFrame(req)
    const w=picture.clientWidth,h=picture.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1)
    if(!w||!h)return
-   cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr)
+   if(cv.width!==Math.floor(w*dpr)||cv.height!==Math.floor(h*dpr)){
+    cv.width=w*dpr;cv.height=h*dpr
+   }
+   ctx.setTransform(dpr,0,0,dpr,0,0)
    const unit=Math.min(w/2,h*.97),r=Math.max(1.32,unit*.00855),size=unit*.99
    const paint=t=>{
     ctx.clearRect(0,0,w,h)
     let f=reduced?1:G(t-start,0,first?1420:720)
     pts.forEach((p,i)=>{
      const v=G(f,0,.64+.36*p.h),e=1-(1-v)**3
-     const x=w*.5+(p.x-.5)*2*size+(1-e)*p.dx*size,y=h*.44+(p.y-.5)*size*.83+(1-e)*p.dy*size
+     const place=first?e:1
+     const x=w*.5+(p.x-.5)*2*size+(1-place)*p.dx*size,y=h*.44+(p.y-.5)*size*.83+(1-place)*p.dy*size
      const rank=p.index,bright=end?[rank<1344,rank<436,rank>=436&&rank<1344,rank>=1344][sub]:rank<counts[sub]
      if(p.goal!==bright){p.prev=p.level;p.goal=bright}
      p.level=p.prev+(+bright-p.prev)*e
      ctx.fillStyle=rank>=1344&&end?'#b5d6e6':(p.x>.5?'#ffd1a8':'#c7e3ea')
-     ctx.globalAlpha=(.14+.86*p.level)*(.42+.58*p.l)*e
+     ctx.globalAlpha=(.14+.86*p.level)*(.42+.58*p.l)*place
      ctx.beginPath();ctx.arc(x,y,r*(.46+.62*p.l)*(.72+.28*p.level),0,Math.PI*2);ctx.fill()
     })
     if(f<1)req=requestAnimationFrame(paint);else first=false
@@ -77,7 +81,7 @@ window.buildPlate=function(host,id,en,advance){
    pts=pool.sort((a,b)=>b.priority-a.priority).slice(0,n).sort((a,b)=>a.h-b.h)
    // The permutation only distributes the aggregate counts spatially. No respondent coordinates.
    pts.forEach((p,i)=>p.index=i)
-   animate()
+   size=picture.clientWidth
   }
   controls(end?[L('재응답','Returned'),L('27번 모두','All 27'),L('중간 공백','With gaps'),L('마지막 해 미응답','No 2024')]:[L('첫 조사','First wave'),L('월급 범위','Pay band'),L('재응답','Returned'),L('자산 확인','Wealth data')],i=>{
    $('.lead').textContent=cues[i]
@@ -96,6 +100,17 @@ window.buildPlate=function(host,id,en,advance){
   copy('1998   /   01',L('월급 봉투에 적힌<br>한 달의 값.','What did the pay envelope hold?'),L('선영과 준호가 첫 월급 소식을 전하던 해, 세 집단의 월급 중앙값은 80만 원에서 85만 원 사이였다.','The year Sun-young and Jun-ho shared their payday news, the three median wages ranged from ₩800,000 to ₩850,000.'))
   controls([L('당시 금액','1998 won'),L('2024년 물가','2024 won')],real=>{
    const order=keys.map(k=>db.ch5.years[1998][k])
+   // The same envelope stays on the table. Only the denominations change.
+   const paper=$('.slip')
+   if(paper){
+    paper.querySelector('.slip-top span').textContent='1998　/　'+(real?L('실질','REAL'):L('명목','NOMINAL'))
+    paper.querySelectorAll('.slip-row').forEach((row,j)=>{
+     const v=order[j],m=real?v.pay_weighted_real2024:v.pay_weighted_median,ratio=m/v.pay_weighted_median
+     row.querySelector('strong').textContent=amt(m)
+     row.querySelector('footer').textContent=L('가운데 절반','Middle half')+'　'+amt(v.pay_weighted_q25*ratio)+' – '+amt(v.pay_weighted_q75*ratio)
+    })
+    return
+   }
    picture.innerHTML='<div class="slip"><div class="slip-top"><b>'+L('급여 봉투','PAY ENVELOPE')+'</b><span>1998　/　'+(real?L('실질','REAL'):L('명목','NOMINAL'))+'</span></div>'+map((n,j)=>{
     const v=order[j],m=real?v.pay_weighted_real2024:v.pay_weighted_median,ratio=m/v.pay_weighted_median,lo=v.pay_weighted_q25*ratio,hi=v.pay_weighted_q75*ratio
     return '<div class="slip-row" style="--delay:'+j*.1+'s"><header>'+group[j]+'　'+people(v.pay_n)+'<strong>'+amt(m)+'</strong></header><div class="pay-line"><em style="left:'+((v.pay_weighted_q25-70)/30*100)+'%;width:'+((v.pay_weighted_q75-v.pay_weighted_q25)/30*100)+'%"></em><i style="left:'+((v.pay_weighted_median-70)/30*100)+'%"></i></div><footer>'+L('가운데 절반','Middle half')+'　'+amt(lo)+' – '+amt(hi)+'</footer></div>'
@@ -117,6 +132,17 @@ window.buildPlate=function(host,id,en,advance){
   }
   controls(years.map(y=>String(y)),i=>{
    const year=years[i]
+   if($('.blocks')){
+    $('.art-title').textContent=year+'　/　'+L('자가 가구에 속한 비율','In owner-occupying households')
+    picture.querySelectorAll('.tower').forEach((tower,j)=>{
+     const row=paired?db.ch3.paired.find(p=>p.group===keys[j]):yr[year][keys[j]]
+     const value=paired?(i?row.to_owner_pct:0):row.own
+     tower.querySelector('.rate').textContent=pc(value)
+     tower.querySelector('.tower-key small').textContent=people(paired?row.nonowner_n:row.ownN)
+     tower.querySelectorAll('.facade i').forEach((window,k)=>window.style.setProperty('--f',Math.max(0,Math.min(1,value-k))))
+    })
+    return
+   }
    picture.innerHTML=caption(year+'　/　'+L('자가 가구에 속한 비율','In owner-occupying households'))+'<div class="blocks">'+map((k,j)=>{const row=paired?db.ch3.paired.find(p=>p.group===k):yr[year][k];return paired?tower(i?row.to_owner_pct:0,row.nonowner_n,j):tower(row.own,row.ownN,j)})+'</div>'
   },paired?1:0)
   aside(L('불이 켜진 창 한 칸은 1%p.','One lit window represents 1 percentage point.'))
@@ -129,7 +155,8 @@ function ribbons(pandemic){
   let focus=0
   function draw(i){
    const cells=data[period[i]]
-   picture.innerHTML='<div class="ribbon-chart"><div class="legend">'+names.map((n,j)=>'<button aria-pressed="'+(j===focus)+'" style="--hue:'+inks[j]+'">'+n+'</button>').join('')+'</div>'+map((k,j)=>{
+   const chart=$('.ribbon-chart')
+   const html='<div class="ribbon-chart"><div class="legend">'+names.map((n,j)=>'<button aria-pressed="'+(j===focus)+'" style="--hue:'+inks[j]+'">'+n+'</button>').join('')+'</div>'+map((k,j)=>{
     const row=cells[k],same=row.same_main_job_weighted_pct,vals=[same,row.working_weighted_pct-same,100-row.working_weighted_pct]
     let pos=0
     const paths=vals.map((v,b)=>{
@@ -138,6 +165,20 @@ function ribbons(pandemic){
     }).join('')
     return '<div class="flow"><div>'+label(j,row.prior_working_n)+'</div><svg aria-hidden="true" viewBox="0 0 340 122" preserveAspectRatio="none">'+paths+'</svg><strong style="color:'+inks[focus]+'">'+pc(vals[focus])+'</strong></div>'
    })+'</div>'
+   if(!chart)picture.innerHTML=html
+   else{
+    const template=document.createElement('template')
+    template.innerHTML=html
+    for(const selector of ['.legend button','.flow>div','.flow strong','.flow path']){
+     const targets=template.content.querySelectorAll(selector)
+     chart.querySelectorAll(selector).forEach((el,k)=>{
+      const to=targets[k]
+      if(el.matches('path')){el.setAttribute('d',to.getAttribute('d'));el.style.cssText=to.style.cssText}
+      else if(el.matches('button'))el.setAttribute('aria-pressed',to.getAttribute('aria-pressed'))
+      else{el.innerHTML=to.innerHTML;el.style.cssText=to.style.cssText}
+     })
+    }
+   }
    picture.querySelectorAll('.legend button').forEach((b,j)=>b.onclick=()=>{focus=j;draw(i);picture.querySelectorAll('button')[j].focus({preventScroll:true})})
    picture.querySelectorAll('[data-branch]').forEach(e=>e.onclick=()=>{focus=+e.dataset.branch;draw(i)})
    aside(!pandemic?i===0?L('전년 취업 여부와 관계없이 상·하위 집단 전체 108명은 11월 24일 발행 전에 답했다.','Across both outer groups, including nonworkers, all 108 interviews preceded Nov 24.'):i===1?L('전년 취업 여부와 관계없이 상·하위 집단 전체 117명 중 106명은 9월 17일 발행 전에 답했다.','Across both outer groups, including nonworkers, 106 of 117 interviews preceded Sep 17.'):L('위기 전후에 답한 사람이 해마다 달라진다.','Respondents differ between years.'):L('직장을 옮긴 이유나 조사 사이의 공백은 알 수 없다.','The data do not tell us why a job changed or whether someone had a break.'))
@@ -151,8 +192,19 @@ function ribbons(pandemic){
   const render=i=>{
    const data=keys.map(k=>changes?db.ch4.changes['2019-2022'][k].joint:yr[[1998,2003,2008][i]][k])
    const values=data.map(x=>changes?x[(i?'net':'pay')+'_delta_'+(isReal?'real2024_':'')+'median']:x[isReal?'realPay':'pay'])
-   const lo=Math.min(...values,0),hi=Math.max(1,...values),span=hi-lo,zero=100*(-lo)/span
-   picture.innerHTML='<div class="tally">'+caption(changes?(i?L('소속 가구 주요 순자산 변화','Change in household net wealth'):L('개인 월임금 변화','Change in monthly pay')):[1998,2003,2008][i]+L('년 월임금',' · Monthly pay'))+map((k,j)=>{
+   // Fix the scale across the three pay years so the length, not just the
+   // printed amount, shows the change. Never mix pay and household totals.
+   const scale=changes?values:[1998,2003,2008].flatMap(y=>keys.map(k=>yr[y][k][isReal?'realPay':'pay']))
+   const lo=Math.min(...scale,0),hi=Math.max(1,...scale),span=hi-lo,zero=100*(-lo)/span
+   if(!changes&&$('.tally')){
+    $('.art-title').textContent=[1998,2003,2008][i]+L('년 월임금',' · Monthly pay')
+    picture.querySelectorAll('.tally-row').forEach((row,j)=>{
+     row.querySelector('small').textContent=people(data[j].payN)
+     row.querySelector('strong').textContent=amt(values[j])
+     row.querySelector('.tally-bar b').style.width=100*values[j]/span+'%'
+    })
+    $('.tally-scale span:last-child').textContent=amt(hi)
+   }else picture.innerHTML='<div class="tally">'+caption(changes?(i?L('소속 가구 주요 순자산 변화','Change in household net wealth'):L('개인 월임금 변화','Change in monthly pay')):[1998,2003,2008][i]+L('년 월임금',' · Monthly pay'))+map((k,j)=>{
     let n=values[j],start=Math.min(zero,zero+n*100/span),w=Math.abs(n)*100/span
     return '<div class="tally-row"><div class="tally-title"><div>'+label(j,changes?data[j].n:data[j].payN)+'</div><strong>'+(changes&&n>0?'+':'')+amt(n)+'</strong></div><div class="tally-bar"><i style="left:'+zero+'%"></i><b style="background:'+colors[j]+';left:'+start+'%;width:'+w+'%;transform-origin:'+(n<0?'right':'left')+'"></b></div></div>'
    })+'<div class="tally-scale"><span>'+ (lo<0?amt(lo):'0')+'</span><span>'+amt(hi)+'</span></div></div>'

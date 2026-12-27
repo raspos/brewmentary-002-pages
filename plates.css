@@ -37,7 +37,7 @@
 .facade:after,.facade:before{content:'';position:absolute;right:10%;width:22%;height:5%;bottom:100%;background:#3b515a}
 .facade:after{bottom:0;right:-6%;width:6%;height:100%;transform-origin:left;transform:skewY(26deg);background:repeating-linear-gradient(0deg,#13212a 0 8.3%,#20343c 8.4% 9%)}
 .facade i{display:block;box-shadow:inset 0 0 0 1px #2b3b43;background:#061014;position:relative}
-.facade i:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,#dec18f,#ffedb8);transform:scaleX(var(--f));transform-origin:left;filter:brightness(var(--h));animation:light-on .39s var(--d) both}
+.facade i:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,#dec18f,#ffedb8);transform:scaleX(var(--f));transform-origin:left;filter:brightness(var(--h));animation:light-on .39s var(--d) backwards;transition:transform .52s var(--d) ease}
 @keyframes light-on{from{transform:scaleX(0)}to{transform:scaleX(calc(var(--f) * 1))}}
 .tower-key b,.tower-key small,.tally-title b,.tally-title small,.flow b,.flow small{display:block;font-size:clamp(14px,1.18vw,22px);font-weight:550}
 .tower-key small,.tally-title small,.flow small{color:#acbcc0;font-weight:400;font-size:clamp(12px,1.02vw,19px)}
@@ -48,13 +48,13 @@
 .flow>div{flex:0 0 19%}
 .flow svg{min-width:0;flex:1;height:clamp(64px,10.6vh,128px);overflow:visible;animation:unroll 1.06s both}
 @keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.flow path{fill:var(--fill);opacity:var(--v);cursor:pointer}
+.flow path{fill:var(--fill);opacity:var(--v);cursor:pointer;transition:d .78s ease,opacity .35s ease}
 .flow strong{font:540 clamp(24px,2.5vw,50px) Serif,serif;flex:0 0 20%;text-align:right}
 .tally{width:100%}.tally-title>div{gap:14px}.tally-title strong{font:560 clamp(26px,2.65vw,56px) Serif,serif}
 .tally-row{margin:3.6vh 0}
 .tally-bar{height:7px;margin-top:13px;background:#39505a;position:relative}
 .tally-bar i{background:#ffeedc;position:absolute;top:-7px;width:1px;height:21px}
-.tally-bar b{position:absolute;height:100%;animation:grow .85s both}
+.tally-bar b{position:absolute;height:100%;animation:grow .85s both;transition:width .82s cubic-bezier(.24,.59,.27,1)}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .tally-scale{font-size:13px;color:#b4c5c9}
 .inflation{border:0}
@@ -66,6 +66,8 @@
 .faces input,.faces img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
 .faces input{opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
 .faces figure:focus-within{outline:1px solid var(--light)}
+body.continuous .faces img+img{transition:clip-path 1.6s cubic-bezier(.45,0,.25,1)}
+body.continuous .faces i{transition:left 1.6s cubic-bezier(.45,0,.25,1)}
 .faces img+img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
 .faces i{position:absolute;left:var(--cut);top:0;bottom:0;width:1px;background:#ffedda}
 .faces i:after{content:'‹　›';position:absolute;left:0;bottom:6%;transform:translateX(-50%);width:36px;height:36px;border:1px solid #fff9;background:#09131aaa;display:grid;place-items:center;border-radius:50%;font:16px/1 sans-serif}

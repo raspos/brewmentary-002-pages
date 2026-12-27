@@ -13,7 +13,7 @@ const editions={
  dateline:['1997-11-22',null],
  press03:['2003-11-24',261119,
  '현금서비스가 멈춘 주말이 지나고, 채권단은 LG카드에 2조 원을 지원하기로 했다.','After a weekend without cash advances, creditors agreed to provide LG Card with ₩2 trillion.',
- '그해 선영과 준호가 대표하는 두 집단의 면접은 9월에 이미 끝났다. 신문이 나오기 전, 그들이 답한 일자리 기록을 펼쳤다.','Interviews in both groups were over by September. We return to what people had already told the survey about their jobs.'],
+ '2024년 가구 순자산 상·하위 두 집단의 2003년 면접은 이미 9월에 끝났다. 신문이 나오기 전, 그들이 답한 일자리 기록을 펼쳤다.','The 2003 interviews with the two outer groups by 2024 household wealth were over by September. We return to what people had already told the survey about their jobs.'],
  press08:['2008-09-17',3299984,
  '월가에서 시작된 충격이 서울의 전광판에 찍혔다.','The shock on Wall Street registered on the trading floor in Seoul.',
  '9월 16일, 코스피는 하루에 90.17포인트 떨어졌다. 신문에 실린 하루의 낙폭에서 눈을 돌려, 선영과 준호가 처음 월급 봉투를 열었던 해부터 십 년간의 임금을 펼쳐 본다.','On September 16, the KOSPI fell 90.17 points. The paper measured a single day. To see how pay changed, we go back ten years to the first two pay envelopes.'],

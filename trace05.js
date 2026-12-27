@@ -254,7 +254,7 @@
     function animate(kind) {
       cancelAnimationFrame(frame)
       const t0 = performance.now(), begin=head
-      const duration = motion.matches ? 0 : kind==='open' ? 830 : kind==='mode' ? 390 : 110
+      const duration = motion.matches ? 0 : kind==='open' ? 830 : kind==='mode' ? 390 : document.body.classList.contains('continuous') ? 1100 : 110
       const paint = now => {
         if (destroyed) return
         const u=duration?Math.min(1,(now-t0)/duration):1

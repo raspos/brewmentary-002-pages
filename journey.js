@@ -61,10 +61,18 @@ const accessible=(elem,str)=>{elem.setAttribute('aria-label',str);elem.title=str
 let continuous=false,ticker=0,controlsTimer=0,remaining=0,deadline=0,release=null
 const auto=$('#auto')
 const reel=idx=>'media/beat-'+idx+(matchMedia('(max-aspect-ratio: 4/5)').matches?'-m':'')
-const linger={people:21,windows:16,jobs:20,pandemic:20,earn:17,owners:16,space:22,change:17,portraits:13,paths:25,overlap:21,return:16,wages:15}
-const measures={people:[1,2,3],wages:[1,0],jobs:[1,2],earn:[1,2],owners:[1],pandemic:[1,2],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],return:[1,2,3,0]}
-const starts={earn:0,change:0,owners:0,portraits:0,paths:1998}
+// Leave a full reading beat at every change of measure. Never show a
+// post-crisis comparison before the corresponding news in the next reel.
+const linger={people:22,windows:12,jobs:16,pandemic:16,earn:18,owners:15,space:30,change:17,portraits:14,paths:26,overlap:24,return:21,wages:14}
+const measures={people:[1,2,3],wages:[1],jobs:[1],earn:[1,2],space:[0,1,2,3],owners:[1],pandemic:[1],change:[1],portraits:[1,2],paths:[2003,2008,2016,2020,2024],overlap:[1,2],return:[1,2,3]}
+const starts={earn:0,change:0,owners:0,portraits:0,paths:1998,overlap:0}
 function guide(host,id,step){
+ if(id==='space'){
+  const term=host.querySelector('.s03-terms [data-term="'+step+'"]')
+  if(term?.getAttribute('aria-pressed')==='false')term.click()
+  return
+ }
+ if(id==='overlap'){host.querySelectorAll('.ep-modes button')[step]?.click();return}
  if(id==='paths'){
   const time=host.querySelector('.tr05-graph input')
   if(time){time.value=step;time.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -72,15 +80,21 @@ function guide(host,id,step){
  }
  host.querySelector('.switches button[data-option="'+step+'"]')?.click()
 }
+let waiting=false,holding=false,idle=0,resumeAt=0,count=0
 function autoLabel(){
  auto.setAttribute('aria-pressed',continuous)
- const desc=continuous?L('자동 재생 정지','Pause autoplay'):L('자동 재생','Autoplay')
+ const desc=waiting?L('자동 재개 취소','Cancel automatic resume'):continuous?L('자동 재생 정지','Pause autoplay'):L('자동 재생','Autoplay')
  accessible(auto,desc)
- auto.innerHTML=(continuous?pause:triangle)+'<span>'+desc+'</span>'
+ auto.innerHTML=(waiting||continuous?pause:triangle)+'<span>'+(waiting?L(count+'초 후 재생','Resumes in '+count+'s'):desc)+'</span>'
+ auto.toggleAttribute('data-wait',waiting)
+ if(waiting)auto.dataset.wait=String(count)
  auto.hidden=current<=0||current===list.length-1
  document.body.classList.toggle('continuous',continuous)
 }
+let pan=0,fadeLine=null
 function stopClock(save){
+ cancelAnimationFrame(pan)
+ fadeLine?.cancel();fadeLine=null
  if(save&&ticker)remaining=Math.max(1600,deadline-performance.now())
  clearTimeout(ticker);ticker=0
  document.body.classList.remove('timed')
@@ -89,7 +103,7 @@ function setAuto(on){
  if(!on)stopClock(true)
  continuous=on
  autoLabel()
- if(on)armClock()
+ if(on){prime();armClock()}
 }
 function armClock(){
  stopClock(false)
@@ -97,7 +111,8 @@ function armClock(){
  if(current>=list.length-1){setAuto(false);return}
  const i=current,id=list[i][1],host=rail.children[i].firstElementChild
  const words=host.querySelector('.passage-copy,.edition-copy')?.textContent.trim()
- const reading=words?Math.min(26,Math.max(13,3+(en?words.split(/\s+/).length/3:words.length/10))):0
+ const paper=host.querySelector('.inkroom')
+ const reading=words?Math.min(29,Math.max(paper?12:11,(paper?4.2:2.8)+(en?words.split(/\s+/).length/3:words.length/9))):0
  const duration=current>=codaAt?[3450,6950,6950,7350,6650,13500][i-codaAt]:1000*(reading||linger[id]||15)
  // Re-enter a chart from the expanded timeline at its selected survey year.
  const picked=id==='paths'&&host.querySelector('.tr05-graph input[data-picked="1"]')
@@ -105,14 +120,34 @@ function armClock(){
  const ms=remaining||duration*(1-elapsedSteps/((measures[id]?.length||0)+1))
  remaining=0;deadline=performance.now()+ms
  document.body.style.setProperty('--hold',ms+'ms')
+ // Restart the reading indicator even across two adjacent text scenes.
+ void auto.offsetWidth
  document.body.classList.add('timed')
+ if(!reduced.matches){
+  if(i>=codaAt){
+   const line=document.querySelector('.ep-still')
+   fadeLine=line.animate([{opacity:1},{opacity:0}],{delay:Math.max(0,ms-490),duration:480,fill:'forwards',easing:'ease-in'})
+  }else{
+   // On a short screen a long last paragraph must get its own hold.
+   const page=host.querySelector('.passage,.inkroom,.plate,.ep-spread')
+   if(page&&page.scrollHeight-page.clientHeight>5){
+    const start=performance.now(),y=page.scrollTop
+    const lower=now=>{
+     const t=Math.min(1,Math.max(0,((now-start)/ms-.48)/.27))
+     page.scrollTop=y+Math.max(0,page.scrollHeight-page.clientHeight-y)*t*t*(3-2*t)
+     if(t<1)pan=requestAnimationFrame(lower)
+    }
+    pan=requestAnimationFrame(lower)
+   }
+  }
+ }
  const steps=measures[id]||[]
  if(!picked&&ms===duration&&id in starts)guide(host,id,starts[id])
  function advance(){
   if(!continuous||current!==i||document.hidden||menu.open)return
   const elapsed=duration-(deadline-performance.now())
   const next=steps.findIndex((_,k)=>duration*(k+1)/(steps.length+1)>elapsed+40)
-  if(next<0){ticker=setTimeout(()=>{if(current===i&&continuous&&!menu.open&&!document.hidden)go(i+1)},Math.max(10,deadline-performance.now()));return}
+  if(next<0){ticker=setTimeout(()=>{if(current===i&&continuous&&!menu.open&&!document.hidden)go(i+1,true)},Math.max(10,deadline-performance.now()));return}
   ticker=setTimeout(()=>{
    if(continuous&&current===i&&!document.hidden&&!menu.open){
     guide(host,id,steps[next])
@@ -122,9 +157,50 @@ function armClock(){
  }
  advance()
 }
+// Reader-driven exploration is a temporary hold. Navigation and an
+// explicit pause cancel the countdown, even while a pointer is captured.
+function cancelWait(){
+ clearTimeout(idle);holding=false
+ if(waiting){waiting=false;autoLabel()}
+}
 function manual(){
+ cancelWait()
  if(continuous)setAuto(false)
 }
+function countdown(){
+ // Count only time the reader can see, after the end of a gesture.
+ clearTimeout(idle)
+ if(!waiting)return
+ if(holding||document.hidden||menu.open||reduced.matches){cancelWait();return}
+ count=Math.max(0,Math.ceil((resumeAt-performance.now())/1000))
+ if(!count){
+  waiting=false
+  setAuto(true)
+  return
+ }
+ autoLabel()
+ idle=setTimeout(countdown,Math.max(45,resumeAt-performance.now()-(count-1)*1000+10))
+}
+function explore(e){
+ if(!e.isTrusted||(!continuous&&!waiting)||document.body.dataset.mode!=='graphic'||reduced.matches)return
+ if(!e.target.closest('.stage.ready :is(button,input,canvas,[data-branch],[role=slider])'))return
+ if(e.target.closest('.inkroom,[data-run]')){manual();return}
+ if(continuous){
+  setAuto(false)
+  waiting=true
+  // Do not replace the reader's selection with the next scripted step immediately.
+  remaining=Math.max(3500,remaining)
+ }
+ clearTimeout(idle)
+ if(e.type==='pointerdown'){holding=true;count=4;autoLabel()}
+ else if(!holding){resumeAt=performance.now()+4000;countdown()}
+}
+function releasePointer(){
+ if(!holding)return
+ holding=false;resumeAt=performance.now()+4000;countdown()
+}
+for(const type of ['pointerdown','click','input'])rail.addEventListener(type,explore,true)
+for(const type of ['pointerup','pointercancel'])window.addEventListener(type,releasePointer,true)
 function wake(){
  clearTimeout(controlsTimer);movie.classList.add('awake')
  controlsTimer=setTimeout(()=>movie.classList.remove('awake'),1750)
@@ -133,6 +209,7 @@ movie.addEventListener('pointermove',wake,{passive:true})
 movie.addEventListener('pointerdown',wake,{passive:true})
 auto.onclick=()=>{
  gesture=true
+ if(waiting){cancelWait();return}
  if(continuous){
   manual()
   if(film(current)){userPaused=true;video.pause();wake()}
@@ -143,17 +220,18 @@ auto.onclick=()=>{
   if(film(current)){userPaused=false;if(video.ended)go(current+1);else resume()}
  }
 }
-for(const type of ['wheel','touchmove'])document.addEventListener(type,manual,{passive:true,capture:true})
+for(const type of ['wheel','touchmove'])document.addEventListener(type,()=>{if(!menu.open)manual()},{passive:true,capture:true})
 document.addEventListener('click',e=>{
- if(e.isTrusted&&e.target.closest('#next,#back,#menuitems,#progress,.stage.ready button,.stage.ready a,.front-page,.ep-play,.ep-replay')&&!e.target.closest('#theatre,.cover-copy'))manual()
+ if(waiting&&e.target.closest('.stage.ready :is(button,canvas,[data-branch])'))return
+ if(e.isTrusted&&e.target.closest('#next,#back,#menuitems,#progress,.stage.ready:not(:has(.plate,.s03,.tr05,.ep-spread)) button,.stage.ready a,.front-page,.ep-play,.ep-replay')&&!e.target.closest('#theatre,.cover-copy'))manual()
 },true)
 rail.addEventListener('input',e=>{
- if(e.isTrusted&&e.target.closest('.stage.ready .tr05-graph')){manual();remaining=0}
+ if(e.isTrusted&&e.target.closest('.stage.ready .tr05-graph'))remaining=0
 })
 rail.addEventListener('click',e=>{
  if(e.isTrusted&&e.target.closest('.stage.ready .tr05-year button'))remaining=0
 })
-rail.addEventListener('pointerdown',e=>{if(e.target.closest('.stage.ready canvas,.stage.ready input,[role=slider]')&&!e.target.closest('#theatre'))manual()},{passive:true})
+// Keep pointer control of a value until release, including a drag outside the chart.
 function setReel(idx){
  const path=reel(idx)
  if(video.getAttribute('src')===path+'.mp4')return
@@ -162,14 +240,47 @@ function setReel(idx){
  video.src=path+'.mp4'
  video.load()
 }
-function prepare(i){
- const next=i+1,key=list[next]?.[1]
- const thumb=window.editionSrc(key)||cut(next)?.art?.[0]
- if(thumb){const im=new Image();im.src=thumb;im.decode().catch(()=>{})}
- if(!film(next)||navigator.connection?.saveData)return
- const im=new Image();im.src=reel(list[next][4])+'.webp'
- if(!film(i)&&movie.hidden)setReel(list[next][4])
+// Hold strong references to the next decoded images only. Prepare the next
+// film on the same player as soon as it has released the outgoing frame.
+let images=[],standby=null
+function prime(){
+ if(!movie.hidden||film(current)||current<0||navigator.connection?.saveData)return
+ const next=list.findIndex((_,j)=>j>current&&film(j))
+ if(next<0||(!continuous&&next!==current+1))return
+ setReel(list[next][4])
 }
+function prepare(i){
+ images=[]
+ const next=i+1,key=list[next]?.[1]
+ if(key==='space')window.primeSpace03(true)
+ else if(list[i][1]!=='space')window.primeSpace03(false)
+ if(navigator.connection?.saveData)return
+ const warm=src=>{
+  if(!src)return
+  const im=new Image();images.push(im);im.src=src;im.decode().catch(()=>{})
+ }
+ warm(window.editionSrc(key)||cut(next)?.art?.[0])
+ if(key==='portraits')for(const name of ['sun','jun'])for(const y of [98,24])warm('media/match-'+name+y+'.webp')
+ if(key==='epilogue')warm('media/afterward.png')
+ if(film(next))warm(reel(list[next][4])+'.webp')
+ prime()
+}
+// Only the opening and the last reel have a baked-in dip to black.
+// Bring in the next still under that dip, leaving sound and captions intact.
+function underlay(id,left){
+ if(!continuous||reduced.matches||left>.72||left<0||!(id==='news'||id==='faces')){
+  if(left>.72)clearUnderlay()
+  return
+ }
+ if(standby)return
+ standby=document.createElement('div')
+ standby.className='film-tail';standby.inert=true;standby.setAttribute('aria-hidden','true')
+ const next=list[current+1][1]
+ if(next==='dateline')window.buildPrint(standby,next,en,cut(current+1))
+ else window.storyCuts.render(standby,next,en)
+ video.after(standby)
+}
+function clearUnderlay(){standby?.remove();standby=null}
 // Leave the preceding surface in place until the incoming one has developed.
 function retire(old,prev,later){
  const dispose=cleanup
@@ -179,12 +290,15 @@ function retire(old,prev,later){
  const finish=()=>{
   clearTimeout(timer)
   if(dispose)dispose()
-  if(movie.parentNode===old){movie.hidden=true;document.body.append(movie)}
+  if(movie.parentNode===old){
+   clearUnderlay();movie.hidden=true;document.body.append(movie)
+   if(later)prime()
+  }
   old.replaceChildren();old.classList.remove('leaving')
   release=null
  }
  let timer
- if(later){old.classList.add('leaving');release=finish;timer=setTimeout(finish,810)}
+ if(later){old.classList.add('leaving');release=finish;timer=setTimeout(finish,1040)}
  else finish()
 }
 
@@ -192,7 +306,7 @@ function go(i,instant=false){
  if(i<0||i>=list.length)return
  if(menu.open)menu.close()
  const top=rail.children[i].offsetTop
- const jump=instant||reduced.matches||Math.abs(i-current)>1
+ const jump=instant||continuous||reduced.matches||Math.abs(i-current)>1
  if(jump){
   rail.scrollTo({top,behavior:'instant'})
   activate(i)
@@ -249,6 +363,7 @@ function refresh(){
  const start=0,end=durations[list[current][4]],dt=video.currentTime||0
  seek.max=end-start;seek.value=Math.min(dt,+seek.max)
  seek.style.setProperty('--seen',100*dt/(end-start)+'%')
+ underlay(list[current][1],end-dt)
  const clocks=$$('.transport time')
  clocks[0].textContent=clock(dt);clocks[1].textContent=clock(end-start)
  const line=cc&&window.beatCues[list[current][4]].find(r=>r[0]<=dt+start&&dt+start<r[1]&&r[0]<end)
@@ -275,21 +390,25 @@ function toggle(){
 function mountFilm(target,idx,revisiting){
  if(movie.parentNode!==target)target.append(movie)
  movie.hidden=false
- movie.classList.remove('blocked')
+ clearUnderlay();clearTimeout(controlsTimer)
+ movie.classList.remove('blocked','awake')
  setReel(idx)
  if(revisiting&&video.currentTime>0)video.currentTime=0
- video.muted=!sound;refresh();playbackButtons();wake()
+ video.muted=!sound;refresh();playbackButtons()
+ if(!continuous||userPaused)wake()
  if(!userPaused&&(gesture||!reduced.matches)&&!document.hidden)resume()
 }
 function activate(i,force=false){
  if(i<0||i>=list.length||i===current&&!force)return
  const prev=current
+ if(i!==prev)fromSeek=false
+ cancelWait()
  token++
  stopClock(false)
  if(release)release()
  if(prev>=0&&!(prev===i&&film(i))){
   const old=rail.children[prev].firstElementChild
-  retire(old,prev,!reduced.matches&&i!==prev&&prev<codaAt&&i<codaAt&&!(film(i)&&film(prev)))
+  retire(old,prev,!reduced.matches&&i!==prev&&prev<codaAt&&i<=codaAt&&!(film(i)&&film(prev)))
  }
  current=i
  if(i!==prev){userPaused=false;remaining=0}
@@ -312,6 +431,8 @@ function activate(i,force=false){
  host.classList.add('ready')
  pin();prepare(i);armClock()
 }
+// Native wheel and touch scrolling need a stage inside the scrollport.
+// Timed cuts always align the two surfaces in one paint, without a pan.
 function pin(){
  const offset=rail.scrollTop
  for(const scene of rail.querySelectorAll('.stage.ready,.stage.leaving')){
@@ -332,10 +453,17 @@ window.addEventListener('hashchange',()=>{manual();go(list.findIndex(r=>r[1]===l
 window.addEventListener('resize',()=>{if(current>=0)rail.scrollTop=current*rail.clientHeight})
 video.addEventListener('timeupdate',refresh)
 video.addEventListener('play',playbackButtons);video.addEventListener('pause',playbackButtons)
-video.addEventListener('ended',()=>{if(film(current)&&!menu.open&&!fromSeek)go(current+1)})
+function finishReel(){
+ if(!film(current)||!video.ended||menu.open||fromSeek||document.hidden||userPaused)return
+ go(current+1,true)
+}
+video.addEventListener('ended',finishReel)
 video.addEventListener('loadedmetadata',refresh)
 seek.addEventListener('input',()=>{video.currentTime=+seek.value;refresh()})
-seek.addEventListener('pointerdown',()=>fromSeek=true);window.addEventListener('pointerup',()=>fromSeek=false)
+seek.addEventListener('pointerdown',()=>fromSeek=true)
+for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{
+ if(fromSeek){fromSeek=false;finishReel()}
+})
 $('#play').onclick=toggle;$('#screenplay').onclick=toggle
 $('#expand').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen()
  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})
@@ -350,18 +478,20 @@ $('#back').onclick=()=>go(current-1)
 $('#next').onclick=()=>go(current===list.length-1?0:current+1)
 let stoppedAt=-1
 $('#contents').onclick=()=>{
+ cancelWait()
  stoppedAt=film(current)&&!video.paused?current:-1
  stopClock(true);video.pause();coda.suspend();menu.showModal()
 }
-menu.addEventListener('close',()=>{armClock();if(current>=codaAt)coda.mute(sound);if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
+menu.addEventListener('close',()=>{armClock();if(current>=codaAt)coda.mute(sound);if(film(current)&&video.ended)finishReel();else if(stoppedAt===current&&film(current)&&!userPaused)resume();stoppedAt=-1})
 $('#closeMenu').onclick=()=>menu.close()
 menu.addEventListener('click',e=>{if(e.target===menu&&e.clientX<menu.getBoundingClientRect().left)menu.close()})
 let resumeOnReturn=-1
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
-  stopClock(true);resumeOnReturn=film(current)&&!video.paused?current:-1;video.pause()
+  cancelWait();stopClock(true);resumeOnReturn=film(current)&&!video.paused?current:-1;video.pause()
  }else if(!menu.open){
-  if(resumeOnReturn===current&&!userPaused)resume()
+  if(film(current)&&video.ended){finishReel();resumeOnReturn=-1;return}
+   if(resumeOnReturn===current&&!userPaused)resume()
   if(current>=codaAt)coda.mute(sound)
   resumeOnReturn=-1;armClock()
  }

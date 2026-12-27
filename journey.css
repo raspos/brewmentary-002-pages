@@ -13,9 +13,8 @@ svg{display:block}
 #rail{position:fixed;inset:0;overflow:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
 #rail::-webkit-scrollbar{display:none}
 .beat{height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative;background:#060e13}
-.stage{position:absolute;inset:var(--top) 0 var(--bottom);overflow:hidden;isolation:isolate}
+.stage{position:absolute;inset:var(--top) 0 var(--bottom);overflow:hidden;isolation:isolate;background:var(--ink)}
 .stage[data-scene=cover]{inset:0}
-.stage.ready{animation:develop .45s ease-out}
 @keyframes develop{from{opacity:.16}to{opacity:1}}
 #mast,#dock{z-index:9;position:fixed;left:0;right:0;display:flex;align-items:center;gap:24px;padding-inline:var(--g);background:var(--ink)}
 #mast{height:var(--top);top:0;padding-top:env(safe-area-inset-top);border-bottom:1px solid #dfebe619}
@@ -111,13 +110,36 @@ body[data-mode=cover] #dock{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* The rail carries the reading position. The two surfaces share the viewport. */
 .beat{overflow:visible;background:none}
-.stage{position:absolute;visibility:hidden;pointer-events:none}
+.stage{visibility:hidden;pointer-events:none}
 .stage.ready,.stage.leaving{visibility:visible}
-.stage.ready{z-index:2;pointer-events:auto;animation:arrival .74s cubic-bezier(.33,0,.28,1) both}
-.stage.leaving{z-index:1;animation:departure .76s ease-in-out both}
+.stage.ready{z-index:2;pointer-events:auto;animation:arrival .84s cubic-bezier(.42,0,.24,1) both}
+.stage.leaving{z-index:1;animation:departure .96s ease-in-out both}
+.stage:empty{background:transparent;animation:none}
 .stage.ready:empty{pointer-events:none}
 @keyframes arrival{from{opacity:0}to{opacity:1}}
-@keyframes departure{0%,16%{opacity:1}100%{opacity:0}}
+@keyframes departure{0%,58%{opacity:1}100%{opacity:0}}
+/* Let the eye settle on the photograph before it has to read. */
+@media(prefers-reduced-motion:no-preference){
+ .stage.ready :is(.passage-date,.ink-info,.slug,.ep-kicker){animation:arrival .55s .18s both}
+ .stage.ready :is(.passage-copy h2,.edition-copy h2,.plate h2,.ep-spread h2){animation:arrival .65s .28s both}
+ .stage.ready :is(.passage-copy p,.edition-copy p,.plate .lead,.ep-lead){animation:arrival .74s .52s both}
+ .stage.ready :is(.passage-copy p+p,.edition-copy p+p,.passage footer){animation-delay:.82s}
+ .stage.leaving :is(.passage-copy,.ink-story,.plate article,.ep-spread article,.cover-copy,.cover-edge){animation:out-copy .34s ease-out both}
+ @keyframes out-copy{to{opacity:0}}
+ .stage.ready:has(>#theatre){animation-duration:.68s}
+ .stage.ready[data-scene=payday]{animation-duration:.96s}
+ .film-tail{position:absolute;inset:var(--top) 0 var(--bottom);pointer-events:none;animation:bridge .67s ease-in-out both}
+ .film-tail :is(.ink-story,.passage-copy,footer){visibility:hidden}
+ @keyframes bridge{from{opacity:0}to{opacity:.64}}
+ #afterword:not([hidden]){animation:arrival 1.04s ease-in-out both}
+ #mast,#dock{transition:opacity .5s,background-color .56s,border-color .5s}
+ body[data-mode=film]:has(.ready #theatre:not(.awake,.paused,.blocked)) #theatre #subtitle{transition:none}
+}
+body:not([data-mode=film]) .leaving #theatre :is(.transport,#subtitle){opacity:0}
+#mast #auto[data-wait]{font-variant-numeric:tabular-nums;color:var(--light)}
+@media(max-width:720px),(min-width:721px) and (max-width:970px){
+ #auto[data-wait]::after{content:attr(data-wait);font-size:11px}
+}
 #mast #auto svg{width:17px;height:17px}
 #mast #auto{gap:4px}
 #theatre{background:#03080b}
